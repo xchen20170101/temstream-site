@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
 import { SectionContext } from '@/components/SectionContext';
+import { BilibiliEmbed } from '@/components/BilibiliEmbed';
+import { TUTORIAL_VIDEO } from '@/lib/videos';
 import { JsonLd } from '@/lib/jsonld';
 import { buildHowToSchema, buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
 
@@ -80,6 +82,19 @@ export default async function TutorialPage({
         </div>
         <SectionContext locale={locale} section="wan" />
       </section>
+
+      {/* Video walkthrough. Chinese only: the video is narrated in
+          Mandarin, so the English page omits it rather than presenting
+          a tutorial the visitor cannot follow. */}
+      {locale === 'zh' && (
+        <section className="container-x pb-12">
+          <BilibiliEmbed
+            video={TUTORIAL_VIDEO}
+            playLabel={t('videoPlay')}
+            openLabel={t('videoOpenOnBilibili')}
+          />
+        </section>
+      )}
 
       <section className="container-x pb-20">
         <ol className="grid gap-4 md:grid-cols-2">

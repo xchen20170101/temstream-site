@@ -174,6 +174,8 @@
     "subtitle": "借助 temstream 自建管理门户，注册即用、配置零门槛，全程只存储 hash 字符串，绝无明文泄露。",
     "seoTitle": "广域网串流教程 · 4 步开始 Sunshine 串流",
     "seoDescription": "Sunshine 串流 4 步教程：安装服务端 → 注册管理门户账号 → 重启生效 → Moonlight 登录开串。全程只存储 hash，无明文凭证。",
+    "videoPlay": "播放视频教程",
+    "videoOpenOnBilibili": "在 B 站观看",
     "steps": [
       {
         "title": "安装 Sunshine",
