@@ -2,7 +2,8 @@
   "nav": {
     "home": "Home",
     "wan": "WAN",
-    "lan": "Personal LAN"
+    "lan": "Personal LAN",
+    "enterprise": "Enterprise LAN"
   },
   "wanOverview": {
     "eyebrow": "Public internet (WAN) · Anywhere",
@@ -491,5 +492,116 @@
         "a": "Samba has no hard concurrency limit, but real-world experience depends on three things:\n\n1. Box hardware: The pre-loaded box ships with enough performance to support 4–8 gaming PCs mounting and reading/writing simultaneously. Beyond that, large-file concurrent copies will compete for bandwidth.\n2. LAN bandwidth: On gigabit wired, 4 simultaneous read/write streams still saturate the box's disk speed. On 2.4 GHz Wi-Fi, keep it to 2 or fewer.\n3. File sizes in the shared drive: Copying 100+ GB of assets to multiple gaming PCs simultaneously is best spread across time to avoid network congestion.\n\nFor everyday home use (2–3 gaming PCs + TV + PC + phone + tablet), 4–5 devices mounting simultaneously is the most stable state. For studio or small-team use, plan your directories and permissions in advance, and put frequently read/written assets on a dedicated high-speed SSD share if needed."
       }
     ]
+  },
+  "enterpriseLan": {
+    "eyebrow": "Enterprise LAN · Centralized management",
+    "title": "Enterprise LAN Streaming Management Platform",
+    "seoTitle": "Enterprise LAN Streaming Management Platform · TemStream",
+    "seoDescription": "TemStream is a centralized streaming management system for enterprise LAN deployments: a web console to manage chassis, nodes and devices, assign users and permissions, schedule power over Redfish, and let users sign in and stream right away — all inside your own network, with no public internet or cloud dependency.",
+    "slogan": "One place to manage everything, sign in and stream — turn scattered streaming hosts into schedulable intranet resources.",
+    "description": "TemStream is a centralized streaming management system designed for enterprise LAN deployment. Admins use a single web console to manage chassis, nodes and devices, assign users and permissions, and control power remotely. End users sign in with the client, see the devices assigned to them, and start streaming in one click. Everything runs inside the company's own network — no public internet and no cloud services required.",
+    "pills": ["Runs inside your own network", "No public internet or cloud dependency", "Single-host management server"],
+    "ctaPrimary": "Book a demo / Get a deployment plan",
+    "ctaSecondary": "Explore capabilities",
+    "why": {
+      "title": "Why TemStream",
+      "subtitle": "As streaming hosts multiply, four problems scale with every person and device.",
+      "items": [
+        {
+          "title": "Tedious pairing",
+          "desc": "Pair every host and every client one by one — the maintenance cost multiplies as people and devices grow."
+        },
+        {
+          "title": "No clear inventory",
+          "desc": "Which chassis and slot a host sits in, whether it is powered on, and who uses it — there is no unified, real-time view."
+        },
+        {
+          "title": "Fragmented power control",
+          "desc": "Streaming needs hosts powered on, but chassis power has no single entry point — incidents mean a trip to the site."
+        },
+        {
+          "title": "Slow reclaim",
+          "desc": "When someone changes role or leaves, device ownership, pairing relationships and ongoing streams are hard to revoke in time."
+        }
+      ]
+    },
+    "capabilities": {
+      "title": "Core capabilities",
+      "subtitle": "Device, account, power and operations brought together so centralized management is ready for the enterprise.",
+      "items": [
+        {
+          "title": "Centralized device management",
+          "desc": "Manage chassis, nodes and devices in a hierarchy, with multiple chassis in one view. Each device belongs to one chassis only; only bound devices count as active slots — empty slots are neither polled nor dispatched."
+        },
+        {
+          "title": "Seamless pairing",
+          "desc": "Pairing codes are issued centrally by the console; the client signs in and pairs automatically, invisible to the user. Admins can also issue one-time pairing codes that expire once used, with automatic lockout after repeated failures."
+        },
+        {
+          "title": "Accounts, ownership and instant reclaim",
+          "desc": "Admins assign devices per person. When an assignment is cancelled, a device is unbound or an account is disabled, ongoing streams are disconnected automatically and pairing is revoked; access is re-established by signing in after reassignment."
+        },
+        {
+          "title": "Chassis and node power scheduling",
+          "desc": "Node status is read over Redfish; supports per-node power on, power off, forced power off, reboot and enable/disable, plus batch power control for a whole chassis. Commands are only sent to slots with bound devices, and results are based on hardware feedback."
+        },
+        {
+          "title": "Multi-platform access",
+          "desc": "Covers Windows desktop, Android terminals and Linux boards. Android terminals and Linux boards can share local USB storage to the LAN via Samba (auto-mounted as a drive letter on the streaming host) and pass through USB peripherals to the remote host via USB/IP, both with hot-plug support."
+        },
+        {
+          "title": "Security and operations",
+          "desc": "HTTPS self-signed certificates are generated automatically, password change is mandatory on first login, admins get a single session (a later login kicks out the earlier one), critical data files use 600/700 permissions, logs are sanitized, and daily backups run automatically. A one-click deployment script supports install, health check, upgrade and rollback, and upgrades never overwrite configuration or data."
+        }
+      ]
+    },
+    "deploy": {
+      "title": "Deployment and system components",
+      "subtitle": "The management server, streaming server and client work together entirely inside the enterprise LAN.",
+      "linkLabel": "LAN communication",
+      "admin": {
+        "title": "Management server",
+        "tag": "One Linux host in the LAN (managed by systemd)",
+        "desc": "Web console, API service, user and device orchestration, chassis control, data and backups"
+      },
+      "server": {
+        "title": "Streaming server",
+        "tag": "The host to be streamed from",
+        "desc": "Registers with the management server on startup and keeps a heartbeat, executes pairing delivery and stream-disconnect commands"
+      },
+      "client": {
+        "title": "Client",
+        "tag": "Windows / Android / Linux board",
+        "desc": "Signs in to the management server, lists assigned devices and starts streaming"
+      },
+      "tableComponent": "Component",
+      "tableLocation": "Deployment",
+      "tableDuty": "Responsibility",
+      "note": "The management server is a single-host deployment: the program and web UI are embedded in one binary with a built-in SQLite database — no separate database or cloud service needed. All component communication stays inside the LAN."
+    },
+    "scenarios": {
+      "title": "Typical scenarios",
+      "subtitle": "From R&D desks to server rooms and classrooms — distribute devices by account and reclaim them when people leave.",
+      "items": [
+        {
+          "title": "Design / R&D center",
+          "desc": "Multiple GPU workstations in one place; members check them out as needed and return them when done — the account is the permission."
+        },
+        {
+          "title": "Server room and lab",
+          "desc": "Centralized power on/off and status checks across multiple chassis and nodes — no machine-by-machine operations."
+        },
+        {
+          "title": "Training rooms and line terminals",
+          "desc": "Distribute devices centrally, switch by account, and reclaim on departure."
+        }
+      ]
+    },
+    "closing": {
+      "title": "Built on open source, completed for enterprise management",
+      "desc": "TemStream is deeply customized from the open-source projects Sunshine and Moonlight (GPL-3.0 license), adding accounts, pairing, power scheduling, security, and deployment and operations capabilities for centralized management.",
+      "ctaHint": "For a product demo or deployment plan, contact us.",
+      "ctaLabel": "Contact us"
+    }
   }
 }

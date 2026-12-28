@@ -94,6 +94,7 @@ export const SITE_PAGES = [
   '/lan-download',
   '/lan-tutorial',
   '/lan-faq',
+  '/enterprise-lan',
 ] as const;
 
 export type SitePath = (typeof SITE_PAGES)[number];
@@ -111,7 +112,6 @@ export type SitePath = (typeof SITE_PAGES)[number];
 export const ZH_ONLY_PAGES = [
   '/box',
   '/box-faq',
-  '/enterprise-lan',
 ] as const;
 
 export type ZhOnlyPath = (typeof ZH_ONLY_PAGES)[number];

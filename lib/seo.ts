@@ -103,7 +103,7 @@ export function sectionCrumbLabel(
     return '预装盒子';
   }
   if (section === 'enterprise') {
-    return '企业局域网';
+    return locale === 'zh' ? '企业局域网' : 'Enterprise LAN';
   }
   return locale === 'zh' ? '个人局域网' : 'Personal LAN';
 }

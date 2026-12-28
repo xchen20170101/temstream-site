@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
@@ -8,14 +7,13 @@ import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
 import { ENTERPRISE_CONTACT_URL } from '@/lib/site-config';
 
 /**
- * 企业局域网（Enterprise LAN）产品介绍页（zh-only）。
+ * 企业局域网（Enterprise LAN）产品介绍页（双语）。
  *
  * 与 /lan（个人局域网：Sunshine + Moonlight 同子网直连）是两条产品线：
  * 本页介绍 TemStream 企业局域网串流集中管理平台 —— Web 管理端统一纳管
  * 机箱 / 节点 / 设备，按人分配权限，Redfish 调度电源，客户端登录即用。
  *
- * 英文站无此页：参照 /box 的处理，/en/enterprise-lan 直接 404，
- * canonical 只发布 zh 一条 URL（见 site-config 的 ZH_ONLY_PAGES）。
+ * 文案位于 `enterpriseLan` 命名空间（zh.json / en.json）。
  */
 
 export async function generateMetadata({
@@ -24,9 +22,6 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale === 'en') {
-    notFound();
-  }
   setRequestLocale(locale);
   const t = await getTranslations('enterpriseLan');
   const title = t('seoTitle');
@@ -34,7 +29,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: makeAlternates(locale, '/enterprise-lan', ['zh']),
+    alternates: makeAlternates(locale, '/enterprise-lan'),
     openGraph: {
       title,
       description,
@@ -145,10 +140,6 @@ export default async function EnterpriseLanPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
-
-  if (rawLocale === 'en') {
-    notFound();
-  }
 
   setRequestLocale(rawLocale);
   const t = await getTranslations('enterpriseLan');
@@ -450,7 +441,9 @@ export default async function EnterpriseLanPage({
               href={`/${rawLocale}/lan`}
               className="text-xs text-slate-400 underline-offset-4 transition hover:text-white hover:underline"
             >
-              {rawLocale === 'zh' ? '只是个人或家庭场景？看看个人局域网方案 →' : 'Personal LAN →'}
+              {rawLocale === 'zh'
+                ? '只是个人或家庭场景？看看个人局域网方案 →'
+                : 'Just a personal or home setup? See the Personal LAN solution →'}
             </Link>
           </div>
         </div>

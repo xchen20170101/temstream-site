@@ -286,16 +286,20 @@ function BoxPromoBanner({ locale }: { locale: Locale }) {
 // ─── Enterprise LAN promo banner ─────────────────────────────────────────────
 
 /**
- * 首页"企业局域网"入口横幅。仅在中文首页渲染（父组件用 `locale === 'zh'`
- * 短路），点击后跳转到 `/zh/enterprise-lan` 产品介绍页。
+ * 首页"企业局域网"入口横幅。中英文首页均渲染，文案按 locale 切换；
+ * 点击后跳转到对应语言的 `/enterprise-lan` 产品介绍页。
  *
  * 设计要点：
  * - green 调，与 WAN（violet）/ 个人局域网（cyan）/ 预装盒子（amber）区分
  * - 一句话讲清「集中纳管 + 登录即用 + 内网运行」，不展开长文案
  */
 function EnterprisePromoBanner({ locale }: { locale: Locale }) {
+  const zh = locale === 'zh';
   return (
-    <aside className="container-x mt-6" aria-label="企业局域网解决方案">
+    <aside
+      className="container-x mt-6"
+      aria-label={zh ? '企业局域网解决方案' : 'Enterprise LAN solution'}
+    >
       <Link
         href={`/${locale}/enterprise-lan`}
         className="group block overflow-hidden rounded-2xl border border-neon-green/35 bg-gradient-to-r from-neon-green/15 via-neon-green/5 to-transparent p-5 backdrop-blur transition hover:border-neon-green/60 hover:from-neon-green/20 sm:p-6"
@@ -318,18 +322,22 @@ function EnterprisePromoBanner({ locale }: { locale: Locale }) {
             <div className="min-w-0">
               <p className="mb-1 inline-flex items-center gap-1.5 rounded-full border border-neon-green/30 bg-neon-green/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-neon-green">
                 <span className="h-1 w-1 animate-pulseGlow rounded-full bg-neon-green" />
-                企业局域网 · 集中管理
+                {zh ? '企业局域网 · 集中管理' : 'Enterprise LAN · Centralized management'}
               </p>
               <h3 className="text-base font-semibold text-white sm:text-lg">
-                把分散的串流主机，变成可调度的内网资源
+                {zh
+                  ? '把分散的串流主机，变成可调度的内网资源'
+                  : 'Turn scattered streaming hosts into schedulable intranet resources'}
               </h3>
               <p className="mt-1 text-sm text-slate-300">
-                Web 管理端统一纳管机箱、节点与设备，按人分配权限，Redfish 远程调度电源；客户端登录即见已分配设备，一键串流。全部运行在企业自有网络内。
+                {zh
+                  ? 'Web 管理端统一纳管机箱、节点与设备，按人分配权限，Redfish 远程调度电源；客户端登录即见已分配设备，一键串流。全部运行在企业自有网络内。'
+                  : 'A web console unifies chassis, nodes and devices, assigns permissions per person and schedules power over Redfish. Users sign in, see their assigned devices and stream in one click — all inside your own network.'}
               </p>
             </div>
           </div>
           <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-gradient-to-r from-neon-green to-neon-cyan px-4 py-2 text-sm font-semibold text-bg-base shadow-[0_0_30px_-5px_rgba(52,211,153,0.55)] transition group-hover:brightness-110 sm:self-auto">
-            查看企业局域网方案
+            {zh ? '查看企业局域网方案' : 'Explore Enterprise LAN'}
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
               <path
                 d="M5 12h14m0 0-4-4m4 4-4 4"
@@ -557,8 +565,8 @@ export default async function HomePage({
               推给暂未提供英文文档的访客。 */}
           {locale === 'zh' && <BoxPromoBanner locale={locale as Locale} />}
 
-          {/* 企业局域网入口：同样仅中文首页显示，文案为中文产品资料。 */}
-          {locale === 'zh' && <EnterprisePromoBanner locale={locale as Locale} />}
+          {/* 企业局域网入口：中英文首页均显示，文案按 locale 切换。 */}
+          <EnterprisePromoBanner locale={locale as Locale} />
 
           <dl className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
             {metrics.map((m) => (
@@ -622,25 +630,23 @@ export default async function HomePage({
           <Link href={`/${locale}/lan`} className="btn-ghost">
             {locale === 'zh' ? '进入个人局域网' : 'Enter Personal LAN mode'}
           </Link>
-          {/* 企业局域网为 zh-only 产品页：仅在中文首页给第三个轻量入口，
+          {/* 企业局域网为另一条产品线：中英文首页都提供第三个轻量入口，
               绿色描边，不与 WAN / 个人局域网两个主按钮抢权重。 */}
-          {locale === 'zh' && (
-            <Link
-              href={`/${locale}/enterprise-lan`}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-neon-green/35 px-5 py-2.5 text-sm font-medium text-neon-green transition hover:border-neon-green/60 hover:bg-neon-green/10"
-            >
-              了解企业局域网
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
-                <path
-                  d="M5 12h14m0 0-4-4m4 4-4 4"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
-          )}
+          <Link
+            href={`/${locale}/enterprise-lan`}
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-neon-green/35 px-5 py-2.5 text-sm font-medium text-neon-green transition hover:border-neon-green/60 hover:bg-neon-green/10"
+          >
+            {locale === 'zh' ? '了解企业局域网' : 'Explore Enterprise LAN'}
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
+              <path
+                d="M5 12h14m0 0-4-4m4 4-4 4"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Link>
         </div>
       </section>
     </>
