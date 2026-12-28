@@ -6,6 +6,7 @@ import { SectionContext } from '@/components/SectionContext';
 import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
 import { JsonLd } from '@/lib/jsonld';
 import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
+import { BOX_PURCHASE_URL } from '@/lib/site-config';
 
 /**
  * 预装盒子高级特性说明页 (zh-only)。
@@ -288,8 +289,11 @@ export default async function BoxOverviewPage({
               {t('ctaSubtitle')}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Link
-                href="#box-purchase"
+              {/* 外链到淘宝官方商品页：新窗口打开，避免访客点进去回不来。 */}
+              <a
+                href={BOX_PURCHASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-neon-amber to-neon-amber-soft px-5 py-2.5 text-sm font-semibold text-bg-base shadow-neon-amber transition hover:brightness-110 focus:outline-none focus:ring-2 focus:ring-neon-amber/60"
               >
                 {t('ctaBtn')}
@@ -302,7 +306,7 @@ export default async function BoxOverviewPage({
                     strokeLinejoin="round"
                   />
                 </svg>
-              </Link>
+              </a>
               <Link
                 href={`/${rawLocale}/box-faq`}
                 className="text-sm text-slate-400 underline-offset-4 transition hover:text-white hover:underline"

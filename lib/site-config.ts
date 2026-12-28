@@ -114,3 +114,12 @@ export const ZH_ONLY_PAGES = [
 ] as const;
 
 export type ZhOnlyPath = (typeof ZH_ONLY_PAGES)[number];
+
+/**
+ * 预装盒子的淘宝购买链接（「宇优龙虾工坊」官方店铺商品页）。
+ *
+ * 由 /zh/box 页面「去淘宝购买」按钮使用；外链一律新窗口打开，
+ * 避免访客点进去后回不到站点。换商品/换店铺只改这一处。
+ */
+export const BOX_PURCHASE_URL =
+  'https://item.taobao.com/item.htm?ft=t&id=1101766674134&spm=a21dvs.23580594.0.0.47b32c1bIrNA1v';
