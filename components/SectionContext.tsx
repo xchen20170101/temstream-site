@@ -56,24 +56,31 @@ export function SectionContext({ locale, section, switchHref }: SectionContextPr
           switchTo: '切换到 广域网',
           overview: '个人局域网概览',
         };
-  const labelsEn = isWan
+  const labelsEn = isBox
     ? {
-        sectionName: 'Public internet (WAN)',
-        sectionShort: 'WAN',
-        desc: 'Reach your home PC from anywhere — VPN / portal / public-internet access',
-        switchTo: 'Switch to Personal LAN',
-        overview: 'WAN overview',
+        sectionName: 'Pre-loaded Box',
+        sectionShort: 'Box',
+        desc: "Pre-loaded Moonlight client exclusive features (USBIP + Samba) — lend the box's USB and storage to your gaming PC",
+        switchTo: 'Back to home',
+        overview: 'Box overview',
       }
-    : {
-        sectionName: 'Personal LAN',
-        sectionShort: 'LAN',
-        desc: 'Living-room PC to bedroom / balcony / TV — direct same-subnet, fastest path',
-        switchTo: 'Switch to WAN',
-        overview: 'LAN overview',
-      };
-  // box 档只在中文站出现，强制走 zh 文案；en 标签只为兜底。
-  const useEn = !isBox && locale === 'en';
-  const t = isBox ? labels : useEn ? labelsEn : labels;
+    : isWan
+      ? {
+          sectionName: 'Public internet (WAN)',
+          sectionShort: 'WAN',
+          desc: 'Reach your home PC from anywhere — VPN / portal / public-internet access',
+          switchTo: 'Switch to Personal LAN',
+          overview: 'WAN overview',
+        }
+      : {
+          sectionName: 'Personal LAN',
+          sectionShort: 'LAN',
+          desc: 'Living-room PC to bedroom / balcony / TV — direct same-subnet, fastest path',
+          switchTo: 'Switch to WAN',
+          overview: 'LAN overview',
+        };
+  const useEn = locale === 'en';
+  const t = useEn ? labelsEn : labels;
 
   // 调色板：WAN = violet/pink，LAN = cyan，Box = amber（硬件专属的暖色调）
   const accentBorder = isBox
@@ -93,8 +100,7 @@ export function SectionContext({ locale, section, switchHref }: SectionContextPr
       : 'from-neon-cyan/35 to-neon-cyan/15 text-white';
   const accentText = isBox ? 'text-neon-amber' : isWan ? 'text-neon-violet' : 'text-neon-cyan';
 
-  // Default "switch to" target: box 档跳首页（en 模式下页面已 404，
-  // 这里仅在 zh locale 才会真正渲染），其它档跳对侧 section 概览页。
+  // Default "switch to" target: box 档跳本语言首页，其它档跳对侧 section 概览页。
   const resolvedSwitchHref = isBox
     ? `/${locale}`
     : (switchHref ?? `/${locale}/${other}`);

@@ -3,7 +3,8 @@
     "home": "Home",
     "wan": "WAN",
     "lan": "Personal LAN",
-    "enterprise": "Enterprise LAN"
+    "enterprise": "Enterprise LAN",
+    "box": "Pre-loaded Box"
   },
   "wanOverview": {
     "eyebrow": "Public internet (WAN) · Anywhere",
@@ -437,12 +438,6 @@
       "Save mods, screenshots and replay recordings directly to the box: During streaming, write game mods, screenshots and replays straight to the box's shared drive, saving local space on the gaming PC. The files remain on the box after the stream ends and are ready for the next session.",
       "Multiple PCs share one game library: Several gaming PCs simultaneously mount the box's shared drive during their own streaming sessions and share the same game files. Install a game once, everyone uses it."
     ],
-    "sambaVsSunshine": "How this differs from Sunshine's built-in \"shared disk\" (the direction is completely reversed):",
-    "sambaVsSunshineRows": [
-      "Direction reversed: Sunshine's built-in shared disk goes from gaming PC → client (files on the gaming PC are shared to the client during a stream). Our Samba goes from box → gaming PC (the box's files are shared to the gaming PC).",
-      "When available: Both are mounted during active streaming sessions and automatically disconnect when the stream ends. Neither supports a persistent mount.",
-      "Protocol standard: Samba uses standard SMB — Windows, macOS, Linux and Android all mount it natively without any client install. Sunshine's built-in shared disk uses Moonlight's private channel and only works during streaming sessions."
-    ],
     "compareTitle": "At a glance: DIY setup vs. pre-loaded box",
     "compareSubtitle": "USBIP and Samba are exclusive to the pre-loaded Moonlight client on the box. Public Moonlight clients don't have these capabilities.",
     "compareColFeat": "Feature",
@@ -454,9 +449,17 @@
     "compareLan": "Same-subnet direct streaming",
     "compareTunnelDesc": "Tailscale / management portal",
     "compareLanDesc": "IP + password on the login page",
-    "ctaTitle": "Pre-loaded box details",
-    "ctaSubtitle": "Purchase info, specs and support details will be updated at launch. In the meantime, check the FAQ below.",
-    "ctaBtn": "Learn about the box",
+    "ctaTitle": "Buy on Taobao",
+    "ctaSubtitle": "The pre-loaded box is sold only through the official \"Yuyou Lobster Workshop\" (宇优龙虾工坊) store on Taobao. Look for the official verification badge and avoid unofficial channels.",
+    "ctaBtn": "Buy on Taobao",
+    "ctaChip": "Buy on Taobao",
+    "purchaseStepsTitle": "How to buy",
+    "purchaseSteps": [
+      "Open the Taobao app or website",
+      "Search for \"宇优龙虾工坊\" and open the store",
+      "Look for the official verification badge and choose the temstream spec you need"
+    ],
+    "purchaseTip": "Only buy from the official store to avoid counterfeit products. If you have questions, contact the store's customer service.",
     "faqLink": "See the FAQ first",
     "whatYouNeedTitle": "What you need to get started",
     "whatYouNeed": [
@@ -467,10 +470,14 @@
   },
   "boxFaq": {
     "title": "Pre-loaded box FAQ",
-    "subtitle": "The most common questions: \"Can I make do without the box?\", \"Can I add these features?\", \"Is Samba secure?\"",
+    "subtitle": "The most common questions: \"Where can I buy the box?\", \"Can I make do without it?\", \"Can I add these features?\", \"Is Samba secure?\"",
     "seoTitle": "Pre-loaded box FAQ · USBIP / Samba · temstream",
-    "seoDescription": "Pre-loaded box questions: how to get started without the box, whether USBIP / Samba can be added to a public Moonlight client, Samba security and permissions, concurrency and latency.",
+    "seoDescription": "Pre-loaded box questions: where to buy the box, how to get started without it, whether USBIP / Samba can be added to a public Moonlight client, Samba security and permissions, concurrency and latency.",
     "items": [
+      {
+        "q": "Where can I buy the pre-loaded box?",
+        "a": "Search for \"宇优龙虾工坊\" on Taobao, look for the official store badge, open the store and pick the matching spec to place your order."
+      },
       {
         "q": "The pre-loaded box hasn't arrived yet / isn't at hand. Can I use my phone or PC as a Moonlight client in the meantime?",
         "a": "Yes. The pre-loaded box runs a Moonlight client, which behaves exactly the same as the public Moonlight client you install on a phone, laptop or TV — same Moonlight, same way of connecting to the gaming PC for streaming.\n\nYou can:\n\n1. Install Sunshine on the gaming PC (this is the streaming host — it's mandatory).\n2. Install the public Moonlight client on any device (phone, laptop, TV, tablet) and stream directly following the LAN or WAN tutorials on this site.\n3. Once the pre-loaded box arrives, swap the client device for the box (which already has Moonlight pre-installed).\n\nOne thing to be clear about: USBIP and Samba are exclusive to the **box's pre-installed Moonlight client** — the public Moonlight client does not have these two capabilities, no matter what device it's installed on. You have to wait for the box and use the Moonlight client that comes with it to enable them."
@@ -481,7 +488,7 @@
       },
       {
         "q": "Is the Samba shared drive secure? How do I set permissions?",
-        "a": "Samba's security is guaranteed at two levels:\n\n1. Network level: The Samba service is open to the LAN only by default and is not port-forwarded to WAN. The pre-loaded box also does not expose any WAN ports for Samba.\n2. Protocol level: Samba uses username/password authentication. The box ships with a fixed account shared by all devices; the password is shown once during first boot — please record it. You can change the password later in the box admin panel under the \"shared drive\" settings. The box does not provide per-device permission management, nor does it support read-only accounts.\n\nDay-to-day advice:\n\n- Change the shared drive password regularly in the box admin panel.\n- Keep important data in non-shared directories — don't put it directly in the shared drive.\n\nIf a public device (a child's laptop, a guest's phone) only needs temporary access, a practical workaround is to keep only read-only assets in the shared drive, and rotate the password to revoke access afterwards."
+        "a": "Samba's security is guaranteed at two levels:\n\n1. Network level: The Samba service is open to the LAN only by default and is not port-forwarded to WAN. The pre-loaded box also does not expose any WAN ports for Samba.\n2. Protocol level: Samba uses username/password authentication. The box ships with a dedicated account for the shared drive; the password is shown only once during the first local boot — please record it. You can change the password later in the box admin panel's \"Shared drive\" settings page. The box does not provide per-device permission allocation, nor does it support read-only accounts.\n\nDay-to-day advice:\n\n- Change the shared drive password regularly in the box admin panel.\n- Keep important data in non-shared directories — don't put it directly in the shared drive.\n\nIf a public device (a child's laptop, a guest's phone) only needs temporary access, a practical workaround is to keep only read-only assets in the shared drive, and rotate the password to revoke access afterwards."
       },
       {
         "q": "Borrowing the box's USB over USBIP to the gaming PC — is the latency high? Will it slow down game streaming?",

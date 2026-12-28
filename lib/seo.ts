@@ -100,7 +100,7 @@ export function sectionCrumbLabel(
     return locale === 'zh' ? '广域网' : 'WAN';
   }
   if (section === 'box') {
-    return '预装盒子';
+    return locale === 'zh' ? '预装盒子' : 'Pre-loaded Box';
   }
   if (section === 'enterprise') {
     return locale === 'zh' ? '企业局域网' : 'Enterprise LAN';

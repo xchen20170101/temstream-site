@@ -95,6 +95,8 @@ export const SITE_PAGES = [
   '/lan-tutorial',
   '/lan-faq',
   '/enterprise-lan',
+  '/box',
+  '/box-faq',
 ] as const;
 
 export type SitePath = (typeof SITE_PAGES)[number];
@@ -109,10 +111,7 @@ export type SitePath = (typeof SITE_PAGES)[number];
  * Add new zh-only paths here and `app/sitemap.ts` will pick them up
  * automatically.
  */
-export const ZH_ONLY_PAGES = [
-  '/box',
-  '/box-faq',
-] as const;
+export const ZH_ONLY_PAGES = [] as const;
 
 export type ZhOnlyPath = (typeof ZH_ONLY_PAGES)[number];
 

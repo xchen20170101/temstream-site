@@ -175,7 +175,7 @@ export function Navbar({ locale }: { locale: string }) {
                   role="tab"
                   aria-selected={active}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative inline-flex items-center px-4 text-sm font-medium transition ${toneStyle.tab}`}
+                  className={`relative inline-flex items-center px-2.5 text-[13px] font-medium transition lg:px-4 lg:text-sm ${toneStyle.tab}`}
                 >
                   <span>{t(link.key)}</span>
                   {/* 2px bottom indicator: solid section colour when active,

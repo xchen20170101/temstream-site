@@ -223,19 +223,15 @@ function VsTable({
 // ─── Box promo banner ────────────────────────────────────────────────────────
 
 /**
- * 首页"预装盒子独家"banner。仅在中文首页渲染（父组件用 `locale === 'zh'`
- * 短路），点击后跳转到 `/zh/box` 高级特性说明页。
- *
- * 设计要点：
- * - amber 调暖色光晕，与 WAN（violet）/ LAN（cyan）区分开
- * - 文案简短，不抢 SceneCard 的视线，但要让访客一眼看到"硬件独占"
- * - 双特性行：USBIP + Samba，让用户对号入座
+ * 首页"预装盒子"入口横幅。中英文首页均渲染，文案按 locale 切换；
+ * 点击后跳转到对应语言的 `/box` 高级特性说明页。
  */
 function BoxPromoBanner({ locale }: { locale: Locale }) {
+  const zh = locale === 'zh';
   return (
     <aside
       className="container-x mt-10"
-      aria-label="预装盒子高级特性"
+      aria-label={zh ? '预装盒子高级特性' : 'Pre-loaded box advanced features'}
     >
       <Link
         href={`/${locale}/box`}
@@ -255,18 +251,22 @@ function BoxPromoBanner({ locale }: { locale: Locale }) {
             <div className="min-w-0">
               <p className="mb-1 inline-flex items-center gap-1.5 rounded-full border border-neon-amber/30 bg-neon-amber/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-neon-amber-soft">
                 <span className="h-1 w-1 animate-pulseGlow rounded-full bg-neon-amber" />
-                预装 Moonlight 客户端专属
+                {zh ? '预装 Moonlight 客户端专属' : 'Exclusive to the pre-loaded Moonlight client'}
               </p>
               <h3 className="text-base font-semibold text-white sm:text-lg">
-                USBIP · 借盒子 USB 给游戏 PC ｜ Samba · 把盒子存储挂给游戏 PC
+                {zh
+                  ? 'USBIP · 借盒子 USB 给游戏 PC ｜ Samba · 把盒子存储挂给游戏 PC'
+                  : "USBIP · Lend the box's USB to the gaming PC ｜ Samba · Mount the box's storage on the gaming PC"}
               </h3>
               <p className="mt-1 text-sm text-slate-300">
-                盒子预装 Moonlight 客户端专属功能 —— USBIP 和 Samba 随客户端系统层面集成，公开版 Moonlight 客户端拿不到这些能力。
+                {zh
+                  ? '盒子预装 Moonlight 客户端专属功能 —— USBIP 和 Samba 随客户端系统层面集成，公开版 Moonlight 客户端拿不到这些能力。'
+                  : "Exclusive to the box's pre-installed Moonlight client — USBIP and Samba are integrated at the system level and aren't available in the public Moonlight client."}
               </p>
             </div>
           </div>
           <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-gradient-to-r from-neon-amber to-neon-amber-soft px-4 py-2 text-sm font-semibold text-bg-base shadow-neon-amber transition group-hover:brightness-110 sm:self-auto">
-            查看预装盒子高级特性
+            {zh ? '查看预装盒子高级特性' : 'See pre-loaded box features'}
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
               <path
                 d="M5 12h14m0 0-4-4m4 4-4 4"
@@ -560,10 +560,8 @@ export default async function HomePage({
             </div>
           </section>
 
-          {/* 预装盒子专区入口：仅中文首页显示。
-              英文首页不展示这个 banner，避免把"硬件独占"的卖点
-              推给暂未提供英文文档的访客。 */}
-          {locale === 'zh' && <BoxPromoBanner locale={locale as Locale} />}
+          {/* 预装盒子专区入口：中英文首页均显示，文案按 locale 切换。 */}
+          <BoxPromoBanner locale={locale as Locale} />
 
           {/* 企业局域网入口：中英文首页均显示，文案按 locale 切换。 */}
           <EnterprisePromoBanner locale={locale as Locale} />

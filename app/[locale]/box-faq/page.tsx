@@ -1,4 +1,3 @@
-import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SectionContext } from '@/components/SectionContext';
@@ -11,10 +10,7 @@ import {
 } from '@/lib/jsonld-schemas';
 
 /**
- * 预装盒子 FAQ 页 (zh-only)。
- *
- * 与 `/box` 概览页一致：英文模式返回 **404** 而不是重定向到 `/zh` 首页
- * （原因详见 `app/[locale]/box/page.tsx` 的文件头注释）。
+ * 预装盒子 FAQ 页（双语）。文案位于 `boxFaq` 命名空间（zh.json / en.json）。
  */
 export async function generateMetadata({
   params,
@@ -22,9 +18,6 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  if (locale === 'en') {
-    notFound();
-  }
   setRequestLocale(locale);
   const t = await getTranslations('boxFaq');
   const title = t.has('seoTitle') ? t('seoTitle') : t('title');
@@ -32,7 +25,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: makeAlternates(locale, '/box-faq', ['zh']),
+    alternates: makeAlternates(locale, '/box-faq'),
     openGraph: {
       title,
       description,
@@ -55,10 +48,6 @@ export default async function BoxFaqPage({
 }) {
   const { locale: rawLocale } = await params;
 
-  if (rawLocale === 'en') {
-    notFound();
-  }
-
   setRequestLocale(rawLocale);
   const t = await getTranslations('boxFaq');
   const items = t.raw('items') as { q: string; a: string }[];
@@ -76,7 +65,7 @@ export default async function BoxFaqPage({
           [
             { path: '', name: homeCrumbLabel(rawLocale) },
             { path: '/box', name: sectionCrumbLabel(rawLocale, 'box') },
-            { path: '/box-faq', name: '常见问题' },
+            { path: '/box-faq', name: pageCrumbLabel(rawLocale, 'faq') },
           ],
           rawLocale as Locale,
         )}
