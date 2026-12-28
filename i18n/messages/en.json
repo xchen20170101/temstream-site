@@ -2,7 +2,7 @@
   "nav": {
     "home": "Home",
     "wan": "WAN",
-    "lan": "LAN"
+    "lan": "Personal LAN"
   },
   "wanOverview": {
     "eyebrow": "Public internet (WAN) · Anywhere",
@@ -27,10 +27,10 @@
     }
   },
   "lanOverview": {
-    "eyebrow": "Home network (LAN) · Recommended",
-    "title": "Stream your living-room PC to any room",
+    "eyebrow": "Personal LAN · Recommended",
+    "title": "Personal LAN streaming: your living-room PC to any room",
     "subtitle": "Just Sunshine + Moonlight. Open Moonlight's login page, type in Sunshine's LAN IP and access password, and start streaming. Direct same-subnet, easily 4K HDR / 120fps, nothing exposed to the public internet.",
-    "seoTitle": "Home-network streaming guide · Same-subnet, lowest latency",
+    "seoTitle": "Personal LAN streaming guide · Same-subnet, lowest latency",
     "seoDescription": "Stream from your gaming PC to any room on the same subnet with Sunshine + Moonlight. No portal, no port forwarding, no public exposure. Comfortably 4K HDR @ 120fps / 150 Mbps, latency under 30 ms. The recommended setup for home.",
     "cards": {
       "cta": "Open",
@@ -106,7 +106,7 @@
       },
       "lan": {
         "eyebrow": "Scenario 2",
-        "title": "Stream over your home network",
+        "title": "Stream over your personal LAN",
         "tagline": "Send your living-room PC to the bedroom / balcony / TV",
         "desc": "Just Sunshine + Moonlight. No portal, no port forwarding. On the same subnet, open Moonlight's login page, type in Sunshine's LAN IP and access password, and you're streaming. Easily hits 4K HDR @ 120fps. Lowest latency, highest picture quality. The recommended setup for home use.",
         "bullets": [
@@ -114,8 +114,8 @@
           "Comfortably 4K 120fps / 150 Mbps over gigabit wired",
           "No public exposure — smallest attack surface"
         ],
-        "ctaPrimary": "Get the apps (LAN)",
-        "ctaSecondary": "Read the LAN tutorial",
+        "ctaPrimary": "Get the apps (Personal LAN)",
+        "ctaSecondary": "Read the Personal LAN tutorial",
         "links": {
           "tutorial": "Tutorial",
           "faq": "FAQ"
@@ -280,13 +280,13 @@
     }
   },
   "lanDownload": {
-    "title": "LAN download",
+    "title": "Personal LAN download",
     "subtitle": "For a LAN-only setup you only need two pieces of software — Sunshine (host) and Moonlight (client). The management portal is optional. These are the same v1.0 builds; install Sunshine on your gaming PC first, then Moonlight on the device you want to play on.",
-    "seoTitle": "LAN Sunshine + Moonlight download · temstream",
-    "seoDescription": "Sunshine + Moonlight v1.0 binaries for LAN-only setups, ordered for LAN-first deployment. Install Sunshine on the gaming PC, then Moonlight on the client device — type IP + password on the login page and stream.",
-    "clientTitle": "Moonlight client (LAN)",
+    "seoTitle": "Personal LAN Sunshine + Moonlight download · temstream",
+    "seoDescription": "Sunshine + Moonlight v1.0 binaries for Personal LAN setups, ordered for a Personal LAN-first deployment. Install Sunshine on the gaming PC, then Moonlight on the client device — type IP + password on the login page and stream.",
+    "clientTitle": "Moonlight client (Personal LAN)",
     "clientSubtitle": "Runs on the device you want to play on. Open the login page, type in Sunshine's LAN IP and access password, and you're in.",
-    "serverTitle": "Sunshine host (LAN)",
+    "serverTitle": "Sunshine host (Personal LAN)",
     "serverSubtitle": "Runs on your gaming PC. It listens on its LAN port and exposes an HTTP service to Moonlight on the same subnet.",
     "downloadBtn": "Download",
     "mirrorBtn": "Mirror",
@@ -300,10 +300,10 @@
     "installOrderBody": "① Install Sunshine on your gaming PC and set an access password. ② On the client device, open Moonlight and type Sunshine's LAN IP + password on the login page."
   },
   "lanTutorial": {
-    "title": "Start LAN streaming in 4 steps",
+    "title": "Start Personal LAN streaming in 4 steps",
     "subtitle": "Just two pieces of software — no portal, no port forwarding. Everything happens on the same subnet.",
-    "seoTitle": "LAN streaming tutorial · 4 steps, IP + password",
-    "seoDescription": "Start LAN streaming in 4 steps: install Sunshine → set the access password → install Moonlight → type IP + password on the login page. No portal, no port forwarding, no public exposure. Lowest latency, highest quality.",
+    "seoTitle": "Personal LAN streaming tutorial · 4 steps, IP + password",
+    "seoDescription": "Start Personal LAN streaming in 4 steps: install Sunshine → set the access password → install Moonlight → type IP + password on the login page. No portal, no port forwarding, no public exposure. Lowest latency, highest quality.",
     "steps": [
       {
         "title": "Install Sunshine on your gaming PC",
@@ -324,10 +324,10 @@
     ]
   },
   "lanFaq": {
-    "title": "LAN FAQ",
+    "title": "Personal LAN FAQ",
     "subtitle": "Same-subnet reachability, fixed IP, password login, bitrate choice, and local permissions — typical LAN questions.",
-    "seoTitle": "LAN streaming FAQ · Same-subnet troubleshooting",
-    "seoDescription": "LAN streaming troubleshooting: won't connect, forgot password, fixed IP, bitrate, AV quarantine, multi-user, sleep / wake. With a one-page quick reference.",
+    "seoTitle": "Personal LAN streaming FAQ · Same-subnet troubleshooting",
+    "seoDescription": "Personal LAN streaming troubleshooting: won't connect, forgot password, fixed IP, bitrate, AV quarantine, multi-user, sleep / wake. With a one-page quick reference.",
     "items": [
       {
         "q": "Do I need the management portal for a LAN-only setup?",
@@ -367,7 +367,7 @@
       }
     ],
     "quickRef": {
-      "title": "LAN quick reference",
+      "title": "Personal LAN quick reference",
       "phenomenon": "Symptom",
       "action": "What to do first",
       "rows": [

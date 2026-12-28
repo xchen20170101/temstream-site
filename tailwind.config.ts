@@ -18,7 +18,7 @@ const config: Config = {
           cyan: '#22d3ee',
           pink: '#ec4899',
           green: '#34d399',
-          // 预装盒子板块专用琥珀色调：与广域网（violet）、局域网（cyan）
+          // 预装盒子板块专用琥珀色调：与广域网（violet）、个人局域网（cyan）
           // 拉开视觉距离，让"硬件独占"在站内一眼可辨。
           amber: '#f59e0b',
           'amber-soft': '#fbbf24',

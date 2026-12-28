@@ -102,7 +102,7 @@ export function sectionCrumbLabel(
   if (section === 'box') {
     return '预装盒子';
   }
-  return locale === 'zh' ? '局域网' : 'LAN';
+  return locale === 'zh' ? '个人局域网' : 'Personal LAN';
 }
 
 /**

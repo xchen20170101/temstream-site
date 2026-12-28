@@ -2,7 +2,7 @@
   "nav": {
     "home": "首页",
     "wan": "广域网",
-    "lan": "局域网",
+    "lan": "个人局域网",
     "box": "预装盒子"
   },
   "wanOverview": {
@@ -28,11 +28,11 @@
     }
   },
   "lanOverview": {
-    "eyebrow": "局域网 (LAN) · 家用首选",
-    "title": "局域网串流：把客厅 PC 串到任意房间",
+    "eyebrow": "个人局域网 (LAN) · 家用首选",
+    "title": "个人局域网串流：把客厅 PC 串到任意房间",
     "subtitle": "只用 Sunshine + Moonlight，在 Moonlight 登录页填入 Sunshine 的局域网 IP 与访问密码即可开始串流。同子网直连，4K HDR / 120fps 拉到顶，零公网暴露。",
-    "seoTitle": "局域网串流指南 · 同子网直连，最低延迟",
-    "seoDescription": "局域网（LAN）场景下用 Sunshine 服务端 + Moonlight 客户端直连串流：免管理端、免端口映射、免公网暴露，4K HDR @ 120fps / 150 Mbps，延迟 < 30ms，家用首选。",
+    "seoTitle": "个人局域网串流指南 · 同子网直连，最低延迟",
+    "seoDescription": "个人局域网（LAN）场景下用 Sunshine 服务端 + Moonlight 客户端直连串流：免管理端、免端口映射、免公网暴露，4K HDR @ 120fps / 150 Mbps，延迟 < 30ms，家用首选。",
     "cards": {
       "cta": "进入",
       "download": {
@@ -107,7 +107,7 @@
       },
       "lan": {
         "eyebrow": "场景二",
-        "title": "局域网串流",
+        "title": "个人局域网串流",
         "tagline": "把客厅 PC 串到卧室 / 阳台 / 电视",
         "desc": "只用 Sunshine + Moonlight，免管理端、免端口映射。同子网下在 Moonlight 登录页填入 Sunshine 的局域网 IP 与访问密码即可直连串流，画质可拉到 4K HDR @ 120fps，延迟最低、画质最高，是家用最推荐的方案。",
         "bullets": [
@@ -115,8 +115,8 @@
           "千兆有线下轻松 4K 120fps / 150 Mbps",
           "完全免公网暴露,攻击面最小"
         ],
-        "ctaPrimary": "下载（局域网）",
-        "ctaSecondary": "局域网教程",
+        "ctaPrimary": "下载（个人局域网）",
+        "ctaSecondary": "个人局域网教程",
         "links": {
           "tutorial": "教程",
           "faq": "常见问题"
@@ -283,13 +283,13 @@
     }
   },
   "lanDownload": {
-    "title": "局域网下载",
+    "title": "个人局域网下载",
     "subtitle": "局域网场景下只需要 Sunshine（服务端）和 Moonlight（客户端）两套软件；管理端在局域网中是可选的。下面是同一套 v1.0 安装包，按局域网优先排序：先在游戏 PC 上装 Sunshine，再到客户端设备上装 Moonlight。",
-    "seoTitle": "局域网 Sunshine + Moonlight 下载 · temstream",
-    "seoDescription": "局域网场景下 Sunshine + Moonlight v1.0 安装包，按局域网优先顺序给出。先在游戏 PC 装 Sunshine，再到客户端设备装 Moonlight，登录页填 IP+密码即连。",
-    "clientTitle": "Moonlight 客户端（局域网）",
+    "seoTitle": "个人局域网 Sunshine + Moonlight 下载 · temstream",
+    "seoDescription": "个人局域网场景下 Sunshine + Moonlight v1.0 安装包，按个人局域网优先顺序给出。先在游戏 PC 装 Sunshine，再到客户端设备装 Moonlight，登录页填 IP+密码即连。",
+    "clientTitle": "Moonlight 客户端（个人局域网）",
     "clientSubtitle": "运行在你想玩游戏的设备上；打开后在其登录页直接填入 Sunshine 的局域网 IP 与访问密码即可连接。",
-    "serverTitle": "Sunshine 服务端（局域网）",
+    "serverTitle": "Sunshine 服务端（个人局域网）",
     "serverSubtitle": "运行在你的游戏 PC 上。它会监听局域网端口，并把 HTTP 服务暴露给同一子网内的 Moonlight。",
     "downloadBtn": "下载",
     "mirrorBtn": "备用镜像",
@@ -303,10 +303,10 @@
     "installOrderBody": "① 先在游戏 PC 上装 Sunshine 并设置访问密码。② 在客户端设备的 Moonlight 登录页直接填入 Sunshine 的局域网 IP 与密码即可。"
   },
   "lanTutorial": {
-    "title": "局域网 4 步快速开始",
+    "title": "个人局域网 4 步快速开始",
     "subtitle": "只装 Sunshine 与 Moonlight，免管理端、免端口映射，全程在同子网内完成。",
-    "seoTitle": "局域网串流教程 · 4 步 IP+密码直连",
-    "seoDescription": "局域网 4 步串流：装 Sunshine → 设访问密码 → 装 Moonlight → 登录页填 IP+密码。免管理端、免端口映射、免公网暴露，延迟最低，画质最高。",
+    "seoTitle": "个人局域网串流教程 · 4 步 IP+密码直连",
+    "seoDescription": "个人局域网 4 步串流：装 Sunshine → 设访问密码 → 装 Moonlight → 登录页填 IP+密码。免管理端、免端口映射、免公网暴露，延迟最低，画质最高。",
     "steps": [
       {
         "title": "在游戏 PC 上安装 Sunshine",
@@ -327,10 +327,10 @@
     ]
   },
   "lanFaq": {
-    "title": "局域网常见问题",
+    "title": "个人局域网常见问题",
     "subtitle": "围绕同子网可达、固定 IP、密码登录、码率选择、本地权限等典型局域网问题。",
-    "seoTitle": "局域网串流常见问题 · 同子网排错",
-    "seoDescription": "局域网串流的常见问题与排错：连不上、密码、固定 IP、码率、杀软隔离、多用户、睡眠唤醒等，附一页速查表。",
+    "seoTitle": "个人局域网串流常见问题 · 同子网排错",
+    "seoDescription": "个人局域网串流的常见问题与排错：连不上、密码、固定 IP、码率、杀软隔离、多用户、睡眠唤醒等，附一页速查表。",
     "items": [
       {
         "q": "局域网场景下需要装管理端吗？",
@@ -370,7 +370,7 @@
       }
     ],
     "quickRef": {
-      "title": "局域网一页速查",
+      "title": "个人局域网一页速查",
       "phenomenon": "现象",
       "action": "先做什么",
       "rows": [

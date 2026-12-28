@@ -287,7 +287,7 @@ export interface BreadcrumbInput {
  *
  * Convention used by this site:
  *   - Crumb 1: locale root ("首页" / "Home")
- *   - Crumb 2: section root ("广域网" / "WAN" or "局域网" / "LAN")
+ *   - Crumb 2: section root ("广域网" / "WAN" or "个人局域网" / "Personal LAN")
  *   - Crumb 3: leaf page ("下载" / "Download", etc.)
  *
  * The `item` URL is resolved against `SITE_URL` so the breadcrumb

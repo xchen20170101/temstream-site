@@ -46,26 +46,26 @@ export function SectionContext({ locale, section, switchHref }: SectionContextPr
           sectionName: '广域网 (WAN)',
           sectionShort: 'WAN',
           desc: '出门在外也要玩家里电脑 —— VPN / 管理端 / 公网访问',
-          switchTo: '切换到 局域网',
+          switchTo: '切换到 个人局域网',
           overview: '广域网概览',
         }
       : {
-          sectionName: '局域网 (LAN)',
+          sectionName: '个人局域网 (LAN)',
           sectionShort: 'LAN',
           desc: '客厅 PC 串到卧室 / 阳台 / 电视 —— 同子网直连，最快最稳',
           switchTo: '切换到 广域网',
-          overview: '局域网概览',
+          overview: '个人局域网概览',
         };
   const labelsEn = isWan
     ? {
         sectionName: 'Public internet (WAN)',
         sectionShort: 'WAN',
         desc: 'Reach your home PC from anywhere — VPN / portal / public-internet access',
-        switchTo: 'Switch to LAN',
+        switchTo: 'Switch to Personal LAN',
         overview: 'WAN overview',
       }
     : {
-        sectionName: 'Home network (LAN)',
+        sectionName: 'Personal LAN',
         sectionShort: 'LAN',
         desc: 'Living-room PC to bedroom / balcony / TV — direct same-subnet, fastest path',
         switchTo: 'Switch to WAN',

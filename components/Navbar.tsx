@@ -35,7 +35,7 @@ const links: NavLink[] = [
 
 /**
  * Top-level navigation. The structure is intentionally minimal:
- *   Home  ·  广域网  ·  局域网
+ *   Home  ·  广域网  ·  个人局域网
  * The two section entries lead to overview pages (`/wan` and `/lan`) that
  * list the section's sub-pages — this matches the product mental model
  * where the home page introduces the product and each scenario is its

@@ -554,7 +554,7 @@ export default async function HomePage({
             </svg>
           </Link>
           <Link href={`/${locale}/lan`} className="btn-ghost">
-            {locale === 'zh' ? '进入局域网' : 'Enter LAN mode'}
+            {locale === 'zh' ? '进入个人局域网' : 'Enter Personal LAN mode'}
           </Link>
         </div>
       </section>
