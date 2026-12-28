@@ -111,6 +111,7 @@ export type SitePath = (typeof SITE_PAGES)[number];
 export const ZH_ONLY_PAGES = [
   '/box',
   '/box-faq',
+  '/enterprise-lan',
 ] as const;
 
 export type ZhOnlyPath = (typeof ZH_ONLY_PAGES)[number];
@@ -123,3 +124,9 @@ export type ZhOnlyPath = (typeof ZH_ONLY_PAGES)[number];
  */
 export const BOX_PURCHASE_URL =
   'https://item.taobao.com/item.htm?ft=t&id=1101766674134&spm=a21dvs.23580594.0.0.47b32c1bIrNA1v';
+
+/**
+ * 企业局域网方案的「联系演示 / 获取部署方案」外链。
+ * 由 /zh/enterprise-lan 页面的 CTA 按钮使用；外链一律新窗口打开。
+ */
+export const ENTERPRISE_CONTACT_URL = 'https://www.mnpcc.cn/';

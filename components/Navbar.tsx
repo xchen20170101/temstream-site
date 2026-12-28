@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Logo } from './Logo';
 import { LocaleSwitcher } from './LocaleSwitcher';
 
-type SectionTone = 'default' | 'wan' | 'lan' | 'box';
+type SectionTone = 'default' | 'wan' | 'lan' | 'enterprise' | 'box';
 
 type NavLink = {
   href: string;
@@ -16,12 +16,12 @@ type NavLink = {
    * (e.g. `box` is only present in the zh translation), in which case
    * the entry is only rendered when the translation exists.
    */
-  key: 'home' | 'wan' | 'lan' | 'box' | null;
+  key: 'home' | 'wan' | 'lan' | 'enterprise' | 'box' | null;
   /**
-   * Visual style hint. `wan` renders with the violet accent and `lan` with
-   * the cyan accent, so the two sections read as parallel rather than as
-   * sibling list items. `box` uses amber to mark the 预装盒子 section as
-   * a hardware-only zh-locale page.
+   * Visual style hint. `wan` renders with the violet accent, `lan` with
+   * the cyan accent, `enterprise` with the green accent, and `box` with
+   * amber, so the sections read as parallel rather than as sibling list
+   * items.
    */
   tone: SectionTone;
 };
@@ -30,6 +30,7 @@ const links: NavLink[] = [
   { href: '/', key: 'home', tone: 'default' },
   { href: '/wan', key: 'wan', tone: 'wan' },
   { href: '/lan', key: 'lan', tone: 'lan' },
+  { href: '/enterprise-lan', key: 'enterprise', tone: 'enterprise' },
   { href: '/box', key: 'box', tone: 'box' },
 ];
 
@@ -80,9 +81,12 @@ export function Navbar({ locale }: { locale: string }) {
                   normalized === '/faq'
                 : link.tone === 'lan'
                   ? normalized === '/lan' || normalized.startsWith('/lan-')
-                  : link.tone === 'box'
-                    ? normalized === '/box' || normalized.startsWith('/box-')
-                    : normalized === link.href;
+                  : link.tone === 'enterprise'
+                    ? normalized === '/enterprise-lan' ||
+                      normalized.startsWith('/enterprise-lan/')
+                    : link.tone === 'box'
+                      ? normalized === '/box' || normalized.startsWith('/box-')
+                      : normalized === link.href;
 
             // Per-tone style bundles. Active variants get a solid fill +
             // a 2px bottom indicator in the section colour so the tab reads
@@ -112,6 +116,20 @@ export function Navbar({ locale }: { locale: string }) {
                     }
                   : {
                       tab: 'text-neon-cyan/70 hover:text-neon-cyan hover:bg-neon-cyan/10',
+                      bar: 'bg-transparent',
+                      idleText: '',
+                    };
+              }
+              if (link.tone === 'enterprise') {
+                // 企业局域网：green 调，与 WAN（violet）、个人局域网（cyan）区分。
+                return active
+                  ? {
+                      tab: 'bg-neon-green/25 text-white shadow-[0_0_18px_-4px_rgba(52,211,153,0.6)]',
+                      bar: 'bg-neon-green shadow-[0_0_10px_rgba(52,211,153,0.9)]',
+                      idleText: 'text-neon-green/80',
+                    }
+                  : {
+                      tab: 'text-neon-green/70 hover:text-neon-green hover:bg-neon-green/10',
                       bar: 'bg-transparent',
                       idleText: '',
                     };

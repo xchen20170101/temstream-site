@@ -94,13 +94,16 @@ export function homeCrumbLabel(locale: string): string {
  */
 export function sectionCrumbLabel(
   locale: string,
-  section: 'wan' | 'lan' | 'box',
+  section: 'wan' | 'lan' | 'box' | 'enterprise',
 ): string {
   if (section === 'wan') {
     return locale === 'zh' ? '广域网' : 'WAN';
   }
   if (section === 'box') {
     return '预装盒子';
+  }
+  if (section === 'enterprise') {
+    return '企业局域网';
   }
   return locale === 'zh' ? '个人局域网' : 'Personal LAN';
 }
