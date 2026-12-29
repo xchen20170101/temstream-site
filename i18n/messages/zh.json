@@ -51,18 +51,20 @@
       ]
     },
     "cards": {
-      "cta": "进入",
       "download": {
         "title": "下载",
-        "desc": "Sunshine（服务端）与 Moonlight（客户端）v1.0 双镜像下载。广域网方案的所有软件包都在这一页。"
+        "desc": "Sunshine（服务端）与 Moonlight（客户端）v1.0 双镜像下载。广域网方案的所有软件包都在这一页。",
+        "cta": "下载 Sunshine 与 Moonlight"
       },
       "tutorial": {
         "title": "教程",
-        "desc": "4 步注册管理端账号、配置 Sunshine、用 Moonlight 登录并开始串流。"
+        "desc": "4 步注册管理端账号、配置 Sunshine、用 Moonlight 登录并开始串流。",
+        "cta": "4 步广域网教程"
       },
       "faq": {
         "title": "常见问题",
-        "desc": "账号 / 设备列表 / 隧道 / 黑屏 / 离线 等典型广域网排错问题。"
+        "desc": "账号 / 设备列表 / 隧道 / 黑屏 / 离线 等典型广域网排错问题。",
+        "cta": "广域网常见问题"
       }
     }
   },
@@ -81,18 +83,20 @@
       ]
     },
     "cards": {
-      "cta": "进入",
       "download": {
         "title": "下载",
-        "desc": "Sunshine + Moonlight v1.0 同一套安装包，按局域网优先顺序给出。"
+        "desc": "Sunshine + Moonlight v1.0 同一套安装包，按局域网优先顺序给出。",
+        "cta": "下载 Sunshine 与 Moonlight"
       },
       "tutorial": {
         "title": "教程",
-        "desc": "4 步从零开始：装 Sunshine → 设访问密码 → 装 Moonlight → 在登录页填 IP + 密码直连。"
+        "desc": "4 步从零开始：装 Sunshine → 设访问密码 → 装 Moonlight → 在登录页填 IP + 密码直连。",
+        "cta": "4 步局域网教程"
       },
       "faq": {
         "title": "常见问题",
-        "desc": "连不上 / 密码忘了 / 杀软隔离 / 多用户 / 睡眠唤醒 等典型局域网问题。"
+        "desc": "连不上 / 密码忘了 / 杀软隔离 / 多用户 / 睡眠唤醒 等典型局域网问题。",
+        "cta": "局域网常见问题"
       }
     }
   },
@@ -146,7 +150,7 @@
       "aria": "预装盒子高级特性",
       "label": "预装 Moonlight 客户端专属",
       "title": "USBIP · 借盒子 USB 给游戏 PC ｜ Samba · 把盒子存储挂给游戏 PC",
-      "desc": "盒子预装 Moonlight 客户端专属功能 —— USBIP 和 Samba 随客户端系统层面集成，公开版 Moonlight 客户端拿不到这些能力。",
+      "desc": "盒子预装 Moonlight 客户端专属功能 —— USBIP 和 Samba 随客户端系统层面集成，本站 Moonlight 客户端（非盒子版）拿不到这些能力。",
       "cta": "查看预装盒子高级特性"
     },
     "enterprisePromo": {
@@ -338,7 +342,7 @@
       },
       {
         "q": "这套方案是真的免费吗？有没有隐藏收费或订阅？",
-        "a": "是真的免费。Sunshine 和 Moonlight 都是开源软件（GPL 协议），没有广告、没有内购、没有订阅，也没有所谓「Pro 版」；本站提供的下载与教程同样不收费。\n\n站内唯一涉及付费的是「预装盒子」这款硬件——它内置了预装的 Moonlight 客户端并集成 USBIP / Samba 等能力，在淘宝官方店铺购买。不买盒子也完全不影响使用：公开版 Moonlight + Sunshine 就能完成全套串流。"
+        "a": "是真的免费。Sunshine 和 Moonlight 都是开源软件（GPL 协议），没有广告、没有内购、没有订阅，也没有所谓「Pro 版」；本站提供的下载与教程同样不收费。\n\n站内唯一涉及付费的是「预装盒子」这款硬件——它内置了预装的 Moonlight 客户端并集成 USBIP / Samba 等能力，在淘宝官方店铺购买。不买盒子也完全不影响使用：本站提供的 Moonlight + Sunshine 就能完成全套串流。"
       },
       {
         "q": "Moonlight + Sunshine 和 Parsec、Steam Link 有什么区别？",
@@ -563,8 +567,8 @@
     "title": "预装盒子独占的两个高级特性",
     "subtitle": "把盒子 USB 端口和存储\"借给\"游戏 PC —— 游戏 PC 通过 USBIP 借用盒子 USB、挂载盒子共享盘，Moonlight 客户端只管看画面和回传手柄输入。",
     "seoTitle": "预装盒子高级特性 · USBIP 与 Samba · temstream",
-    "seoDescription": "预装盒子独家提供 USBIP 与 Samba 两个高级特性：把盒子 USB 端口和存储借给游戏 PC 用，公开版 Moonlight 客户端拿不到这些能力。",
-    "exclusiveBanner": "预装 Moonlight 客户端专属 · 公开版 Moonlight 客户端拿不到这两个特性",
+    "seoDescription": "预装盒子独家提供 USBIP 与 Samba 两个高级特性：把盒子 USB 端口和存储借给游戏 PC 用，本站 Moonlight 客户端（非盒子版）拿不到这些能力。",
+    "exclusiveBanner": "预装 Moonlight 客户端专属 · 本站 Moonlight 客户端（非盒子版）拿不到这两个特性",
     "usbiptitle": "USBIP：远程“借”用 USB 设备",
     "usbipTagline": "USB over IP —— 设备插在盒子上，游戏 PC 用起来跟插在本地一样",
     "usbipDesc": "USBIP 是一种\"USB over IP\"技术：把插在预装盒子上的 USB 设备（软件加密狗、U 盾、外置声卡、数位板等）通过网络\"借\"给游戏 PC 远程使用。游戏 PC 上无需重新插拔，识别、使用、卸载都跟设备真的插在本地一模一样；Moonlight 客户端照常接收游戏 PC 串流出来的画面。键鼠 / 手柄等 HID 输入设备由 Moonlight 自带输入合成直传，不走 USBIP。",
@@ -584,9 +588,9 @@
       "多 PC 共享一份游戏库：多台游戏 PC 同时在串流时挂载盒子共享盘，共用同一份游戏文件；游戏下装一次，全家都能用。"
     ],
     "compareTitle": "开源版 vs 预装盒子：一眼对照",
-    "compareSubtitle": "USBIP 和 Samba 是预装盒子预装 Moonlight 客户端的专属功能，公开版 Moonlight 客户端拿不到。",
+    "compareSubtitle": "USBIP 和 Samba 是预装盒子预装 Moonlight 客户端的专属功能，本站 Moonlight 客户端（非盒子版）拿不到。",
     "compareColFeat": "特性",
-    "compareColOpensource": "自装方案（Sunshine + 公开版 Moonlight）",
+    "compareColOpensource": "自装方案（Sunshine + 本站 Moonlight（非盒子版））",
     "compareColBox": "预装盒子",
     "compareUsbip": "USBIP：远程借用 USB 设备",
     "compareSamba": "Samba：串流期间文件共享盘",
@@ -617,7 +621,7 @@
     "title": "预装盒子常见问题",
     "subtitle": "围绕\"盒子还没到能不能先顶上\"、\"能不能补装\"、\"Samba 安不安全\"等大家最关心的几类问题。",
     "seoTitle": "预装盒子常见问题 · USBIP / Samba · temstream",
-    "seoDescription": "预装盒子相关疑问：盒子未到时如何过渡、能否在公开版 Moonlight 客户端上补 USBIP / Samba、Samba 共享盘的安全与权限、并发与延迟等。",
+    "seoDescription": "预装盒子相关疑问：盒子未到时如何过渡、能否在本站 Moonlight 客户端（非盒子版）上补 USBIP / Samba、Samba 共享盘的安全与权限、并发与延迟等。",
     "items": [
       {
         "q": "在哪里购买预装盒子？",
@@ -625,11 +629,11 @@
       },
       {
         "q": "预装盒子还没到 / 不在手边，能不能先用自己的手机/电脑顶上当 Moonlight 客户端？",
-        "a": "可以。预装盒子里预装的是 Moonlight 客户端，行为跟你在手机/笔记本/电视上装的公开版 Moonlight 完全一样——都是 Moonlight，都按相同的方式连游戏 PC 串流。\n\n你可以：\n\n1. 在游戏 PC 上装 Sunshine（这是串流主机，必须装）；\n2. 在任意客户端设备（手机/笔记本/电视/平板）上装公开版 Moonlight，按本网站的局域网 / 广域网教程直接开串流；\n3. 等预装盒子到了之后，把客户端设备换成盒子（盒子本身就预装 Moonlight）即可。\n\n有一点要清楚：USBIP 和 Samba 是「盒子预装 Moonlight 客户端」的专属功能——公开版 Moonlight 客户端没有这俩能力，不管装到哪台设备上。必须等盒子到了，用盒子里的 Moonlight 才能开。"
+        "a": "可以。预装盒子里预装的是 Moonlight 客户端，行为跟在手机/笔记本/电视上装的 Moonlight 完全一样——都是 Moonlight，都按相同的方式连游戏 PC 串流。\n\n你可以：\n\n1. 在游戏 PC 上装 Sunshine（这是串流主机，必须装）；\n2. 在任意客户端设备（手机/笔记本/电视/平板）上安装本站提供的 Moonlight 客户端（到本站下载页下载，不要去别处装原生 / 公开版 Moonlight），按本网站的局域网 / 广域网教程直接开串流；\n3. 等预装盒子到了之后，把客户端设备换成盒子（盒子本身就预装 Moonlight）即可。\n\n有一点要清楚：USBIP 和 Samba 是「盒子预装 Moonlight 客户端」的专属功能——本站下载的 Moonlight（非盒子版）同样没有这俩能力，不管装到哪台设备上。必须等盒子到了，用盒子里的 Moonlight 才能开。"
       },
       {
         "q": "我已经自己装好了 Sunshine，还能补 USBIP / Samba 吗？",
-        "a": "不能，而且问题不在 Sunshine 侧——这两个功能「不是 Sunshine 提供的，是盒子预装 Moonlight 客户端的专属能力」。\n\nUSBIP 和 Samba 是盒子预装的 Moonlight 客户端在系统层面集成的（USBIP 是内核模块扩展，Samba 是常驻 SMB 服务）。公开版 Moonlight 客户端不管是装到手机、电脑、电视还是树莓派上，都没有这两个功能——它们不是\"差一个插件\"的问题，是 Moonlight 客户端本身就不带。\n\n如果你只是想要\"借用 USB 设备\"：\n\n• Windows 上可以试试 USB Network Gate、VirtualHere 等第三方软件，但它们一般是付费授权；\n• Linux 系统可以直接装 usbip 客户端，但配置繁琐，且需要 Linux 主机作为 USB 服务端。\n\n如果你只是想要\"文件共享\"：\n\n• Windows 自带\"高级共享\"；\n• macOS 自带\"文件共享\"；\n• Linux 装个 samba 服务也可以。\n\n但都不是\"开机即用、不依赖串流会话、多台游戏 PC 同时挂载、盒子预装 Moonlight 客户端\"那种一体化体验。想要这两个特性，唯一路径是买盒子。"
+        "a": "不能，而且问题不在 Sunshine 侧——这两个功能「不是 Sunshine 提供的，是盒子预装 Moonlight 客户端的专属能力」。\n\nUSBIP 和 Samba 是盒子预装的 Moonlight 客户端在系统层面集成的（USBIP 是内核模块扩展，Samba 是常驻 SMB 服务）。本站下载的 Moonlight（非盒子版）不管装到手机、电脑、电视还是树莓派上，都没有这两个功能——它们不是\"差一个插件\"的问题，是 Moonlight 客户端本身就不带。\n\n如果你只是想要\"借用 USB 设备\"：\n\n• Windows 上可以试试 USB Network Gate、VirtualHere 等第三方软件，但它们一般是付费授权；\n• Linux 系统可以直接装 usbip 客户端，但配置繁琐，且需要 Linux 主机作为 USB 服务端。\n\n如果你只是想要\"文件共享\"：\n\n• Windows 自带\"高级共享\"；\n• macOS 自带\"文件共享\"；\n• Linux 装个 samba 服务也可以。\n\n但都不是\"开机即用、不依赖串流会话、多台游戏 PC 同时挂载、盒子预装 Moonlight 客户端\"那种一体化体验。想要这两个特性，唯一路径是买盒子。"
       },
       {
         "q": "Samba 共享盘安不安全？怎么设权限？",
@@ -917,6 +921,29 @@
         "label": "个人局域网方案",
         "desc": "同子网直连的 4 步快速开始，免管理端、免端口映射。"
       }
+    ],
+    "sourcesTitle": "一手来源",
+    "sources": [
+      {
+        "label": "Sunshine 官方仓库（GitHub）",
+        "url": "https://github.com/LizardByte/Sunshine",
+        "note": "核实 Sunshine 的开源协议、平台支持与更新状态。"
+      },
+      {
+        "label": "Moonlight 官方仓库（GitHub）",
+        "url": "https://github.com/moonlight-stream/moonlight",
+        "note": "核实 Moonlight 支持的客户端平台（Windows / Android / iOS / Apple TV 等）。"
+      },
+      {
+        "label": "Parsec 定价页",
+        "url": "https://parsec.app/pricing",
+        "note": "核实 Parsec 免费版与付费版的实际限制口径。"
+      },
+      {
+        "label": "Steam Link 商店页",
+        "url": "https://store.steampowered.com/app/353420/Steam_Link/",
+        "note": "核实 Steam Link 的硬件产品状态。"
+      }
     ]
   },
   "performancePage": {
@@ -1094,6 +1121,19 @@
         "label": "局域网常见问题",
         "desc": "画质帧率、带宽延迟、防火墙与多用户等典型问题。"
       }
+    ],
+    "sourcesTitle": "一手来源",
+    "sources": [
+      {
+        "label": "Sunshine 官方仓库（GitHub）",
+        "url": "https://github.com/LizardByte/Sunshine",
+        "note": "核实 Sunshine 对硬件编码（NVENC / Quick Sync / AMF）的依赖与配置。"
+      },
+      {
+        "label": "Moonlight 官方仓库（GitHub）",
+        "url": "https://github.com/moonlight-stream/moonlight",
+        "note": "核实 Moonlight 的分辨率 / 帧率 / 位深选项。"
+      }
     ]
   },
   "devicesPage": {
@@ -1116,7 +1156,7 @@
           "客户端（Moonlight）：装在你要看画面、用手柄操作的设备上，负责解码显示，并把键鼠、手柄输入传回服务端。",
           "广域网场景（不在同一局域网）还需要 VPN（如 Tailscale）或 temstream 管理端把两端打通；局域网场景只用 Sunshine + Moonlight。"
         ],
-        "note": "预装盒子是例外：它出厂即预装 Moonlight 客户端，并集成 USBIP 与 Samba 两个专属能力；公开版 Moonlight 客户端没有这两个功能。"
+        "note": "预装盒子是例外：它出厂即预装 Moonlight 客户端，并集成 USBIP 与 Samba 两个专属能力；本站 Moonlight 客户端（非盒子版）没有这两个功能。"
       },
       {
         "id": "clients",
@@ -1293,6 +1333,19 @@
         "label": "广域网常见问题",
         "desc": "账号、设备离线、隧道未就绪、黑屏卡顿等排错。"
       }
+    ],
+    "sourcesTitle": "一手来源",
+    "sources": [
+      {
+        "label": "Moonlight 官方仓库（GitHub）",
+        "url": "https://github.com/moonlight-stream/moonlight",
+        "note": "核实 Moonlight 各客户端平台的官方版本与商店渠道。"
+      },
+      {
+        "label": "Sunshine 官方仓库（GitHub）",
+        "url": "https://github.com/LizardByte/Sunshine",
+        "note": "核实 Sunshine 主机端支持的操作系统与硬件要求。"
+      }
     ]
   },
   "troubleshootPage": {
@@ -1448,7 +1501,7 @@
           "找不到共享磁盘：它只在串流进行中存在，串流结束即消失；Sunshine 默认未开启共享文件夹，需在 Web 控制台开启。",
           "共享磁盘打不开：确认客户端与 Sunshine 主机在同一网络内，跨网络共享通常不可用。"
         ],
-        "note": "USBIP 与 Samba 是预装盒子的专属能力，公开版 Moonlight 客户端没有；相关限制见「盒子常见问题」。"
+        "note": "USBIP 与 Samba 是预装盒子的专属能力，本站 Moonlight 客户端（非盒子版）没有；相关限制见「盒子常见问题」。"
       }
     ],
     "faqTitle": "常见问题",
@@ -1503,6 +1556,19 @@
         "href": "/tutorial",
         "label": "广域网教程",
         "desc": "从安装 Sunshine 到首次串流的 4 个步骤"
+      }
+    ],
+    "sourcesTitle": "一手来源",
+    "sources": [
+      {
+        "label": "Sunshine 官方仓库（GitHub）",
+        "url": "https://github.com/LizardByte/Sunshine",
+        "note": "核实 Sunshine 常见报错与官方排查路径。"
+      },
+      {
+        "label": "Moonlight 官方仓库（GitHub）",
+        "url": "https://github.com/moonlight-stream/moonlight",
+        "note": "核实 Moonlight 连接失败与黑屏问题的官方说明。"
       }
     ]
   }

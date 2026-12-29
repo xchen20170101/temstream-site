@@ -74,22 +74,10 @@ export default async function LanFaqPage({
       <section className="container-x pb-16">
         <div className="mx-auto max-w-3xl space-y-3">
           {items.map((item, i) => (
-            <details
-              key={i}
-              className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition open:border-neon-cyan/40 open:bg-white/[0.05]"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-medium text-white">
-                <span>{item.q}</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-45"
-                  fill="none"
-                >
-                  <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                </svg>
-              </summary>
-              <FaqAnswer text={item.a} />
-            </details>
+            <div key={i} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+  <h3 className="text-base font-semibold text-white">{item.q}</h3>
+  <FaqAnswer text={item.a} />
+</div>
           ))}
         </div>
       </section>
@@ -101,7 +89,7 @@ export default async function LanFaqPage({
               {quickRef.title}
             </h2>
           </div>
-          <div className="glass-card mt-8 overflow-hidden p-0">
+          <div id="quick-table" className="glass-card mt-8 overflow-hidden p-0">
             <table className="w-full text-left text-sm">
               <thead className="border-b border-white/10 bg-white/[0.04] text-slate-200">
                 <tr>

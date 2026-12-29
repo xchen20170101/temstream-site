@@ -162,6 +162,7 @@ export function buildArticleSchema(input: ArticleSchemaInput): Thing {
     '@id': `${SITE_URL}#organization`,
     name: SITE_NAME,
     url: SITE_URL,
+    logo: `${SITE_URL}${SITE_LOGO_PATH}`,
   };
   return {
     '@context': 'https://schema.org',
@@ -170,6 +171,7 @@ export function buildArticleSchema(input: ArticleSchemaInput): Thing {
     headline,
     description,
     url,
+    image: `${SITE_URL}/opengraph-image`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     datePublished: CONTENT_UPDATED,
     dateModified: CONTENT_UPDATED,

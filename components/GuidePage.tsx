@@ -40,6 +40,13 @@ export interface GuideFaqItem {
   a: string;
 }
 
+export interface GuideSource {
+  label: string;
+  url: string;
+  /** Short note on what the source verifies. */
+  note: string;
+}
+
 export interface GuideRelatedLink {
   /** Locale-free pathname, e.g. `/performance`. */
   href: string;
@@ -60,6 +67,9 @@ export interface GuideContent {
   faq: GuideFaqItem[];
   relatedTitle: string;
   related: GuideRelatedLink[];
+  /** Primary-source references (optional; rendered as an h2 section). */
+  sourcesTitle?: string;
+  sources?: GuideSource[];
 }
 
 export interface GuidePageProps {
@@ -247,30 +257,35 @@ export function GuidePage({
             </h2>
             <div className="mt-5 space-y-3">
               {content.faq.map((item) => (
-                <details
-                  key={item.q}
-                  className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition open:border-white/20 open:bg-white/[0.05]"
-                >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-medium text-white">
-                    <span>{item.q}</span>
-                    <svg
-                      viewBox="0 0 24 24"
-                      className="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-45"
-                      fill="none"
-                    >
-                      <path
-                        d="M12 5v14M5 12h14"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </summary>
-                  <FaqAnswer text={item.a} />
-                </details>
+                <div key={item.q} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+  <h3 className="text-base font-semibold text-white">{item.q}</h3>
+  <FaqAnswer text={item.a} />
+</div>
               ))}
             </div>
           </section>
+
+          {content.sources && content.sources.length > 0 && content.sourcesTitle && (
+            <section className="mt-14">
+              <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                {content.sourcesTitle}
+              </h2>
+              <ul className="mt-5 space-y-3 text-sm leading-relaxed text-slate-300">
+                {content.sources.map((src) => (
+                  <li key={src.url} className="flex gap-2.5">
+                    <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-cyan" />
+                    <span>
+                      <a href={src.url} target="_blank" rel="noopener noreferrer nofollow" className="font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                        {src.label}
+                      </a>
+                      {' — '}
+                      {src.note}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* Related internal links */}
           <section className="mt-14">

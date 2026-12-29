@@ -28,7 +28,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: makeAlternates(locale, PATH),
-    openGraph: makeOpenGraph({ title, description, locale, path: PATH }),
+    openGraph: makeOpenGraph({ title, description, locale, path: PATH, type: 'article' }),
     twitter: makeTwitter({ title, description }),
   };
 }
@@ -52,6 +52,8 @@ export default async function DevicesPage({
     faq: rawList<GuideFaqItem>(t.raw('faq'), `${NAMESPACE}.faq`),
     relatedTitle: t('relatedTitle'),
     related: rawList<GuideRelatedLink>(t.raw('related'), `${NAMESPACE}.related`),
+    sourcesTitle: t.has('sourcesTitle') ? t('sourcesTitle') : undefined,
+    sources: t.has('sources') ? rawList<import('@/components/GuidePage').GuideSource>(t.raw('sources'), `${NAMESPACE}.sources`) : undefined,
   };
 
   return (

@@ -51,18 +51,20 @@
       ]
     },
     "cards": {
-      "cta": "Open",
       "download": {
         "title": "Download",
-        "desc": "Sunshine (host) and Moonlight (client) v1.0 dual mirrors. Everything you need for the WAN setup lives here."
+        "desc": "Sunshine (host) and Moonlight (client) v1.0 dual mirrors. Everything you need for the WAN setup lives here.",
+        "cta": "Download Sunshine & Moonlight"
       },
       "tutorial": {
         "title": "Tutorial",
-        "desc": "Four steps: register an account on the management portal, configure Sunshine, sign in on Moonlight, and start streaming."
+        "desc": "Four steps: register an account on the management portal, configure Sunshine, sign in on Moonlight, and start streaming.",
+        "cta": "4-step WAN tutorial"
       },
       "faq": {
         "title": "FAQ",
-        "desc": "Account / device list / tunnel / black screen / offline — typical WAN troubleshooting."
+        "desc": "Account / device list / tunnel / black screen / offline — typical WAN troubleshooting.",
+        "cta": "WAN FAQ"
       }
     }
   },
@@ -81,18 +83,20 @@
       ]
     },
     "cards": {
-      "cta": "Open",
       "download": {
         "title": "Download",
-        "desc": "Sunshine + Moonlight v1.0 — the same binaries as the WAN page, ordered for LAN-first deployment."
+        "desc": "Sunshine + Moonlight v1.0 — the same binaries as the WAN page, ordered for LAN-first deployment.",
+        "cta": "Download Sunshine & Moonlight"
       },
       "tutorial": {
         "title": "Tutorial",
-        "desc": "Four steps: install Sunshine → set the access password → install Moonlight → type IP + password on the login page to stream."
+        "desc": "Four steps: install Sunshine → set the access password → install Moonlight → type IP + password on the login page to stream.",
+        "cta": "4-step LAN tutorial"
       },
       "faq": {
         "title": "FAQ",
-        "desc": "Can't connect, forgot password, AV quarantine, multi-user, sleep / wake — typical LAN questions."
+        "desc": "Can't connect, forgot password, AV quarantine, multi-user, sleep / wake — typical LAN questions.",
+        "cta": "LAN FAQ"
       }
     }
   },
@@ -146,7 +150,7 @@
       "aria": "Pre-loaded box advanced features",
       "label": "Exclusive to the pre-loaded Moonlight client",
       "title": "USBIP · Lend the box's USB to the gaming PC ｜ Samba · Mount the box's storage on the gaming PC",
-      "desc": "Exclusive to the box's pre-installed Moonlight client — USBIP and Samba are integrated at the system level and aren't available in the public Moonlight client.",
+      "desc": "Exclusive to the box's pre-installed Moonlight client — USBIP and Samba are integrated at the system level and aren't available in the Moonlight client from this site (non-box edition).",
       "cta": "See pre-loaded box features"
     },
     "enterprisePromo": {
@@ -336,7 +340,7 @@
       },
       {
         "q": "Is this setup really free? Are there hidden fees or subscriptions?",
-        "a": "Yes, it is genuinely free. Sunshine and Moonlight are open-source software (GPL) with no ads, no in-app purchases, no subscription and no \"Pro edition\"; downloads and tutorials on this site are free as well.\n\nThe only paid item on this site is the pre-loaded box — a piece of hardware with a pre-installed Moonlight client and USBIP / Samba integration, sold through our official Taobao store. Not buying the box changes nothing about streaming: the public Moonlight client plus Sunshine gives you the full streaming experience."
+        "a": "Yes, it is genuinely free. Sunshine and Moonlight are open-source software (GPL) with no ads, no in-app purchases, no subscription and no \"Pro edition\"; downloads and tutorials on this site are free as well.\n\nThe only paid item on this site is the pre-loaded box — a piece of hardware with a pre-installed Moonlight client and USBIP / Samba integration, sold through our official Taobao store. Not buying the box changes nothing about streaming: the Moonlight client provided by this site plus Sunshine gives you the full streaming experience."
       },
       {
         "q": "How does Moonlight + Sunshine differ from Parsec or Steam Link?",
@@ -561,8 +565,8 @@
     "title": "Two exclusive advanced features on the pre-loaded box",
     "subtitle": "Lend the box's USB ports and storage to the gaming PC — the PC borrows USB devices over USBIP and mounts the box's shared drive, while Moonlight handles the stream as usual.",
     "seoTitle": "Pre-loaded Box Advanced Features · USBIP & Samba · temstream",
-    "seoDescription": "The pre-loaded box offers two exclusive advanced features: USBIP and Samba. Lend the box's USB ports and storage to your gaming PC. Public Moonlight clients don't have these capabilities.",
-    "exclusiveBanner": "Exclusive to the pre-loaded Moonlight client · Public Moonlight clients don't have these features",
+    "seoDescription": "The pre-loaded box offers two exclusive advanced features: USBIP and Samba. Lend the box's USB ports and storage to your gaming PC. Moonlight clients from this site (non-box edition) don't have these capabilities.",
+    "exclusiveBanner": "Exclusive to the pre-loaded Moonlight client · Moonlight clients from this site (non-box edition) don't have these features",
     "usbiptitle": "USBIP: Borrow USB devices remotely",
     "usbipTagline": "USB over IP — devices plugged into the box work on the gaming PC as if they were local",
     "usbipDesc": "USBIP is a \"USB over IP\" technology: it lets devices plugged into the pre-loaded box (software dongles, U-keys, external sound cards, drawing tablets, etc.) be borrowed over the network by the gaming PC. The gaming PC treats them exactly like locally attached devices — plug-and-play recognition, normal use, normal removal — while the Moonlight client continues receiving the streamed picture as usual. Keyboard, mouse and gamepad HID input is handled by Moonlight's built-in input emulation and does not go through USBIP.",
@@ -582,9 +586,9 @@
       "Multiple PCs share one game library: Several gaming PCs simultaneously mount the box's shared drive during their own streaming sessions and share the same game files. Install a game once, everyone uses it."
     ],
     "compareTitle": "At a glance: DIY setup vs. pre-loaded box",
-    "compareSubtitle": "USBIP and Samba are exclusive to the pre-loaded Moonlight client on the box. Public Moonlight clients don't have these capabilities.",
+    "compareSubtitle": "USBIP and Samba are exclusive to the pre-loaded Moonlight client on the box. Moonlight clients from this site (non-box edition) don't have these capabilities.",
     "compareColFeat": "Feature",
-    "compareColOpensource": "DIY setup (Sunshine + public Moonlight client)",
+    "compareColOpensource": "DIY setup (Sunshine + Moonlight client from this site (non-box edition))",
     "compareColBox": "Pre-loaded box",
     "compareUsbip": "USBIP: Borrow USB devices remotely",
     "compareSamba": "Samba: Shared drive during streaming",
@@ -615,7 +619,7 @@
     "title": "Pre-loaded box FAQ",
     "subtitle": "The most common questions: \"Where can I buy the box?\", \"Can I make do without it?\", \"Can I add these features?\", \"Is Samba secure?\"",
     "seoTitle": "Pre-loaded box FAQ · USBIP / Samba · temstream",
-    "seoDescription": "Pre-loaded box questions: where to buy the box, how to get started without it, whether USBIP / Samba can be added to a public Moonlight client, Samba security and permissions, concurrency and latency.",
+    "seoDescription": "Pre-loaded box questions: where to buy the box, how to get started without it, whether USBIP / Samba can be added to the Moonlight client from this site (non-box edition), Samba security and permissions, concurrency and latency.",
     "items": [
       {
         "q": "Where can I buy the pre-loaded box?",
@@ -623,11 +627,11 @@
       },
       {
         "q": "The pre-loaded box hasn't arrived yet / isn't at hand. Can I use my phone or PC as a Moonlight client in the meantime?",
-        "a": "Yes. The pre-loaded box runs a Moonlight client, which behaves exactly the same as the public Moonlight client you install on a phone, laptop or TV — same Moonlight, same way of connecting to the gaming PC for streaming.\n\nYou can:\n\n1. Install Sunshine on the gaming PC (this is the streaming host — it's mandatory).\n2. Install the public Moonlight client on any device (phone, laptop, TV, tablet) and stream directly following the LAN or WAN tutorials on this site.\n3. Once the pre-loaded box arrives, swap the client device for the box (which already has Moonlight pre-installed).\n\nOne thing to be clear about: USBIP and Samba are exclusive to the box's pre-installed Moonlight client — the public Moonlight client does not have these two capabilities, no matter what device it's installed on. You have to wait for the box and use the Moonlight client that comes with it to enable them."
+        "a": "Yes. The pre-loaded box runs a Moonlight client, which behaves exactly the same as the Moonlight client you install on a phone, laptop or TV — same Moonlight, same way of connecting to the gaming PC for streaming.\n\nYou can:/n/n1. Install Sunshine on the gaming PC (this is the streaming host — it's mandatory).\n2. Install the Moonlight client provided by this site on any device (phone, laptop, TV, tablet) — download it from this site's download page, and don't install the native / Moonlight client from this site (non-box edition) from elsewhere — then stream directly following the LAN or WAN tutorials on this site.\n3. Once the pre-loaded box arrives, swap the client device for the box (which already has Moonlight pre-installed).\n\nOne thing to be clear about: USBIP and Samba are exclusive to the box's pre-installed Moonlight client — the Moonlight client downloaded from this site (non-box edition) does not have these two capabilities either, no matter what device it's installed on. You have to wait for the box and use the Moonlight client that comes with it to enable them."
       },
       {
         "q": "I've already set up Sunshine on my own. Can I add USBIP / Samba?",
-        "a": "No — and the issue isn't on the Sunshine side. These two features are not provided by Sunshine; they are exclusive capabilities of the box's pre-installed Moonlight client.\n\nUSBIP and Samba are integrated into the box's pre-installed Moonlight client at the system level (USBIP as a kernel module extension, Samba as a persistent SMB service). The public Moonlight client — whether installed on a phone, PC, TV or Raspberry Pi — does not have these two features. They're not a matter of \"missing a plugin\"; the Moonlight client itself simply doesn't include them.\n\nIf you only need to \"borrow a USB device\":\n\n• On Windows, try USB Network Gate or VirtualHere (usually paid licenses).\n• On Linux, you can install the usbip client directly, but configuration is involved and requires a Linux host as the USB server.\n\nIf you only need \"file sharing\":\n\n• Windows has built-in \"Advanced Sharing\".\n• macOS has built-in \"File Sharing\".\n• Linux can run a samba service.\n\nBut none of these give you the plug-and-play, always-on, multi-PC mounting, pre-installed Moonlight client experience. If you want these two features, the only path is buying the box."
+        "a": "No — and the issue isn't on the Sunshine side. These two features are not provided by Sunshine; they are exclusive capabilities of the box's pre-installed Moonlight client.\n\nUSBIP and Samba are integrated into the box's pre-installed Moonlight client at the system level (USBIP as a kernel module extension, Samba as a persistent SMB service). The Moonlight client downloaded from this site (non-box edition) — whether installed on a phone, PC, TV or Raspberry Pi — does not have these two features. They're not a matter of \"missing a plugin\"; the Moonlight client itself simply doesn't include them.\n\nIf you only need to \"borrow a USB device\":\n\n• On Windows, try USB Network Gate or VirtualHere (usually paid licenses).\n• On Linux, you can install the usbip client directly, but configuration is involved and requires a Linux host as the USB server.\n\nIf you only need \"file sharing\":\n\n• Windows has built-in \"Advanced Sharing\".\n• macOS has built-in \"File Sharing\".\n• Linux can run a samba service.\n\nBut none of these give you the plug-and-play, always-on, multi-PC mounting, pre-installed Moonlight client experience. If you want these two features, the only path is buying the box."
       },
       {
         "q": "Is the Samba shared drive secure? How do I set permissions?",
@@ -915,6 +919,29 @@
         "label": "Personal LAN setup",
         "desc": "A 4-step quick start on the same subnet — no portal, no port forwarding."
       }
+    ],
+    "sourcesTitle": "Primary sources",
+    "sources": [
+      {
+        "label": "Sunshine official repository (GitHub)",
+        "url": "https://github.com/LizardByte/Sunshine",
+        "note": "Verifies Sunshine's license, platform support, and update status."
+      },
+      {
+        "label": "Moonlight official repository (GitHub)",
+        "url": "https://github.com/moonlight-stream/moonlight",
+        "note": "Verifies the client platforms Moonlight supports (Windows / Android / iOS / Apple TV and more)."
+      },
+      {
+        "label": "Parsec pricing page",
+        "url": "https://parsec.app/pricing",
+        "note": "Verifies the actual limits of Parsec's free vs paid tiers."
+      },
+      {
+        "label": "Steam Link store page",
+        "url": "https://store.steampowered.com/app/353420/Steam_Link/",
+        "note": "Verifies the product status of the Steam Link hardware."
+      }
     ]
   },
   "performancePage": {
@@ -1092,6 +1119,19 @@
         "label": "LAN FAQ",
         "desc": "Quality and frame rate, bandwidth and latency, firewalls and multi-user questions."
       }
+    ],
+    "sourcesTitle": "Primary sources",
+    "sources": [
+      {
+        "label": "Sunshine official repository (GitHub)",
+        "url": "https://github.com/LizardByte/Sunshine",
+        "note": "Verifies Sunshine's hardware-encoding (NVENC / Quick Sync / AMF) dependencies and configuration."
+      },
+      {
+        "label": "Moonlight official repository (GitHub)",
+        "url": "https://github.com/moonlight-stream/moonlight",
+        "note": "Verifies Moonlight's resolution / frame-rate / bit-depth options."
+      }
     ]
   },
   "devicesPage": {
@@ -1114,7 +1154,7 @@
           "Client (Moonlight): installed on the device where you watch and play. It decodes the picture and sends keyboard, mouse and gamepad input back to the server.",
           "WAN setups (not on the same LAN) also need a VPN such as Tailscale or the temstream portal to connect both ends; on a LAN you only need Sunshine + Moonlight."
         ],
-        "note": "The pre-loaded box is the exception: it ships with the Moonlight client preinstalled plus the exclusive USBIP and Samba capabilities. The public Moonlight client does not have those two features."
+        "note": "The pre-loaded box is the exception: it ships with the Moonlight client preinstalled plus the exclusive USBIP and Samba capabilities. The Moonlight client from this site (non-box edition) does not have those two features."
       },
       {
         "id": "clients",
@@ -1291,6 +1331,19 @@
         "label": "WAN FAQ",
         "desc": "Accounts, offline devices, tunnel not ready, black screen and stutter."
       }
+    ],
+    "sourcesTitle": "Primary sources",
+    "sources": [
+      {
+        "label": "Moonlight official repository (GitHub)",
+        "url": "https://github.com/moonlight-stream/moonlight",
+        "note": "Verifies official Moonlight client platforms and store channels."
+      },
+      {
+        "label": "Sunshine official repository (GitHub)",
+        "url": "https://github.com/LizardByte/Sunshine",
+        "note": "Verifies host-side operating systems and hardware requirements for Sunshine."
+      }
     ]
   },
   "troubleshootPage": {
@@ -1446,7 +1499,7 @@
           "Shared drive not visible: it exists only during an active session and disappears when streaming stops; shared folders are off by default and must be enabled in the web console.",
           "Shared drive won't open: the client and the host must be on the same network; sharing across networks usually fails."
         ],
-        "note": "USBIP and Samba are exclusive to the pre-loaded box's Moonlight client and are not in the public Moonlight client; see the box FAQ for the limits."
+        "note": "USBIP and Samba are exclusive to the pre-loaded box's Moonlight client and are not in the Moonlight client from this site (non-box edition); see the box FAQ for the limits."
       }
     ],
     "faqTitle": "Frequently asked questions",
@@ -1501,6 +1554,19 @@
         "href": "/tutorial",
         "label": "WAN tutorial",
         "desc": "Four steps from installing Sunshine to the first stream"
+      }
+    ],
+    "sourcesTitle": "Primary sources",
+    "sources": [
+      {
+        "label": "Sunshine official repository (GitHub)",
+        "url": "https://github.com/LizardByte/Sunshine",
+        "note": "Verifies common Sunshine errors and official troubleshooting paths."
+      },
+      {
+        "label": "Moonlight official repository (GitHub)",
+        "url": "https://github.com/moonlight-stream/moonlight",
+        "note": "Verifies official guidance on Moonlight connection failures and black screens."
       }
     ]
   }

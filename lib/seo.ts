@@ -98,9 +98,11 @@ export function makeAlternates(
 ): NonNullable<Metadata['alternates']> {
   const canonical = `${SITE_URL}/${locale}${path}`;
 
+  // hreflang uses BCP 47 language tags: zh -> zh-Hans (Simplified Chinese).
+  const HREFLANG: Record<string, string> = { zh: 'zh-Hans', en: 'en' };
   const languages: Record<string, string> = {};
   for (const l of availableLocales) {
-    languages[l] = `${SITE_URL}/${l}${path}`;
+    languages[HREFLANG[l] ?? l] = `${SITE_URL}/${l}${path}`;
   }
   // x-default points at the site's default-locale version of the same page
   // when that version exists, otherwise at the only version there is.
