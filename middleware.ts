@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { SITE_PAGES, ZH_ONLY_PAGES } from '@/lib/site-config';
+import { DEFAULT_LOCALE, SITE_LOCALES, SITE_PAGES, ZH_ONLY_PAGES } from '@/lib/site-config';
 
 // 简单的 i18n middleware：替代 next-intl 自带的 createMiddleware。
 // 原因：next-intl 的 createMiddleware 在 localePrefix:'always' 模式下会调用
@@ -21,8 +21,9 @@ import { SITE_PAGES, ZH_ONLY_PAGES } from '@/lib/site-config';
 // 3) 不为不存在的路径做重定向。`/foo` → `/zh/foo` → 404 是"重定向 + 404"的
 //    双跳，Google 会先把 `/foo` 记为"自动重定向"。这里改成直接放行，由
 //    `app/[locale]/layout.tsx` 的 locale 校验抛出 notFound()，一次就给出 404。
-const LOCALES = ['zh', 'en'] as const;
-const DEFAULT_LOCALE = 'zh';
+// Locale list is shared with next-intl routing / sitemap / JSON-LD via
+// lib/site-config.ts (single source of truth).
+const LOCALES = SITE_LOCALES;
 
 /**
  * 已知的、需要做「补语言前缀」跳转的路径。
@@ -54,10 +55,10 @@ export default function middleware(req: NextRequest) {
   const normalised = stripTrailingSlash(pathname);
 
   // 根路径：固定跳到默认语言首页。目标是常量，可被 308 长期缓存。
+  // 保留 query string（utm_* 等投放参数），与下面的 KNOWN_PATHS 分支一致。
   if (normalised === '/') {
     const url = req.nextUrl.clone();
     url.pathname = `/${DEFAULT_LOCALE}`;
-    url.search = '';
     return NextResponse.redirect(url, 308);
   }
 

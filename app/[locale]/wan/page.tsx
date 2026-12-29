@@ -2,9 +2,10 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SectionContext } from '@/components/SectionContext';
-import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
 import { JsonLd } from '@/lib/jsonld';
 import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
+import { rawList } from '@/lib/i18n';
 
 export async function generateMetadata({
   params,
@@ -20,18 +21,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: makeAlternates(locale, '/wan'),
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      locale: ogLocale(locale),
-      url: `/${locale}/wan`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
+    openGraph: makeOpenGraph({ title, description, locale, path: '/wan' }),
+    twitter: makeTwitter({ title, description }),
   };
 }
 
@@ -128,9 +119,7 @@ export default async function WanOverviewPage({
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
   setRequestLocale(rawLocale);
-  const t = await getTranslations('wanOverview');
-  const isEn = locale === 'en';
-
+  const t = await getTranslations('wanOverview');
   const cards: OverviewCardData[] = [
     {
       href: `/${rawLocale}/download`,
@@ -203,34 +192,14 @@ export default async function WanOverviewPage({
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm leading-relaxed text-slate-300">
-          <p className="mb-2 font-medium text-white">
-            {isEn ? 'What you will need' : '你需要准备什么'}
-          </p>
+          <p className="mb-2 font-medium text-white">{t('need.title')}</p>
           <ul className="space-y-1.5 text-slate-300">
-            <li className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-violet" />
-              <span>
-                {isEn
-                  ? 'Sunshine (host) on the gaming PC + Moonlight (client) on the device you want to play on.'
-                  : 'Sunshine（服务端）装在被串流的游戏 PC 上；Moonlight（客户端）装在你要玩游戏的设备上。'}
-              </span>
-            </li>
-            <li className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-violet" />
-              <span>
-                {isEn
-                  ? 'A way to bridge networks: Tailscale — or the temstream management portal.'
-                  : '打通两端的链路：Tailscale，或部署 temstream 管理端。'}
-              </span>
-            </li>
-            <li className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-violet" />
-              <span>
-                {isEn
-                  ? 'No port forwarding on your home router — the WAN path keeps your host off the public internet.'
-                  : '无需在路由器上做端口转发 / DMZ —— 广域网方案全程不暴露 Sunshine 端口。'}
-              </span>
-            </li>
+            {rawList<string>(t.raw('need.items'), 'wanOverview.need.items').map((item) => (
+              <li key={item} className="flex gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-violet" />
+                <span>{item}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

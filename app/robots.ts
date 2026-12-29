@@ -4,8 +4,9 @@ import { SITE_URL } from '@/lib/site-config';
 /**
  * robots.txt served from `/robots.txt`.
  *
- * - Global `*` rule: allow all well-behaved crawlers, block the Next.js
- *   build artefacts and any future API routes.
+ * - Global `*` rule: allow all well-behaved crawlers, block only future
+ *   API routes. Do NOT block `/_next/`: crawlers need `/_next/static` JS
+ *   and CSS to render pages, and a blocked renderer can hurt indexing.
  * - Explicit per-engine rules for the four Chinese search engines
  *   (Baidu / Sogou / 360 / Shenma). They inherit the same `disallow`
  *   list as the global rule but are listed individually so that
@@ -20,7 +21,7 @@ import { SITE_URL } from '@/lib/site-config';
  *   reachable from mainland China.
  */
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ['/api/', '/_next/'];
+  const disallow = ['/api/'];
 
   return {
     rules: [

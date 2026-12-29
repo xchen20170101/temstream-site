@@ -122,14 +122,16 @@ export async function resolveSizes(
   const probed: ReleaseSizeMap = {};
   if (missing.length > 0) {
     // Probe the URL the visitor would actually click (Gitee for zh, GitHub
-    // for en) so the number describes that mirror.
+    // for en) so the number describes that mirror. Iterate over the deduped
+    // `missing` names (not over `items`) so two entries sharing a fileName
+    // never trigger two identical HEAD requests.
     const results = await Promise.all(
-      items
-        .filter((item) => missing.includes(item.fileName))
-        .map(async (item) => {
-          const url = locale === 'zh' ? item.urlZh : item.urlEn;
-          return [item.fileName, await sizeFromHead(url)] as const;
-        }),
+      missing.map(async (name) => {
+        const item = items.find((i) => i.fileName === name);
+        if (!item) return [name, undefined] as const;
+        const url = locale === 'zh' ? item.urlZh : item.urlEn;
+        return [name, await sizeFromHead(url)] as const;
+      }),
     );
     for (const [name, bytes] of results) {
       if (bytes) probed[name] = bytes;

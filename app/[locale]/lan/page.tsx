@@ -2,9 +2,10 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SectionContext } from '@/components/SectionContext';
-import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
 import { JsonLd } from '@/lib/jsonld';
 import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
+import { rawList } from '@/lib/i18n';
 
 export async function generateMetadata({
   params,
@@ -20,18 +21,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: makeAlternates(locale, '/lan'),
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      locale: ogLocale(locale),
-      url: `/${locale}/lan`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
+    openGraph: makeOpenGraph({ title, description, locale, path: '/lan' }),
+    twitter: makeTwitter({ title, description }),
   };
 }
 
@@ -116,9 +107,7 @@ export default async function LanOverviewPage({
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
   setRequestLocale(rawLocale);
-  const t = await getTranslations('lanOverview');
-  const isEn = locale === 'en';
-
+  const t = await getTranslations('lanOverview');
   const cards: OverviewCardData[] = [
     {
       href: `/${rawLocale}/lan-download`,
@@ -186,34 +175,14 @@ export default async function LanOverviewPage({
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm leading-relaxed text-slate-300">
-          <p className="mb-2 font-medium text-white">
-            {isEn ? 'What you will need' : '你需要准备什么'}
-          </p>
+          <p className="mb-2 font-medium text-white">{t('need.title')}</p>
           <ul className="space-y-1.5 text-slate-300">
-            <li className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-cyan" />
-              <span>
-                {isEn
-                  ? 'Sunshine (host) on the gaming PC + Moonlight (client) on the device you want to play on.'
-                  : 'Sunshine（服务端）装在被串流的游戏 PC 上；Moonlight（客户端）装在你要玩游戏的设备上。'}
-              </span>
-            </li>
-            <li className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-cyan" />
-              <span>
-                {isEn
-                  ? 'Both devices on the same reachable subnet (the same router works). On the Moonlight login page, type in Sunshine\'s LAN IP and the access password you set in Sunshine\'s configuration page — that\'s it.'
-                  : '两端在同一个可达子网（同一台路由器下即可）。打开 Moonlight 登录页，填入 Sunshine 的局域网 IP 与在 Sunshine 配置页面里设置的访问密码，即可直连。'}
-              </span>
-            </li>
-            <li className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-cyan" />
-              <span>
-                {isEn
-                  ? 'No management portal, no VPN, no port forwarding — and nothing exposed to the public internet.'
-                  : '免管理端、免 VPN、免端口转发，全程不暴露到公网，攻击面最小，是家用最推荐的方案。'}
-              </span>
-            </li>
+            {rawList<string>(t.raw('need.items'), 'lanOverview.need.items').map((item) => (
+              <li key={item} className="flex gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neon-cyan" />
+                <span>{item}</span>
+              </li>
+            ))}
           </ul>
         </div>
       </section>

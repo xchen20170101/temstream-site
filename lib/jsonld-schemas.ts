@@ -26,11 +26,18 @@
  *   proprietary components, this needs to become an `Offer` plus a
  *   per-component license.
  */
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_LOGO_PATH } from './site-config';
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_DESCRIPTION,
+  SITE_LOGO_PATH,
+  type SiteLocale,
+} from './site-config';
 
 /* ─── Shared types ──────────────────────────────────────────────────────── */
 
-export type Locale = 'zh' | 'en';
+/** Locale union derived from the single `SITE_LOCALES` source of truth. */
+export type Locale = SiteLocale;
 
 export interface Thing {
   '@type': string;
@@ -177,10 +184,11 @@ export function buildSoftwareApplicationSchema(
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    // A stable `@id` lets future crawlers merge facts about the same
-    // app across the WAN and LAN download pages instead of treating
-    // them as two unrelated things.
-    '@id': `${pageUrl}#${id}`,
+    // A stable `@id` (app + id, independent of the page URL) lets crawlers
+    // merge facts about the same app across the WAN and LAN download pages
+    // instead of treating them as separate entities. `url` still points at
+    // the page-specific canonical URL.
+    '@id': `${SITE_URL}/#software/${id}`,
     inLanguage: locale,
     name,
     url: pageUrl,

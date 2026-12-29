@@ -1,42 +1,14 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { downloads, primaryUrl, WAN_TAG } from '@/lib/downloads';
-import type { DownloadItem } from '@/lib/downloads';
+import { downloads, WAN_TAG } from '@/lib/downloads';
 import { resolveSizes } from '@/lib/download-sizes';
 import { DownloadCard } from '@/components/DownloadCard';
 import { CopyButton } from '@/components/CopyButton';
-import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
 import { SectionContext } from '@/components/SectionContext';
 import { JsonLd } from '@/lib/jsonld';
-import { buildSoftwareApplicationSchema, buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
-
-/**
- * Map each `DownloadItem.id` to a Schema.org `operatingSystem`
- * value. We hand-roll this (rather than reading it from a config
- * file) because the upstream Sunshine / Moonlight version strings
- * don't change often and a wrong value here is a soft quality
- * signal in Google's eye. Keep the list short and human-readable.
- */
-const OS_BY_DOWNLOAD_ID: Record<string, string> = {
-  'moonlight-windows-x64': 'Windows 10, Windows 11',
-  'moonlight-android-apk': 'Android 8.0',
-  'sunshine-windows-installer': 'Windows 10, Windows 11',
-};
-
-function buildAppSchemas(items: DownloadItem[], locale: Locale, path: string) {
-  return items.map((item) =>
-    buildSoftwareApplicationSchema({
-      id: item.id,
-      name: item.label[locale],
-      platform: item.platform,
-      version: item.version,
-      downloadUrl: primaryUrl(item, locale),
-      operatingSystem: OS_BY_DOWNLOAD_ID[item.id] ?? item.platform,
-      pagePath: path,
-      locale,
-    }),
-  );
-}
+import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
+import { buildAppSchemas } from '@/lib/download-schema';
 
 export async function generateMetadata({
   params,
@@ -52,18 +24,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: makeAlternates(locale, '/download'),
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      locale: ogLocale(locale),
-      url: `/${locale}/download`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
+    openGraph: makeOpenGraph({ title, description, locale, path: '/download' }),
+    twitter: makeTwitter({ title, description }),
   };
 }
 
@@ -78,7 +40,7 @@ export default async function DownloadPage({
   const labels = {
     downloadBtn: t('downloadBtn'),
     mirrorBtn: t('mirrorBtn'),
-    mirrorHint: locale === 'zh' ? t('mirrorHintZh') : t('mirrorHintEn'),
+    mirrorHint: t('mirrorHint'),
     viewAll: t('viewAll'),
     primaryFrom: t('primaryFrom'),
   };

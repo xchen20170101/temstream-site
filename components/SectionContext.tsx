@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { getTranslations } from 'next-intl/server';
+import { rawObject } from '@/lib/i18n';
 
 export type SectionKey = 'wan' | 'lan' | 'box';
 
@@ -13,74 +15,31 @@ interface SectionContextProps {
   switchHref?: string;
 }
 
+type SectionCopy = {
+  sectionName: string;
+  sectionShort: string;
+  desc: string;
+  switchTo: string;
+  overview: string;
+};
+
 /**
  * Persistent context bar that sits at the top of every non-home page to make
- * the current section (WAN / LAN) unambiguous. Renders a "switch to the
- * other section" link on the right so the user can hop between the two
+ * the current section (WAN / LAN / Box) unambiguous. Renders a "switch to the
+ * other section" link on the right so the user can hop between sections
  * without using the top nav.
  *
- * Designed to be placed inside the page's first section, right under the
- * page header, with `container-x` and a comfortable top spacing.
+ * Copy lives in the `sectionContext` i18n namespace (zh/en).
  */
-export function SectionContext({ locale, section, switchHref }: SectionContextProps) {
+export async function SectionContext({ locale, section, switchHref }: SectionContextProps) {
+  const t = await getTranslations('sectionContext');
+  const copy = rawObject<SectionCopy>(t.raw(section), `sectionContext.${section}`);
+
   const isBox = section === 'box';
   const isWan = section === 'wan';
   const isLan = section === 'lan';
-  // `box` is a 预装盒子-only zh-locale page; resolve the "other" target
-  // to the box overview root (not lan/wan) so the switch link never
-  // bounces an English visitor away from a missing cross-section.
+  // `box` jumps back to the locale home; wan/lan switch to the other section.
   const other: SectionKey = isWan ? 'lan' : isLan ? 'wan' : 'wan';
-  // box section has no en copy — the page 404s in /en. Hard-code the
-  // zh labels here so the component still renders correctly when the
-  // surrounding layout is /zh.
-  const labels = isBox
-    ? {
-        sectionName: '预装盒子',
-        sectionShort: 'Box',
-        desc: '预装 Moonlight 客户端专属特性（USBIP + Samba）—— 把盒子 USB 和存储借给游戏 PC',
-        switchTo: '返回首页',
-        overview: '盒子概览',
-      }
-    : isWan
-      ? {
-          sectionName: '广域网 (WAN)',
-          sectionShort: 'WAN',
-          desc: '出门在外也要玩家里电脑 —— VPN / 管理端 / 公网访问',
-          switchTo: '切换到 个人局域网',
-          overview: '广域网概览',
-        }
-      : {
-          sectionName: '个人局域网 (LAN)',
-          sectionShort: 'LAN',
-          desc: '客厅 PC 串到卧室 / 阳台 / 电视 —— 同子网直连，最快最稳',
-          switchTo: '切换到 广域网',
-          overview: '个人局域网概览',
-        };
-  const labelsEn = isBox
-    ? {
-        sectionName: 'Pre-loaded Box',
-        sectionShort: 'Box',
-        desc: "Pre-loaded Moonlight client exclusive features (USBIP + Samba) — lend the box's USB and storage to your gaming PC",
-        switchTo: 'Back to home',
-        overview: 'Box overview',
-      }
-    : isWan
-      ? {
-          sectionName: 'Public internet (WAN)',
-          sectionShort: 'WAN',
-          desc: 'Reach your home PC from anywhere — VPN / portal / public-internet access',
-          switchTo: 'Switch to Personal LAN',
-          overview: 'WAN overview',
-        }
-      : {
-          sectionName: 'Personal LAN',
-          sectionShort: 'LAN',
-          desc: 'Living-room PC to bedroom / balcony / TV — direct same-subnet, fastest path',
-          switchTo: 'Switch to WAN',
-          overview: 'LAN overview',
-        };
-  const useEn = locale === 'en';
-  const t = useEn ? labelsEn : labels;
 
   // 调色板：WAN = violet/pink，LAN = cyan，Box = amber（硬件专属的暖色调）
   const accentBorder = isBox
@@ -100,15 +59,14 @@ export function SectionContext({ locale, section, switchHref }: SectionContextPr
       : 'from-neon-cyan/35 to-neon-cyan/15 text-white';
   const accentText = isBox ? 'text-neon-amber' : isWan ? 'text-neon-violet' : 'text-neon-cyan';
 
-  // Default "switch to" target: box 档跳本语言首页，其它档跳对侧 section 概览页。
-  const resolvedSwitchHref = isBox
-    ? `/${locale}`
-    : (switchHref ?? `/${locale}/${other}`);
+  // Default "switch to" target: box goes to the locale home, others to the
+  // opposite section's overview.
+  const resolvedSwitchHref = isBox ? `/${locale}` : (switchHref ?? `/${locale}/${other}`);
 
   return (
     <div
       role="region"
-      aria-label={useEn ? `Section: ${t.sectionShort}` : `当前章节：${t.sectionName}`}
+      aria-label={`${t('ariaPrefix')}${copy.sectionShort}`}
       className={`relative mx-auto mb-8 flex w-full max-w-5xl flex-col gap-3 overflow-hidden rounded-2xl border ${accentBorder} bg-gradient-to-r ${accentBg} p-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-5`}
     >
       {/* Left: section identity */}
@@ -157,15 +115,9 @@ export function SectionContext({ locale, section, switchHref }: SectionContextPr
           )}
         </span>
         <div className="min-w-0">
-          <p className="text-xs uppercase tracking-widest text-slate-400">
-            {useEn ? 'You are in' : '你正在浏览'}
-          </p>
-          <p className="text-base font-semibold text-white sm:text-lg">
-            {t.sectionName}
-          </p>
-          <p className="mt-0.5 hidden text-xs text-slate-300 sm:block">
-            {t.desc}
-          </p>
+          <p className="text-xs uppercase tracking-widest text-slate-400">{t('youAreIn')}</p>
+          <p className="text-base font-semibold text-white sm:text-lg">{copy.sectionName}</p>
+          <p className="mt-0.5 hidden text-xs text-slate-300 sm:block">{copy.desc}</p>
         </div>
       </div>
 
@@ -182,13 +134,13 @@ export function SectionContext({ locale, section, switchHref }: SectionContextPr
               strokeWidth="1.6"
             />
           </svg>
-          {t.overview}
+          {copy.overview}
         </Link>
         <Link
           href={resolvedSwitchHref}
           className={`inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium transition hover:border-white/25 hover:bg-white/[0.08] ${accentText} hover:text-white`}
         >
-          {t.switchTo}
+          {copy.switchTo}
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none">
             <path
               d="M5 12h14m0 0-4-4m4 4-4 4"

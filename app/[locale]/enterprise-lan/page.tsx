@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
 import { JsonLd } from '@/lib/jsonld';
 import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
 import { ENTERPRISE_CONTACT_URL } from '@/lib/site-config';
+import { rawList } from '@/lib/i18n';
 
 /**
  * 企业局域网（Enterprise LAN）产品介绍页（双语）。
@@ -30,18 +31,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: makeAlternates(locale, '/enterprise-lan'),
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      locale: ogLocale(locale),
-      url: `/${locale}/enterprise-lan`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
+    openGraph: makeOpenGraph({ title, description, locale, path: '/enterprise-lan' }),
+    twitter: makeTwitter({ title, description }),
   };
 }
 
@@ -144,10 +135,10 @@ export default async function EnterpriseLanPage({
   setRequestLocale(rawLocale);
   const t = await getTranslations('enterpriseLan');
 
-  const pills = t.raw('pills') as string[];
-  const whyItems = t.raw('why.items') as Item[];
-  const capabilityItems = t.raw('capabilities.items') as Item[];
-  const scenarioItems = t.raw('scenarios.items') as Item[];
+  const pills = rawList<string>(t.raw('pills'), 'enterpriseLan.pills');
+  const whyItems = rawList<Item>(t.raw('why.items'), 'enterpriseLan.why.items');
+  const capabilityItems = rawList<Item>(t.raw('capabilities.items'), 'enterpriseLan.capabilities.items');
+  const scenarioItems = rawList<Item>(t.raw('scenarios.items'), 'enterpriseLan.scenarios.items');
 
   const deployRows = [
     {

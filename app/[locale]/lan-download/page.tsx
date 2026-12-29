@@ -1,39 +1,13 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { downloadsLan, primaryUrl, LAN_TAG } from '@/lib/downloads';
-import type { DownloadItem } from '@/lib/downloads';
+import { downloadsLan, LAN_TAG } from '@/lib/downloads';
 import { resolveSizes } from '@/lib/download-sizes';
 import { DownloadCard } from '@/components/DownloadCard';
-import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
 import { SectionContext } from '@/components/SectionContext';
 import { JsonLd } from '@/lib/jsonld';
-import { buildSoftwareApplicationSchema, buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
-
-/**
- * Same mapping as the WAN download page: the binaries are identical,
- * only the deployed release tag differs. Keep these two tables in
- * sync if upstream ever ships a new architecture.
- */
-const OS_BY_DOWNLOAD_ID: Record<string, string> = {
-  'moonlight-windows-x64': 'Windows 10, Windows 11',
-  'moonlight-android-apk': 'Android 8.0',
-  'sunshine-windows-installer': 'Windows 10, Windows 11',
-};
-
-function buildAppSchemas(items: DownloadItem[], locale: Locale, path: string) {
-  return items.map((item) =>
-    buildSoftwareApplicationSchema({
-      id: item.id,
-      name: item.label[locale],
-      platform: item.platform,
-      version: item.version,
-      downloadUrl: primaryUrl(item, locale),
-      operatingSystem: OS_BY_DOWNLOAD_ID[item.id] ?? item.platform,
-      pagePath: path,
-      locale,
-    }),
-  );
-}
+import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
+import { buildAppSchemas } from '@/lib/download-schema';
 
 export async function generateMetadata({
   params,
@@ -49,18 +23,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: makeAlternates(locale, '/lan-download'),
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      locale: ogLocale(locale),
-      url: `/${locale}/lan-download`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
+    openGraph: makeOpenGraph({ title, description, locale, path: '/lan-download' }),
+    twitter: makeTwitter({ title, description }),
   };
 }
 
@@ -75,7 +39,7 @@ export default async function LanDownloadPage({
   const labels = {
     downloadBtn: t('downloadBtn'),
     mirrorBtn: t('mirrorBtn'),
-    mirrorHint: locale === 'zh' ? t('mirrorHintZh') : t('mirrorHintEn'),
+    mirrorHint: t('mirrorHint'),
     viewAll: t('viewAll'),
     primaryFrom: t('primaryFrom'),
   };

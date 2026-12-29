@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SectionContext } from '@/components/SectionContext';
-import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
 import { JsonLd } from '@/lib/jsonld';
 import {
   buildFaqPageSchema,
   buildBreadcrumbListSchema,
   type Locale,
 } from '@/lib/jsonld-schemas';
+import { rawList } from '@/lib/i18n';
 
 /**
  * 预装盒子 FAQ 页（双语）。文案位于 `boxFaq` 命名空间（zh.json / en.json）。
@@ -26,18 +27,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: makeAlternates(locale, '/box-faq'),
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      locale: ogLocale(locale),
-      url: `/${locale}/box-faq`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
+    openGraph: makeOpenGraph({ title, description, locale, path: '/box-faq' }),
+    twitter: makeTwitter({ title, description }),
   };
 }
 
@@ -50,7 +41,7 @@ export default async function BoxFaqPage({
 
   setRequestLocale(rawLocale);
   const t = await getTranslations('boxFaq');
-  const items = t.raw('items') as { q: string; a: string }[];
+  const items = rawList<{ q: string; a: string }>(t.raw('items'), 'boxFaq.items');
 
   return (
     <>

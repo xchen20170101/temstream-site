@@ -6,19 +6,19 @@ type SitemapEntry = MetadataRoute.Sitemap[number];
 
 /**
  * sitemap.xml served from `/sitemap.xml`. Enumerates every locale-prefixed
- * page (9 paths × 2 locales = 18 URLs) and attaches per-locale alternates
- * for hreflang cross-linking.
+ * page — currently 12 paths × 2 locales = 24 URLs — and attaches per-locale
+ * alternates for hreflang cross-linking.
  *
- * Plus a small set of ZH_ONLY_PAGES (`/box`, `/box-faq`) that only exist
- * under `/zh/` — the corresponding `/en/<path>` 404s by design, so we
- * emit a single zh-only entry without alternates rather than a broken
- * hreflang pair.
+ * `ZH_ONLY_PAGES` is an extension point for default-locale-only paths
+ * (currently empty: every page exists in both zh and en); entries in it
+ * are emitted once under `/zh` without alternates.
  *
- * Static `lastModified` is fine here: the project's source content is
- * version-controlled, so the deploy timestamp is the closest meaningful
- * proxy. Update the date below when shipping notable content changes.
+ * `LAST_MODIFIED` is a fixed content date rather than `new Date()`: a
+ * build-timestamp lastmod changes on every deploy (even when nothing on
+ * the page changed), which teaches crawlers to distrust it. Bump this
+ * date when shipping notable content changes.
  */
-const LAST_MODIFIED = new Date();
+const LAST_MODIFIED = new Date('2026-12-28T00:00:00.000Z');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: SitemapEntry[] = [];
@@ -43,10 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Zh-only paths: the page itself 404s in `/en`, so the only valid
-  // URL is the default-locale one. `alternates.languages` is omitted
-  // because emitting an `en` alternate that 404s is worse than no
-  // alternate at all.
+  // Default-locale-only paths: emitted once without alternates.
   for (const path of ZH_ONLY_PAGES) {
     entries.push({
       url: `${SITE_URL}/${routing.defaultLocale}${path}`,

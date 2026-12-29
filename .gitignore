@@ -26,3 +26,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local dev server logs
+/devserver.log
+/devserver.err.log
+*.log
+
+# workbuddy workspace data (memory / local notes)
+/.workbuddy/

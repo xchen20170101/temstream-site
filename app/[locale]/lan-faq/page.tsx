@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
 import { SectionContext } from '@/components/SectionContext';
 import { JsonLd } from '@/lib/jsonld';
 import { buildFaqPageSchema, buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
+import { rawList, rawObject } from '@/lib/i18n';
 
 export async function generateMetadata({
   params,
@@ -19,18 +20,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: makeAlternates(locale, '/lan-faq'),
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      locale: ogLocale(locale),
-      url: `/${locale}/lan-faq`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
+    openGraph: makeOpenGraph({ title, description, locale, path: '/lan-faq' }),
+    twitter: makeTwitter({ title, description }),
   };
 }
 
@@ -42,13 +33,13 @@ export default async function LanFaqPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('lanFaq');
-  const items = t.raw('items') as { q: string; a: string }[];
-  const quickRef = t.raw('quickRef') as {
+  const items = rawList<{ q: string; a: string }>(t.raw('items'), 'lanFaq.items');
+  const quickRef = rawObject<{
     title: string;
     phenomenon: string;
     action: string;
     rows: { phenomenon: string; action: string }[];
-  };
+  }>(t.raw('quickRef'), 'lanFaq.quickRef');
 
   return (
     <>

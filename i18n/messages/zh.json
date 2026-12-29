@@ -4,7 +4,36 @@
     "wan": "广域网",
     "lan": "个人局域网",
     "enterprise": "企业局域网",
-    "box": "预装盒子"
+    "box": "预装盒子",
+    "menuLabel": "主导航",
+    "menuOpen": "打开导航菜单",
+    "menuClose": "关闭导航菜单",
+    "homeAria": "temstream 首页"
+  },
+  "sectionContext": {
+    "youAreIn": "你正在浏览",
+    "ariaPrefix": "当前章节：",
+    "box": {
+      "sectionName": "预装盒子",
+      "sectionShort": "Box",
+      "desc": "预装 Moonlight 客户端专属特性（USBIP + Samba）—— 把盒子 USB 和存储借给游戏 PC",
+      "switchTo": "返回首页",
+      "overview": "盒子概览"
+    },
+    "wan": {
+      "sectionName": "广域网 (WAN)",
+      "sectionShort": "WAN",
+      "desc": "出门在外也要玩家里电脑 —— VPN / 管理端 / 公网访问",
+      "switchTo": "切换到 个人局域网",
+      "overview": "广域网概览"
+    },
+    "lan": {
+      "sectionName": "个人局域网 (LAN)",
+      "sectionShort": "LAN",
+      "desc": "客厅 PC 串到卧室 / 阳台 / 电视 —— 同子网直连，最快最稳",
+      "switchTo": "切换到 广域网",
+      "overview": "个人局域网概览"
+    }
   },
   "wanOverview": {
     "eyebrow": "广域网 (WAN) · 出门在外",
@@ -12,6 +41,14 @@
     "subtitle": "通过 VPN 或管理端把两端打通，全程不暴露 Sunshine 端口，适合任意距离串流。",
     "seoTitle": "广域网串流指南 · 出门在外也能玩家里电脑",
     "seoDescription": "广域网（WAN）场景下用 Moonlight + Sunshine 远程串流游戏 PC 的完整方案：无需公网 IP / 端口映射，支持 Tailscale VPN 与管理端两种方式，适合任意距离串流。",
+    "need": {
+      "title": "你需要准备什么",
+      "items": [
+        "Sunshine（服务端）装在被串流的游戏 PC 上；Moonlight（客户端）装在你要玩游戏的设备上。",
+        "打通两端的链路：Tailscale，或部署 temstream 管理端。",
+        "无需在路由器上做端口转发 / DMZ —— 广域网方案全程不暴露 Sunshine 端口。"
+      ]
+    },
     "cards": {
       "cta": "进入",
       "download": {
@@ -34,6 +71,14 @@
     "subtitle": "只用 Sunshine + Moonlight，在 Moonlight 登录页填入 Sunshine 的局域网 IP 与访问密码即可开始串流。同子网直连，4K HDR / 120fps 拉到顶，零公网暴露。",
     "seoTitle": "个人局域网串流指南 · 同子网直连，最低延迟",
     "seoDescription": "个人局域网（LAN）场景下用 Sunshine 服务端 + Moonlight 客户端直连串流：免管理端、免端口映射、免公网暴露，4K HDR @ 120fps / 150 Mbps，延迟 < 30ms，家用首选。",
+    "need": {
+      "title": "你需要准备什么",
+      "items": [
+        "Sunshine（服务端）装在被串流的游戏 PC 上；Moonlight（客户端）装在你要玩游戏的设备上。",
+        "两端在同一个可达子网（同一台路由器下即可）。打开 Moonlight 登录页，填入 Sunshine 的局域网 IP 与在 Sunshine 配置页面里设置的访问密码，即可直连。",
+        "免管理端、免 VPN、免端口转发，全程不暴露到公网，攻击面最小，是家用最推荐的方案。"
+      ]
+    },
     "cards": {
       "cta": "进入",
       "download": {
@@ -70,6 +115,51 @@
     },
     "featuresTitle": "为什么选择 Moonlight + Sunshine",
     "featuresSubtitle": "NVIDIA GameStream 协议的开源再实现，跨平台、低延迟，活跃社区长期维护。",
+    "featuresList": [
+      {
+        "title": "开源协议",
+        "desc": "基于 NVIDIA GameStream 协议的开源再实现，由 Moonlight 与 LizardByte 社区长期维护。"
+      },
+      {
+        "title": "硬件加速编码",
+        "desc": "支持 NVIDIA NVENC、Intel QuickSync、AMD AMF，附带软件编码回退，几乎不占 GPU 算力。"
+      },
+      {
+        "title": "跨平台客户端",
+        "desc": "Windows、Android、iOS、macOS、Linux、tvOS、ChromeOS、Steam Link、Raspberry Pi 都能玩。"
+      },
+      {
+        "title": "手柄与键鼠",
+        "desc": "Sunshine 可模拟 Xbox / PlayStation / Switch 手柄；Moonlight 支持 PS、Xbox、Android 手柄与键鼠。"
+      },
+      {
+        "title": "公网串流",
+        "desc": "通过 Tailscale 定义网络即可穿透，无需暴露 Sunshine 端口。"
+      },
+      {
+        "title": "完全免费",
+        "desc": "GPLv3 开源，无广告、无内购、无订阅、没有「Pro 版」。社区驱动，由玩家为玩家打造。"
+      }
+    ],
+    "boxPromo": {
+      "aria": "预装盒子高级特性",
+      "label": "预装 Moonlight 客户端专属",
+      "title": "USBIP · 借盒子 USB 给游戏 PC ｜ Samba · 把盒子存储挂给游戏 PC",
+      "desc": "盒子预装 Moonlight 客户端专属功能 —— USBIP 和 Samba 随客户端系统层面集成，公开版 Moonlight 客户端拿不到这些能力。",
+      "cta": "查看预装盒子高级特性"
+    },
+    "enterprisePromo": {
+      "aria": "企业局域网解决方案",
+      "label": "企业局域网 · 集中管理",
+      "title": "把分散的串流主机，变成可调度的内网资源",
+      "desc": "Web 管理端统一纳管机箱、节点与设备，按人分配权限，Redfish 远程调度电源；客户端登录即见已分配设备，一键串流。全部运行在企业自有网络内。",
+      "cta": "查看企业局域网方案"
+    },
+    "ctaExtra": {
+      "enterWan": "进入广域网",
+      "enterLan": "进入个人局域网",
+      "exploreEnterprise": "了解企业局域网"
+    },
     "howTitle": "工作原理",
     "howSubtitle": "一台 PC 做服务端、任意设备做客户端，三步就能开始串流。",
     "howSteps": [
@@ -156,8 +246,7 @@
     "serverSubtitle": "运行在你的游戏 PC 上。Windows 当前为唯一官方支持的 PC 服务端。",
     "downloadBtn": "下载",
     "mirrorBtn": "备用镜像",
-    "mirrorHintZh": "主镜像速度慢？切换到 github 镜像下载",
-    "mirrorHintEn": "Mirror slow? Switch to the gitee mirror.",
+    "mirrorHint": "主镜像速度慢？切换到 github 镜像下载",
     "viewAll": "查看全部版本",
     "primaryFrom": "主镜像：",
     "jumpNavAria": "页内跳转",
@@ -294,8 +383,7 @@
     "serverSubtitle": "运行在你的游戏 PC 上。它会监听局域网端口，并把 HTTP 服务暴露给同一子网内的 Moonlight。",
     "downloadBtn": "下载",
     "mirrorBtn": "备用镜像",
-    "mirrorHintZh": "主镜像速度慢？切换到 github 镜像下载",
-    "mirrorHintEn": "Mirror slow? Switch to the gitee mirror.",
+    "mirrorHint": "主镜像速度慢？切换到 github 镜像下载",
     "viewAll": "查看全部版本",
     "lanOnlyNote": "局域网说明：本页安装包与下载页完全相同；区别在于本节按「同一子网直连、不需要管理端」的最小方案给出顺序。如果之后还要从外网远程串流，再去部署管理端 / VPN / 反向代理。",
     "primaryFrom": "主镜像：",

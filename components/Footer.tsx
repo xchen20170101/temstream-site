@@ -1,10 +1,14 @@
-'use client';
-
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { Logo } from './Logo';
 
-export function Footer({ locale }: { locale: string }) {
-  const t = useTranslations('footer');
+/**
+ * Server component: reads the `footer` namespace via `getTranslations`
+ * (no client JS needed, and the copyright year is rendered once on the
+ * server instead of risking a hydration mismatch across New Year).
+ */
+export async function Footer({ locale }: { locale: string }) {
+  const t = await getTranslations('footer');
+  const year = new Date().getFullYear();
 
   return (
     <footer className="mt-24 border-t border-white/5 bg-bg-surface/40">
@@ -15,7 +19,7 @@ export function Footer({ locale }: { locale: string }) {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-white/5 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} temstream · {locale.toUpperCase()}</span>
+          <span>© {year} temstream · {locale.toUpperCase()}</span>
         </div>
       </div>
     </footer>

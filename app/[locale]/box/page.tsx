@@ -2,10 +2,11 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SectionContext } from '@/components/SectionContext';
-import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
 import { JsonLd } from '@/lib/jsonld';
 import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
 import { BOX_PURCHASE_URL } from '@/lib/site-config';
+import { rawList } from '@/lib/i18n';
 
 /**
  * 预装盒子高级特性说明页（双语）。
@@ -27,18 +28,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: makeAlternates(locale, '/box'),
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      locale: ogLocale(locale),
-      url: `/${locale}/box`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
+    openGraph: makeOpenGraph({ title, description, locale, path: '/box' }),
+    twitter: makeTwitter({ title, description }),
   };
 }
 
@@ -104,10 +95,10 @@ export default async function BoxOverviewPage({
 
   setRequestLocale(rawLocale);
   const t = await getTranslations('boxOverview');
-  const usbipScenes = t.raw('usbipScenes') as string[];
-  const sambaScenes = t.raw('sambaScenes') as string[];
-  const whatYouNeed = t.raw('whatYouNeed') as string[];
-  const purchaseSteps = t.raw('purchaseSteps') as string[];
+  const usbipScenes = rawList<string>(t.raw('usbipScenes'), 'boxOverview.usbipScenes');
+  const sambaScenes = rawList<string>(t.raw('sambaScenes'), 'boxOverview.sambaScenes');
+  const whatYouNeed = rawList<string>(t.raw('whatYouNeed'), 'boxOverview.whatYouNeed');
+  const purchaseSteps = rawList<string>(t.raw('purchaseSteps'), 'boxOverview.purchaseSteps');
   const purchaseTip = t('purchaseTip');
 
   return (
@@ -310,7 +301,7 @@ export default async function BoxOverviewPage({
         {/* 购买步骤区 */}
         <section
           id="box-purchase"
-          className="mt-8 rounded-2xl border border-neon-amber/20 bg-gradient-to-r from-neon-amber/8 via-neon-amber/3 to-transparent p-6"
+          className="mt-8 rounded-2xl border border-neon-amber/20 bg-gradient-to-r from-neon-amber/[0.08] via-neon-amber/[0.03] to-transparent p-6"
         >
           <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-neon-amber">
             {t('purchaseStepsTitle')}

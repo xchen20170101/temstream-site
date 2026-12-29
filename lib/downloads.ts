@@ -30,6 +30,9 @@ export type DownloadItem = {
   releasesUrlEn?: string;
 };
 
+/** Item shape before mirror URLs are bound to a release tag. */
+type DownloadSeed = Omit<DownloadItem, 'urlZh' | 'urlEn' | 'releasesUrlZh' | 'releasesUrlEn'>;
+
 /**
  * temstream_release mirrors. Both URLs ship the same v1.0 build.
  * zh visitors land on gitee by default (faster in mainland China);
@@ -57,7 +60,7 @@ export const LAN_TAG = 'lan_v1.0';
  * comes from the upstream release metadata at render time, and an
  * unknown size is omitted rather than guessed.
  */
-export const downloads: DownloadItem[] = [
+const baseDownloads: DownloadSeed[] = [
   {
     id: 'moonlight-windows-x64',
     kind: 'client',
@@ -73,10 +76,6 @@ export const downloads: DownloadItem[] = [
       zh: '压缩包，含完整客户端',
       en: 'Zip archive, full client',
     },
-    urlZh: `${GITEE_RELEASES}/download/${WAN_TAG}/moonlight-windows-amd64.zip`,
-    urlEn: `${GITHUB_RELEASES}/download/${WAN_TAG}/moonlight-windows-amd64.zip`,
-    releasesUrlZh: GITEE_RELEASES,
-    releasesUrlEn: GITHUB_RELEASES,
   },
   {
     id: 'moonlight-android-apk',
@@ -93,10 +92,6 @@ export const downloads: DownloadItem[] = [
       zh: '通用 APK（含 ARM64 / x86_64）',
       en: 'Universal APK (ARM64 / x86_64)',
     },
-    urlZh: `${GITEE_RELEASES}/download/${WAN_TAG}/temstream.apk`,
-    urlEn: `${GITHUB_RELEASES}/download/${WAN_TAG}/temstream.apk`,
-    releasesUrlZh: GITEE_RELEASES,
-    releasesUrlEn: GITHUB_RELEASES,
   },
   {
     id: 'sunshine-windows-installer',
@@ -113,84 +108,29 @@ export const downloads: DownloadItem[] = [
       zh: 'Windows 安装版（含 ViGEmBus 等驱动）',
       en: 'Windows installer (includes ViGEmBus, etc.)',
     },
-    urlZh: `${GITEE_RELEASES}/download/${WAN_TAG}/Sunshine-Windows-AMD64-installer.exe`,
-    urlEn: `${GITHUB_RELEASES}/download/${WAN_TAG}/Sunshine-Windows-AMD64-installer.exe`,
-    releasesUrlZh: GITEE_RELEASES,
-    releasesUrlEn: GITHUB_RELEASES,
   },
 ];
+
+/** Bind mirror URLs for one release tag; the asset list itself is shared. */
+function withTag(items: DownloadSeed[], tag: string): DownloadItem[] {
+  return items.map((item) => ({
+    ...item,
+    urlZh: `${GITEE_RELEASES}/download/${tag}/${item.fileName}`,
+    urlEn: `${GITHUB_RELEASES}/download/${tag}/${item.fileName}`,
+    releasesUrlZh: GITEE_RELEASES,
+    releasesUrlEn: GITHUB_RELEASES,
+  }));
+}
+
+/** WAN downloads — release tag `v1.0`. */
+export const downloads: DownloadItem[] = withTag(baseDownloads, WAN_TAG);
 
 /**
- * LAN-only downloads.  Same files as the WAN downloads but tagged
- * lan_v1.0 so that they can be updated / rotated independently of the
+ * LAN-only downloads. Same files as the WAN downloads but tagged
+ * `lan_v1.0` so that they can be updated / rotated independently of the
  * WAN releases.
  */
-export const downloadsLan: DownloadItem[] = [
-  {
-    id: 'moonlight-windows-x64',
-    kind: 'client',
-    label: {
-      zh: 'Moonlight Windows 客户端',
-      en: 'Moonlight Windows client',
-    },
-    platform: 'Windows',
-    arch: 'AMD64 (zip)',
-    version: 'v1.0',
-    fileName: 'moonlight-windows-amd64.zip',
-    packageLabel: {
-      zh: '压缩包，含完整客户端',
-      en: 'Zip archive, full client',
-    },
-    urlZh: `${GITEE_RELEASES}/download/${LAN_TAG}/moonlight-windows-amd64.zip`,
-    urlEn: `${GITHUB_RELEASES}/download/${LAN_TAG}/moonlight-windows-amd64.zip`,
-    releasesUrlZh: GITEE_RELEASES,
-    releasesUrlEn: GITHUB_RELEASES,
-  },
-  {
-    id: 'moonlight-android-apk',
-    kind: 'client',
-    label: {
-      zh: 'Moonlight Android 客户端',
-      en: 'Moonlight Android client',
-    },
-    platform: 'Android',
-    arch: 'universal APK',
-    version: 'v1.0',
-    fileName: 'temstream.apk',
-    packageLabel: {
-      zh: '通用 APK（含 ARM64 / x86_64）',
-      en: 'Universal APK (ARM64 / x86_64)',
-    },
-    urlZh: `${GITEE_RELEASES}/download/${LAN_TAG}/temstream.apk`,
-    urlEn: `${GITHUB_RELEASES}/download/${LAN_TAG}/temstream.apk`,
-    releasesUrlZh: GITEE_RELEASES,
-    releasesUrlEn: GITHUB_RELEASES,
-  },
-  {
-    id: 'sunshine-windows-installer',
-    kind: 'server',
-    label: {
-      zh: 'Sunshine Windows 服务端',
-      en: 'Sunshine Windows host',
-    },
-    platform: 'Windows',
-    arch: 'AMD64 (installer)',
-    version: 'v1.0',
-    fileName: 'Sunshine-Windows-AMD64-installer.exe',
-    packageLabel: {
-      zh: 'Windows 安装版（含 ViGEmBus 等驱动）',
-      en: 'Windows installer (includes ViGEmBus, etc.)',
-    },
-    urlZh: `${GITEE_RELEASES}/download/${LAN_TAG}/Sunshine-Windows-AMD64-installer.exe`,
-    urlEn: `${GITHUB_RELEASES}/download/${LAN_TAG}/Sunshine-Windows-AMD64-installer.exe`,
-    releasesUrlZh: GITEE_RELEASES,
-    releasesUrlEn: GITHUB_RELEASES,
-  },
-];
-
-export function getDownload(id: string): DownloadItem | undefined {
-  return downloads.find((d) => d.id === id);
-}
+export const downloadsLan: DownloadItem[] = withTag(baseDownloads, LAN_TAG);
 
 /** Pick the primary download URL based on the active locale. */
 export function primaryUrl(item: DownloadItem, locale: string): string {

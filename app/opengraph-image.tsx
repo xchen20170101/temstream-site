@@ -1,4 +1,13 @@
 import { ImageResponse } from 'next/og';
+import { SITE_URL } from '@/lib/site-config';
+
+/**
+ * Domain shown in the bottom-right corner. Derived from `SITE_URL`
+ * (which can be overridden via `NEXT_PUBLIC_SITE_URL`) so the card can
+ * never advertise a domain that doesn't serve this site; the `www.`
+ * prefix is dropped for a cleaner wordmark.
+ */
+const OG_DOMAIN = new URL(SITE_URL).host.replace(/^www\./, '');
 
 /**
  * Default Open Graph image (1200×630 PNG). Served from `/opengraph-image.png`
@@ -123,7 +132,7 @@ export default async function OpengraphImage() {
               letterSpacing: 0.5,
             }}
           >
-            temstream.app
+            {OG_DOMAIN}
           </div>
         </div>
       </div>

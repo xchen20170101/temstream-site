@@ -5,9 +5,12 @@ import { SITE_URL } from '@/lib/site-config';
 import { ogLocale } from '@/lib/seo';
 
 /**
- * Root layout only renders `<html>`/`<body>` inside `app/[locale]/layout.tsx`
- * (required by next-intl + static export). The metadata defined here is the
- * site-wide default and is overridden by `generateMetadata` on every page.
+ * Root layout only renders `{children}`; the actual `<html>`/`<body>` are
+ * rendered by `app/[locale]/layout.tsx` (next-intl locale layout pattern).
+ * The metadata defined here is the site-wide default; every page overrides
+ * it via `generateMetadata`, using the helpers in `lib/seo.ts`
+ * (`makeOpenGraph` / `makeTwitter`) so the site-wide `og:image` and
+ * `og:site_name` defaults are not dropped when a page sets its own values.
  *
  * `metadataBase` is read from `NEXT_PUBLIC_SITE_URL` so that OG images,
  * canonical URLs and hreflang values stay correct when the project is
@@ -118,9 +121,8 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 };
 
-// Root layout is intentionally empty: the [locale]/layout.tsx renders the
-// <html> and <body> per locale (required pattern for next-intl + static
-// export).
+// Root layout is intentionally minimal: the [locale]/layout.tsx renders the
+// <html> and <body> per locale (next-intl locale layout pattern).
 //
 // The global `Organization` JSON-LD is mounted in the locale layout's
 // <body> instead of here. A previous version of this layout returned

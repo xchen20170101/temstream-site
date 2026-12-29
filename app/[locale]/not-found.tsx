@@ -37,7 +37,7 @@ export default async function LocaleNotFound() {
   const t = await getTranslations('notFound');
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-6">
+    <div className="flex min-h-[60vh] items-center justify-center px-6">
       <div className="text-center">
         <p className="bg-gradient-to-r from-neon-violet to-neon-cyan bg-clip-text text-6xl font-bold text-transparent sm:text-7xl">
           {t('code')}
@@ -50,6 +50,6 @@ export default async function LocaleNotFound() {
           {t('back')}
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

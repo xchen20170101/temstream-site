@@ -4,7 +4,36 @@
     "wan": "WAN",
     "lan": "Personal LAN",
     "enterprise": "Enterprise LAN",
-    "box": "Pre-loaded Box"
+    "box": "Pre-loaded Box",
+    "menuLabel": "Main navigation",
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu",
+    "homeAria": "temstream home"
+  },
+  "sectionContext": {
+    "youAreIn": "You are in",
+    "ariaPrefix": "Section: ",
+    "box": {
+      "sectionName": "Pre-loaded Box",
+      "sectionShort": "Box",
+      "desc": "Pre-loaded Moonlight client exclusive features (USBIP + Samba) — lend the box's USB and storage to your gaming PC",
+      "switchTo": "Back to home",
+      "overview": "Box overview"
+    },
+    "wan": {
+      "sectionName": "Public internet (WAN)",
+      "sectionShort": "WAN",
+      "desc": "Reach your home PC from anywhere — VPN / portal / public-internet access",
+      "switchTo": "Switch to Personal LAN",
+      "overview": "WAN overview"
+    },
+    "lan": {
+      "sectionName": "Personal LAN",
+      "sectionShort": "LAN",
+      "desc": "Living-room PC to bedroom / balcony / TV — direct same-subnet, fastest path",
+      "switchTo": "Switch to WAN",
+      "overview": "LAN overview"
+    }
   },
   "wanOverview": {
     "eyebrow": "Public internet (WAN) · Anywhere",
@@ -12,6 +41,14 @@
     "subtitle": "Bridge the two ends with a VPN or the management portal — no Sunshine ports are ever exposed, so the setup works at any distance.",
     "seoTitle": "Stream your home PC from anywhere · temstream",
     "seoDescription": "Stream your gaming PC over the public internet (WAN) with Moonlight + Sunshine — no public IP, no port forwarding. Works with Tailscale or the temstream management portal, at any distance.",
+    "need": {
+      "title": "What you will need",
+      "items": [
+        "Sunshine (host) on the gaming PC + Moonlight (client) on the device you want to play on.",
+        "A way to bridge networks: Tailscale — or the temstream management portal.",
+        "No port forwarding on your home router — the WAN path keeps your host off the public internet."
+      ]
+    },
     "cards": {
       "cta": "Open",
       "download": {
@@ -34,6 +71,14 @@
     "subtitle": "Just Sunshine + Moonlight. Open Moonlight's login page, type in Sunshine's LAN IP and access password, and start streaming. Direct same-subnet, easily 4K HDR / 120fps, nothing exposed to the public internet.",
     "seoTitle": "Personal LAN streaming guide · Same-subnet, lowest latency",
     "seoDescription": "Stream from your gaming PC to any room on the same subnet with Sunshine + Moonlight. No portal, no port forwarding, no public exposure. Comfortably 4K HDR @ 120fps / 150 Mbps, latency under 30 ms. The recommended setup for home.",
+    "need": {
+      "title": "What you will need",
+      "items": [
+        "Sunshine (host) on the gaming PC + Moonlight (client) on the device you want to play on.",
+        "Both devices on the same reachable subnet (the same router works). On the Moonlight login page, type in Sunshine's LAN IP and the access password you set in Sunshine's configuration page — that's it.",
+        "No management portal, no VPN, no port forwarding — and nothing exposed to the public internet."
+      ]
+    },
     "cards": {
       "cta": "Open",
       "download": {
@@ -70,6 +115,51 @@
     },
     "featuresTitle": "Why Moonlight + Sunshine",
     "featuresSubtitle": "An open-source reimplementation of NVIDIA's GameStream protocol. Cross-platform, low-latency, and maintained by an active community.",
+    "featuresList": [
+      {
+        "title": "Open protocol",
+        "desc": "An open-source reimplementation of NVIDIA's GameStream protocol, maintained by the Moonlight and LizardByte communities."
+      },
+      {
+        "title": "Hardware encoding",
+        "desc": "NVIDIA NVENC, Intel QuickSync and AMD AMF are all supported, with a software fallback for anything without a hardware encoder."
+      },
+      {
+        "title": "Cross-platform clients",
+        "desc": "Windows, Android, iOS, macOS, Linux, tvOS, ChromeOS, Steam Link, Raspberry Pi — and more."
+      },
+      {
+        "title": "Gamepad & keyboard",
+        "desc": "Sunshine emulates Xbox, PlayStation and Nintendo Switch pads. Moonlight supports PS, Xbox and Android controllers, plus keyboard and mouse."
+      },
+      {
+        "title": "Stream anywhere",
+        "desc": "Reach your PC from anywhere using Tailscale — no need to expose Sunshine ports."
+      },
+      {
+        "title": "Always free",
+        "desc": "GPLv3 licensed. No ads, no IAPs, no subscription, no \"Pro\" tier. Community-driven, built by gamers for gamers."
+      }
+    ],
+    "boxPromo": {
+      "aria": "Pre-loaded box advanced features",
+      "label": "Exclusive to the pre-loaded Moonlight client",
+      "title": "USBIP · Lend the box's USB to the gaming PC ｜ Samba · Mount the box's storage on the gaming PC",
+      "desc": "Exclusive to the box's pre-installed Moonlight client — USBIP and Samba are integrated at the system level and aren't available in the public Moonlight client.",
+      "cta": "See pre-loaded box features"
+    },
+    "enterprisePromo": {
+      "aria": "Enterprise LAN solution",
+      "label": "Enterprise LAN · Centralized management",
+      "title": "Turn scattered streaming hosts into schedulable intranet resources",
+      "desc": "A web console unifies chassis, nodes and devices, assigns permissions per person and schedules power over Redfish. Users sign in, see their assigned devices and stream in one click — all inside your own network.",
+      "cta": "Explore Enterprise LAN"
+    },
+    "ctaExtra": {
+      "enterWan": "Enter WAN mode",
+      "enterLan": "Enter Personal LAN mode",
+      "exploreEnterprise": "Explore Enterprise LAN"
+    },
     "howTitle": "How it works",
     "howSubtitle": "One PC hosts, any device plays — start streaming in three steps.",
     "howSteps": [
@@ -156,8 +246,7 @@
     "serverSubtitle": "Runs on your gaming PC. Windows is the only officially supported PC host today.",
     "downloadBtn": "Download",
     "mirrorBtn": "Mirror",
-    "mirrorHintZh": "Mirror slow? Switch to the gitee mirror.",
-    "mirrorHintEn": "Main mirror slow? Switch to the GitHub mirror.",
+    "mirrorHint": "Main mirror slow? Switch to the GitHub mirror.",
     "viewAll": "View all releases",
     "primaryFrom": "Primary:",
     "jumpNavAria": "On this page",
@@ -292,8 +381,7 @@
     "serverSubtitle": "Runs on your gaming PC. It listens on its LAN port and exposes an HTTP service to Moonlight on the same subnet.",
     "downloadBtn": "Download",
     "mirrorBtn": "Mirror",
-    "mirrorHintZh": "Main mirror slow? Switch to the gitee mirror.",
-    "mirrorHintEn": "Main mirror slow? Switch to the GitHub mirror.",
+    "mirrorHint": "Main mirror slow? Switch to the GitHub mirror.",
     "viewAll": "View all releases",
     "lanOnlyNote": "LAN note: the binaries on this page are identical to those on the Download page. What changes is the deployment order — direct same-subnet pairing, with no management portal in the loop. If you later need public-internet access, layer the management portal, a VPN, or a reverse proxy on top.",
     "primaryFrom": "Primary:",

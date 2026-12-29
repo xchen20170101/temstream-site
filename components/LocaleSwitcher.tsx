@@ -9,18 +9,21 @@ export function LocaleSwitcher() {
   const pathname = usePathname() ?? '/';
   const [isPending, startTransition] = useTransition();
 
-  const currentLocale = (routing.locales.find((l) => pathname.startsWith(`/${l}`)) ??
-    routing.defaultLocale) as string;
+  // Match the first path segment exactly — a `startsWith('/en')` check
+  // would misclassify locale-free paths such as `/enterprise-lan` as English.
+  const segments = pathname.split('/');
+  const segmentLocale = routing.locales.find((l) => l === segments[1]);
+  const currentLocale: string = segmentLocale ?? routing.defaultLocale;
 
   function onChange(next: string) {
     if (next === currentLocale) return;
-    const segments = pathname.split('/');
-    if (routing.locales.includes(segments[1] as (typeof routing.locales)[number])) {
-      segments[1] = next;
+    const nextSegments = [...segments];
+    if (segmentLocale) {
+      nextSegments[1] = next;
     } else {
-      segments.splice(1, 0, next);
+      nextSegments.splice(1, 0, next);
     }
-    const target = segments.join('/') || `/${next}`;
+    const target = nextSegments.join('/') || `/${next}`;
     startTransition(() => router.replace(target));
   }
 

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { makeAlternates, ogLocale, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
 import { SectionContext } from '@/components/SectionContext';
 import { JsonLd } from '@/lib/jsonld';
 import { buildHowToSchema, buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
+import { rawList } from '@/lib/i18n';
 
 export async function generateMetadata({
   params,
@@ -19,18 +20,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: makeAlternates(locale, '/lan-tutorial'),
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      locale: ogLocale(locale),
-      url: `/${locale}/lan-tutorial`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-    },
+    openGraph: makeOpenGraph({ title, description, locale, path: '/lan-tutorial' }),
+    twitter: makeTwitter({ title, description }),
   };
 }
 
@@ -42,7 +33,7 @@ export default async function LanTutorialPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('lanTutorial');
-  const steps = t.raw('steps') as { title: string; desc: string }[];
+  const steps = rawList<{ title: string; desc: string }>(t.raw('steps'), 'lanTutorial.steps');
 
   return (
     <>

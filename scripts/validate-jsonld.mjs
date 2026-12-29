@@ -12,22 +12,32 @@
  * @type, wrong url shape, etc.) so it can plug into CI. Warnings (e.g.
  * `aggregateRating` present on SoftwareApplication) still print but do
  * not fail the run.
+ *
+ * Run from the project root (`pnpm validate:jsonld`) after `pnpm build`.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const ROOT = 'd:\\self_project\\temstream-site';
+// Resolve against the current working directory (project root) instead of
+// a hard-coded machine path, so the script works on any machine and in CI.
+const ROOT = process.cwd();
 const BUILD = join(ROOT, '.next', 'server', 'app');
 const LOCALES = ['zh', 'en'];
+// `''` is the locale home page; keep this list in sync with the routes
+// under `app/[locale]/` (same set as SITE_PAGES in lib/site-config.ts).
 const PAGES = [
+  '',
   'faq',
   'lan-faq',
+  'box-faq',
   'tutorial',
   'lan-tutorial',
   'download',
   'lan-download',
   'wan',
   'lan',
+  'enterprise-lan',
+  'box',
 ];
 
 const SCRIPT_RE =
@@ -39,32 +49,29 @@ let totalPayloads = 0;
 
 for (const locale of LOCALES) {
   for (const page of PAGES) {
-    // Try the static-export layout first (`<locale>/<page>.html`),
-    // then the per-route layout (`<locale>/<page>/page.html`),
-    // which is what the App Router emits in some build modes.
-    const candidates = [
-      join(BUILD, locale, `${page}.html`),
-      join(BUILD, locale, page, 'page.html'),
-    ];
-    const file = candidates.find((p) => {
-      try {
-        return readFileSync(p, 'utf8').length > 0 || true;
-      } catch {
-        return false;
-      }
-    });
+    // The home page is emitted as `<locale>.html`; other pages as
+    // `<locale>/<page>.html` (or `<locale>/<page>/page.html` in some
+    // build modes).
+    const candidates =
+      page === ''
+        ? [join(BUILD, `${locale}.html`), join(BUILD, locale, 'index.html')]
+        : [
+            join(BUILD, locale, `${page}.html`),
+            join(BUILD, locale, page, 'page.html'),
+          ];
+    const label = page === '' ? '(home)' : page;
+    const file = candidates.find((p) => existsSync(p) && readFileSync(p, 'utf8').length > 0);
     if (!file) {
-      // Soft-warn instead of failing: the script is most useful
-      // after `npm run build` + a static export, but skipping
-      // silently would hide a real CI regression. Telling the
-      // user which pages are missing makes the next step obvious.
-      warn.push(`[${locale}/${page}] no prerendered HTML found (run \`npm run build\` first?)`);
+      // Soft-warn instead of failing: the script is most useful after
+      // `pnpm build`; telling the user which pages are missing makes the
+      // next step obvious.
+      warn.push(`[${locale}/${label}] no prerendered HTML found (run \`pnpm build\` first?)`);
       continue;
     }
     const html = readFileSync(file, 'utf8');
     const matches = [...html.matchAll(SCRIPT_RE)];
     if (matches.length === 0) {
-      fail.push(`[${locale}/${page}] no <script type="application/ld+json"> found in ${file}`);
+      fail.push(`[${locale}/${label}] no <script type="application/ld+json"> found in ${file}`);
       continue;
     }
     for (let i = 0; i < matches.length; i++) {
@@ -76,11 +83,11 @@ for (const locale of LOCALES) {
       try {
         payload = JSON.parse(normalized);
       } catch (e) {
-        fail.push(`[${locale}/${page}#${i}] JSON parse error: ${e.message}`);
+        fail.push(`[${locale}/${label}#${i}] JSON parse error: ${e.message}`);
         continue;
       }
       totalPayloads++;
-      validate(locale, page, i, payload);
+      validate(locale, label, i, payload);
     }
   }
 }
@@ -242,8 +249,7 @@ function validate(locale, page, idx, payload) {
     } else if (t === 'BreadcrumbList') {
       // `url` is intentionally NOT required at the top level —
       // a BreadcrumbList has no canonical URL of its own, it is
-      // attached to a host page. The validator skips the top-level
-      // url check via the `skipUrlCheck` dispatcher below.
+      // attached to a host page.
       const items = node.itemListElement;
       if (!Array.isArray(items) || items.length === 0) {
         fail.push(`${tag} BreadcrumbList itemListElement empty or not array`);
