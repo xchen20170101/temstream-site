@@ -129,6 +129,21 @@ export function homeCrumbLabel(locale: string): string {
 }
 
 /**
+ * Top-level sections that own a breadcrumb trail: the four product
+ * sections plus the three long-tail guide pages (`/compare`,
+ * `/performance`, `/devices`), which sit directly under the locale root
+ * and therefore use a two-level trail (home → guide).
+ */
+export type CrumbSection =
+  | 'wan'
+  | 'lan'
+  | 'box'
+  | 'enterprise'
+  | 'compare'
+  | 'performance'
+  | 'devices';
+
+/**
  * Short breadcrumb label for a top-level section. The full `title`
  * field on `wanOverview` / `lanOverview` is sentence-length and reads
  * awkwardly in a breadcrumb (e.g. "广域网串流：出门在外也要玩家里
@@ -140,18 +155,26 @@ export function homeCrumbLabel(locale: string): string {
  */
 export function sectionCrumbLabel(
   locale: string,
-  section: 'wan' | 'lan' | 'box' | 'enterprise',
+  section: CrumbSection,
 ): string {
-  if (section === 'wan') {
-    return locale === 'zh' ? '广域网' : 'WAN';
+  const zh = locale === 'zh';
+  switch (section) {
+    case 'wan':
+      return zh ? '广域网' : 'WAN';
+    case 'box':
+      return zh ? '预装盒子' : 'Pre-loaded Box';
+    case 'enterprise':
+      return zh ? '企业局域网' : 'Enterprise LAN';
+    case 'compare':
+      return zh ? '方案对比' : 'Comparison';
+    case 'performance':
+      return zh ? '带宽与硬件' : 'Bandwidth & Hardware';
+    case 'devices':
+      return zh ? '设备兼容' : 'Devices';
+    case 'lan':
+    default:
+      return zh ? '个人局域网' : 'Personal LAN';
   }
-  if (section === 'box') {
-    return locale === 'zh' ? '预装盒子' : 'Pre-loaded Box';
-  }
-  if (section === 'enterprise') {
-    return locale === 'zh' ? '企业局域网' : 'Enterprise LAN';
-  }
-  return locale === 'zh' ? '个人局域网' : 'Personal LAN';
 }
 
 /**
@@ -173,9 +196,6 @@ export function pageCrumbLabel(
 
 /* ─── Breadcrumb trail builder ───────────────────────────────────────────── */
 
-/** Top-level sections that own a breadcrumb trail. */
-export type CrumbSection = 'wan' | 'lan' | 'box' | 'enterprise';
-
 /** Leaf page types that can appear as the last crumb. */
 export type CrumbPage = 'download' | 'tutorial' | 'faq';
 
@@ -195,14 +215,18 @@ const SECTION_PATH: Record<CrumbSection, string> = {
   lan: '/lan',
   box: '/box',
   enterprise: '/enterprise-lan',
+  compare: '/compare',
+  performance: '/performance',
+  devices: '/devices',
 };
 
 /** Locale-free pathname of a leaf page under `section`. */
 function leafPath(section: CrumbSection, page: CrumbPage): string {
   if (section === 'wan') return `/${page}`;
   if (section === 'lan') return `/lan-${page}`;
-  // `box` only has a FAQ leaf (`/box-faq`).
-  return page === 'faq' ? '/box-faq' : `/box-${page}`;
+  if (section === 'box') return page === 'faq' ? '/box-faq' : `/box-${page}`;
+  // Guide pages are leaves themselves and never take a sub-page.
+  return `/${page}`;
 }
 
 /**

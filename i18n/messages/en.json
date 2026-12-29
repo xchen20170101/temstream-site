@@ -524,9 +524,18 @@
     "disclaimer": "This site is not affiliated with NVIDIA, LizardByte, or the Moonlight team. All trademarks belong to their respective owners.",
     "navAria": "Footer navigation",
     "groups": {
-      "wan": { "title": "WAN" },
-      "lan": { "title": "Personal LAN" },
-      "more": { "title": "More" }
+      "wan": {
+        "title": "WAN"
+      },
+      "lan": {
+        "title": "Personal LAN"
+      },
+      "guides": {
+        "title": "Guides"
+      },
+      "more": {
+        "title": "More"
+      }
     },
     "links": {
       "download": "Download",
@@ -534,7 +543,10 @@
       "faq": "FAQ",
       "enterprise": "Enterprise LAN",
       "box": "Pre-loaded Box",
-      "boxFaq": "Box FAQ"
+      "boxFaq": "Box FAQ",
+      "compare": "Compare options",
+      "performance": "Bandwidth & hardware",
+      "devices": "Device support"
     }
   },
   "notFound": {
@@ -744,5 +756,540 @@
       "ctaHint": "For a product demo or deployment plan, contact us.",
       "ctaLabel": "Contact us"
     }
+  },
+  "comparePage": {
+    "eyebrow": "Guide · Comparison",
+    "title": "Moonlight + Sunshine vs Parsec vs Steam Link: which should you use?",
+    "subtitle": "How the three main game-streaming options differ in openness, quality ceiling, latency, data path and setup effort — on one page.",
+    "seoTitle": "Moonlight + Sunshine vs Parsec vs Steam Link · temstream",
+    "seoDescription": "Compare Moonlight + Sunshine, Parsec and Steam Link: openness, quality ceiling, latency, data path, platform support and who each suits.",
+    "leadTitle": "The short answer",
+    "lead": "For the best quality and lowest latency, with traffic staying strictly between your own devices, pick Moonlight + Sunshine. For zero setup and sign-in-and-go simplicity, pick Parsec. If you only play Steam games and want the easiest path, pick Steam Link. They are not mutually exclusive — plenty of people start with Steam Link and end up on Moonlight + Sunshine.",
+    "sections": [
+      {
+        "id": "overview",
+        "title": "The differences at a glance",
+        "table": {
+          "head": [
+            "Aspect",
+            "Moonlight + Sunshine",
+            "Parsec",
+            "Steam Link"
+          ],
+          "rows": [
+            [
+              "Openness / license",
+              "Open source (GPL); both server and client are self-hosted",
+              "Closed-source commercial service; the free tier is capped in quality and features",
+              "Closed source; tied to your Steam account and Steam library"
+            ],
+            [
+              "Data path",
+              "Direct on LAN; WAN via a VPN (e.g. Tailscale) or the temstream portal, with no third-party streaming server in between",
+              "Connection and traffic coordination go through Parsec's service — not purely device-to-device",
+              "Connection is brokered through Steam's network"
+            ],
+            [
+              "Quality / bitrate ceiling",
+              "Manually adjustable up high: LAN 4K HDR @ 120fps / 150 Mbps (wired Gigabit)",
+              "Free tier is capped; higher quality and features need a paid plan",
+              "Steam presets with limited tuning"
+            ],
+            [
+              "Latency",
+              "Typically under 30 ms on wired LAN; WAN depends on the link between both ends",
+              "Same order of magnitude, depending on network and plan",
+              "Leans casual; limited tuning"
+            ],
+            [
+              "Setup effort",
+              "Install Sunshine and configure once; add a VPN or portal for WAN",
+              "Install both ends, sign in, done — the lowest",
+              "Near zero for existing Steam users"
+            ],
+            [
+              "Best for",
+              "Quality, low latency, self-hosting and data ownership; ten minutes of setup is fine",
+              "Remote work, remote desktop, players who don't want to tinker",
+              "Steam-only players on Steam-supported devices"
+            ]
+          ]
+        },
+        "note": "This is a positioning and experience comparison. Features, free-tier limits and policies change with each vendor's releases — always check their official documentation."
+      },
+      {
+        "id": "moonlight",
+        "title": "Moonlight + Sunshine: best quality and control",
+        "paragraphs": [
+          "Sunshine runs on your gaming PC as the server: it captures the screen and audio and compresses them in real time using a hardware encoder (NVIDIA NVENC, AMD AMF or Intel QuickSync). Moonlight runs on the device you play on as the client: it decodes the stream and sends keyboard, mouse and gamepad input back. The two ends talk directly, with no third-party streaming server in the middle.",
+          "Resolution, frame rate, bitrate and codec are all yours to tune. On wired Gigabit LAN you can push 4K HDR @ 120fps / 150 Mbps, with typical end-to-end latency under 30 ms.",
+          "The cost is a one-time setup: install Sunshine and set an access password (LAN), or register an account on the server and connect it to the management portal (WAN). WAN also needs a VPN such as Tailscale or the temstream portal to connect the two ends — but you never open a port on your router or expose Sunshine to the internet."
+        ],
+        "bullets": [
+          "Completely free and GPL open source: no ads, no in-app purchases, no subscriptions and no Pro edition.",
+          "Traffic stays between your own devices — a good fit when privacy or keeping data on the LAN matters.",
+          "The most tuning options: resolution, frame rate, bitrate, codec and gamepad type can be adjusted per game and per network."
+        ]
+      },
+      {
+        "id": "parsec",
+        "title": "Parsec: zero setup, but the free tier is capped",
+        "paragraphs": [
+          "Parsec is a closed-source commercial service. Its big advantage is convenience: install the client on both devices, sign in, and you are connected — no server to maintain and no networking knowledge required.",
+          "It is a better fit for remote work, controlling another PC, or two-person collaboration. For gaming, the free tier caps quality, bitrate and features; higher specs require a paid subscription.",
+          "One thing to be clear about: Parsec brokers connections and traffic through its own service, so the stream is not fully closed between your devices. If the data path matters to you, evaluate that before committing."
+        ],
+        "note": "Parsec's free-tier limits and paid plans change; check its official site for the current details."
+      },
+      {
+        "id": "steamlink",
+        "title": "Steam Link: easiest inside the Steam ecosystem",
+        "paragraphs": [
+          "Steam Link is tied to Steam: it streams the host's Steam interface and Steam library to another device, using Steam's own features on both ends. No extra Sunshine install is needed.",
+          "If you only buy games on Steam, don't use third-party launchers (emulators, Epic, Xbox app, etc.) and don't need to push bitrate manually, Steam Link is almost zero setup and plenty for everyday use.",
+          "That is also its limit: it is designed around Steam, offers fewer tuning options than Moonlight, and handles non-Steam content less gracefully than a dedicated streaming tool."
+        ]
+      },
+      {
+        "id": "choose",
+        "title": "Choose by your situation",
+        "bullets": [
+          "Steam library only, want to start right now → Steam Link.",
+          "Remote work or helping someone with their PC, no configuration at all → Parsec.",
+          "4K HDR @ 120fps, low latency, LAN first, or data that must stay on your own network → Moonlight + Sunshine (our recommendation).",
+          "Streaming home from outside without opening router ports → Moonlight + Sunshine + Tailscale, or the temstream portal."
+        ],
+        "note": "Whichever you pick, the ceiling is set by the network at both ends, the display and the host's encoding capability: use cables where you can, and switch the TV to Game Mode."
+      },
+      {
+        "id": "switch",
+        "title": "How much work is switching?",
+        "paragraphs": [
+          "Very little. Installing Sunshine on the host is a one-time job; on the client you enter the host IP and password or sign in, and the host appears. Your existing Steam games, gamepads and monitors keep working — the only change is the connection path, from a third-party service to a direct link between your own devices. The 4-step tutorial on this site takes about ten minutes."
+        ]
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "Is Moonlight + Sunshine higher latency than Parsec?",
+        "a": "Usually not. On wired LAN, Moonlight + Sunshine typically stays under 30 ms end to end, the same order of magnitude as Parsec. Over WAN, both are mainly governed by physical distance and link quality. The real differences are the quality ceiling, tuning options and data path.\n\nTo compare feel, run the same game at the same resolution on the same network and open Moonlight's performance overlay to watch live latency and dropped frames."
+      },
+      {
+        "q": "Can Steam Link stream non-Steam games?",
+        "a": "Not gracefully. Steam Link is designed around the Steam library and Big Picture. Streaming non-Steam content (emulators, other launchers, desktop apps) means adding them to Steam or streaming the desktop, and both the experience and the tuning options lag behind Moonlight + Sunshine.\n\nAlso, Steam Link hardware has been discontinued for years; most people now use the Steam Link app, or install Moonlight on third-party devices."
+      },
+      {
+        "q": "Is the Parsec free tier enough?",
+        "a": "For light use (remote work, occasional streaming) it usually is. But the free tier caps quality, bitrate and features, and those limits change — check Parsec's site for current terms.\n\nIf you want LAN 4K HDR @ 120fps, full control over bitrate, or traffic that never passes through a third-party service, Moonlight + Sunshine is the better fit."
+      },
+      {
+        "q": "Do all three work across platforms?",
+        "a": "Coverage is broad for all three, but with different emphasis: Moonlight clients cover Windows, macOS, Linux, Android, iOS, tvOS, ChromeOS, Steam Link and Raspberry Pi; Sunshine's mainstream server platform is Windows, and the installers on our download page are Windows packages — for other platforms follow Sunshine's official releases. For Parsec and Steam Link, see their own documentation. The Devices guide has the full breakdown."
+      },
+      {
+        "q": "Can I switch if I choose wrong?",
+        "a": "Yes, and it costs little. All three differ only at the install and sign-in level; no game repurchase or OS reinstall is involved.\n\nMost people end up mixing them: Steam Link on the living-room TV for casual play, Moonlight + Sunshine for quality and low latency on the main setup."
+      }
+    ],
+    "relatedTitle": "Keep reading",
+    "related": [
+      {
+        "href": "/performance",
+        "label": "Bandwidth, latency and hardware",
+        "desc": "How much bitrate each resolution and frame rate needs, and the upload bandwidth WAN requires."
+      },
+      {
+        "href": "/devices",
+        "label": "Which devices Moonlight supports",
+        "desc": "Client and server platforms, and how each device should connect."
+      },
+      {
+        "href": "/download",
+        "label": "Download Sunshine and Moonlight",
+        "desc": "Windows server and Windows / Android client installers."
+      },
+      {
+        "href": "/lan",
+        "label": "Personal LAN setup",
+        "desc": "A 4-step quick start on the same subnet — no portal, no port forwarding."
+      }
+    ]
+  },
+  "performancePage": {
+    "eyebrow": "Guide · Bandwidth & hardware",
+    "title": "How much bandwidth does game streaming need? Latency and hardware explained",
+    "subtitle": "Bitrate reference by resolution and frame rate, the upload bandwidth WAN needs, and the hardware floor for host, router and display.",
+    "seoTitle": "How much bandwidth does game streaming need? · temstream",
+    "seoDescription": "Bitrate reference for Moonlight + Sunshine: 1080p 60fps needs 20–50 Mbps, 4K up to about 150 Mbps. WAN upload starts at 50 Mbps; covers latency and hardware.",
+    "leadTitle": "The short answer",
+    "lead": "On LAN, 1080p 60fps usually needs 20–50 Mbps and 4K high frame rate can reach around 150 Mbps. Over WAN the bottleneck is the gaming PC's upload bandwidth: start at 50 Mbps and prepare 100 Mbps+ for high quality. Latency is encoding + transport + decoding + display, and on wired Gigabit LAN it typically stays under 30 ms.",
+    "sections": [
+      {
+        "id": "bitrate",
+        "title": "How much bitrate do different resolutions and frame rates need?",
+        "paragraphs": [
+          "The figures below are rule-of-thumb references for budgeting bandwidth, not hard thresholds. Real usage depends on scene complexity, codec (H.264 / HEVC / AV1) and the bitrate cap you set in Moonlight."
+        ],
+        "table": {
+          "head": [
+            "Resolution / frame rate",
+            "Suggested bitrate (reference)",
+            "Typical use"
+          ],
+          "rows": [
+            [
+              "720p @ 30fps",
+              "5–10 Mbps",
+              "Phone on a weak network; smoothness first"
+            ],
+            [
+              "1080p @ 60fps",
+              "20–50 Mbps",
+              "Mainstream home use; 5GHz Wi-Fi or 100 Mbps+ wired"
+            ],
+            [
+              "1440p @ 60fps",
+              "40–80 Mbps",
+              "Wired streaming to a 1440p monitor"
+            ],
+            [
+              "4K @ 60fps",
+              "80–150 Mbps",
+              "Wired Gigabit + 4K TV in Game Mode"
+            ],
+            [
+              "4K @ 120fps",
+              "150–200 Mbps",
+              "Wired Gigabit + a GPU and display that support 120fps"
+            ]
+          ]
+        },
+        "note": "More bitrate is not always better. Above what your network can carry steadily, you only get dropped frames and stutter. Start from the reference values, then adjust step by step using the dropped-frame count in Moonlight's overlay."
+      },
+      {
+        "id": "wan",
+        "title": "How much bandwidth does WAN streaming need?",
+        "paragraphs": [
+          "Over WAN, data is uploaded from the gaming PC to the client device, so the real ceiling is the gaming PC's upload bandwidth. Most home broadband advertises download speed; upload is usually much smaller.",
+          "Rule of thumb: prepare at least 50 Mbps upload for 1080p 60fps; 100 Mbps+ is recommended for 1440p or 4K high quality."
+        ],
+        "bullets": [
+          "Measure the real upload speed of the network the gaming PC is on — speed tests usually read a bit below the advertised figure.",
+          "With Tailscale or the temstream portal, if traffic falls back to a relay (DERP), both latency and bandwidth suffer; direct connections are best.",
+          "Someone watching video, downloading or syncing cloud storage on the same network eats into your upload, and the stream bitrate has to come down.",
+          "Link quality varies widely across regions and ISPs; latency tends to become the bottleneck before bandwidth does."
+        ],
+        "note": "Bandwidth decides sharpness; latency decides responsiveness. You want both."
+      },
+      {
+        "id": "latency",
+        "title": "What determines latency?",
+        "paragraphs": [
+          "End-to-end latency = host capture and encode + network transport + client decode and display. On wired Gigabit LAN, Moonlight + Sunshine typically stays under 30 ms. Common things that push it up:"
+        ],
+        "bullets": [
+          "The gaming PC is on Wi-Fi or a 100 Mbps port instead of wired Gigabit.",
+          "The client is on 2.4GHz Wi-Fi, or on a weak 5GHz signal.",
+          "Router QoS, parental controls or traffic shaping are enabled, or someone is downloading or streaming video at the same time.",
+          "The host isn't using hardware encoding, or its power plan is set to power saving.",
+          "The TV isn't in Game Mode — display-side frame interpolation can add tens of milliseconds.",
+          "Bluetooth gamepads and wireless keyboards/mice add their own latency."
+        ],
+        "note": "Start with two checks: open Moonlight's performance overlay to see live latency and dropped frames, and switch anything that can use a cable to a cable."
+      },
+      {
+        "id": "hardware",
+        "title": "Host, router and display: hardware requirements",
+        "paragraphs": [
+          "Streaming itself is light on the GPU: Sunshine prefers hardware encoders (NVIDIA NVENC, AMD AMF, Intel QuickSync), so recent discrete GPUs or CPUs with integrated graphics can encode 1080p / 4K at low cost. What really needs horsepower is the game you are streaming."
+        ],
+        "table": {
+          "head": [
+            "Component",
+            "Requirement / recommendation",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Gaming PC (server)",
+              "A GPU or iGPU with hardware encoding; a Gigabit NIC",
+              "For 1080p 60fps only, a mainstream build from a few years ago is enough; 4K HDR @ 120fps needs a mid-to-high-end GPU with strong encoding."
+            ],
+            [
+              "Network",
+              "Gigabit router + Cat5e or better cable; 5GHz for Wi-Fi",
+              "Treat Wi-Fi as a fallback; 2.4GHz or distance clearly hurts quality and latency."
+            ],
+            [
+              "Client",
+              "A PC, phone or TV box that decodes H.265 / high-bitrate video steadily",
+              "Older devices doing software decode drop frames at 4K; drop to 1080p first."
+            ],
+            [
+              "Display",
+              "Game Mode on TVs; enable high refresh rate on 120Hz devices",
+              "Display-side interpolation is an easily missed latency source."
+            ]
+          ]
+        },
+        "note": "For the exact OS, GPU and encoder support list, follow Sunshine's official documentation. This site's download page provides the Windows server and Windows / Android clients."
+      },
+      {
+        "id": "measure",
+        "title": "Not enough bandwidth or too much latency? Match the symptom",
+        "bullets": [
+          "Blurry, blocky, over-compressed picture → bandwidth or bitrate is short: lower bitrate and frame rate first, or connect the client by cable.",
+          "Sharp picture but controls feel half a beat late → latency: check TV Game Mode, controller connection, router QoS, and whether traffic is relayed.",
+          "Occasional stutter every few seconds → look at dropped frames and jitter: check Wi-Fi interference, downloads on the same network, and USB 3.0 devices interfering with 2.4GHz.",
+          "Watch live numbers in Moonlight's overlay; to troubleshoot the LAN, ping the gaming PC's IP from the client repeatedly and watch latency and jitter."
+        ]
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "How much bandwidth does 1080p 60fps streaming need?",
+        "a": "Plan for 20–50 Mbps. On wired LAN there is plenty of headroom and bandwidth is rarely the bottleneck; over Wi-Fi or WAN, treat that figure as the minimum budget and leave some margin.\n\nIn practice: start at 20 Mbps for a game. If there are no dropped frames and the picture is acceptable, stop there. If detail feels soft, step up one notch at a time until dropped frames appear, then go back one notch."
+      },
+      {
+        "q": "My broadband is 500M — why does streaming still lag?",
+        "a": "The three most common reasons:\n\n1. You are looking at download bandwidth. WAN streaming uses the gaming PC's upload, and home upload is usually far below download — measure the real upload figure first.\n2. You are on Wi-Fi or a 100 Mbps port, so the LAN itself is the bottleneck.\n3. A VPN or portal is relaying traffic. Tailscale-style tools fall back to DERP relays when a direct connection cannot be punched through, and both latency and bandwidth drop noticeably.\n\nOrder of checks: gaming PC to wired Gigabit → client to 5GHz or cable → confirm the VPN is direct, not relayed."
+      },
+      {
+        "q": "What GPU do I need for 4K 120fps?",
+        "a": "You need a GPU with hardware encoding, and a host powerful enough to run the game at the target frame rate. Sunshine relies on NVIDIA NVENC, AMD AMF or Intel QuickSync for encoding, and mid-to-high-end GPUs from recent years all qualify; what really decides 4K 120fps is the GPU's gaming performance and whether the display supports 120Hz.\n\nIf the game itself only runs at 60fps, streaming at 4K 120fps gains little and wastes bitrate. For the exact GPU list, follow Sunshine's official documentation."
+      },
+      {
+        "q": "When bandwidth is short, lower resolution or lower bitrate?",
+        "a": "Lower bitrate or frame rate first, resolution second. Too little bitrate gives a blocky, smeared picture; dropping resolution too far makes everything look soft.\n\nA practical order: bring bitrate down to roughly 70% of what your network carries steadily and watch for dropped frames → drop frame rate from 120 to 60 → only then lower resolution. If the client is a phone or an older TV, 1080p is usually the sweet spot."
+      },
+      {
+        "q": "Can Wi-Fi 6 replace an Ethernet cable?",
+        "a": "With a good signal and little interference, 5GHz Wi-Fi 6 handles 1080p 60fps fine. For steady 4K high frame rate, wired is still more reliable. Wi-Fi is a shared medium: walls, neighbours' networks and other household devices all cause packet loss and jitter — exactly what streaming hates.\n\nIf you must use Wi-Fi: keep the gaming PC on a cable, connect the client to 5GHz close to the router, and enable 160MHz channels if your router supports them."
+      }
+    ],
+    "relatedTitle": "Keep reading",
+    "related": [
+      {
+        "href": "/compare",
+        "label": "Compare the three options",
+        "desc": "How Moonlight + Sunshine, Parsec and Steam Link differ, and how to choose."
+      },
+      {
+        "href": "/devices",
+        "label": "Device support",
+        "desc": "Client and server platforms for Moonlight and Sunshine, and how each device should connect."
+      },
+      {
+        "href": "/lan",
+        "label": "Personal LAN setup",
+        "desc": "Direct on the same subnet — no portal, no port forwarding, the lowest latency."
+      },
+      {
+        "href": "/lan-faq",
+        "label": "LAN FAQ",
+        "desc": "Quality and frame rate, bandwidth and latency, firewalls and multi-user questions."
+      }
+    ]
+  },
+  "devicesPage": {
+    "eyebrow": "Guide · Device support",
+    "title": "Which devices does Moonlight support? Server and client explained",
+    "subtitle": "Moonlight clients run on PCs, phones, tablets, TV boxes and boards; Sunshine runs on the gaming PC. Support and connection tips by device type.",
+    "seoTitle": "Which devices does Moonlight support? Cross-platform guide · temstream",
+    "seoDescription": "Moonlight clients run on Windows, macOS, Linux, Android, iOS, Apple TV, ChromeOS, Steam Link and Raspberry Pi; Sunshine runs on the gaming PC.",
+    "leadTitle": "The short answer",
+    "lead": "Install Moonlight (client) on the device you play on, and Sunshine (server) on the gaming PC. Moonlight clients cover Windows, macOS, Linux, Android, iOS / iPadOS, Apple TV, ChromeOS, Steam Link and Raspberry Pi; Sunshine's mainstream server platform is Windows, and this site's download page provides the Windows server plus Windows / Android clients.",
+    "sections": [
+      {
+        "id": "roles",
+        "title": "First, who runs the server and who runs the client?",
+        "paragraphs": [
+          "There are only two roles in the whole setup — install them the wrong way round and nothing will connect:"
+        ],
+        "bullets": [
+          "Server (Sunshine): installed on the gaming PC being streamed. It captures screen and audio and compresses them in real time with a hardware encoder.",
+          "Client (Moonlight): installed on the device where you watch and play. It decodes the picture and sends keyboard, mouse and gamepad input back to the server.",
+          "WAN setups (not on the same LAN) also need a VPN such as Tailscale or the temstream portal to connect both ends; on a LAN you only need Sunshine + Moonlight."
+        ],
+        "note": "The pre-loaded box is the exception: it ships with the Moonlight client preinstalled plus the exclusive USBIP and Samba capabilities. The public Moonlight client does not have those two features."
+      },
+      {
+        "id": "clients",
+        "title": "Which devices does the Moonlight client support?",
+        "table": {
+          "head": [
+            "Platform / device",
+            "Support",
+            "Connection tip"
+          ],
+          "rows": [
+            [
+              "Windows PC",
+              "Officially supported; our download page offers a Windows client zip",
+              "Prefer Ethernet; watch power plan and GPU drivers on laptops"
+            ],
+            [
+              "macOS",
+              "Officially supported",
+              "Wi-Fi 6 / 5GHz, or a Gigabit Ethernet adapter"
+            ],
+            [
+              "Linux",
+              "Officially supported",
+              "Prefer Ethernet; upstream Sunshine also ships Linux builds (follow official releases)"
+            ],
+            [
+              "Android phone / tablet",
+              "Officially supported; our download page offers a universal APK",
+              "Use 5GHz Wi-Fi; an OTG or Bluetooth gamepad improves the experience"
+            ],
+            [
+              "iPhone / iPad",
+              "Officially supported (App Store)",
+              "5GHz Wi-Fi; use a gamepad and note that screen mirroring can add latency"
+            ],
+            [
+              "Apple TV",
+              "Officially supported",
+              "Ethernet or 5GHz Wi-Fi; turn on Game Mode on the TV"
+            ],
+            [
+              "ChromeOS",
+              "Officially supported",
+              "Works on Chromebooks; limited by device performance and Wi-Fi"
+            ],
+            [
+              "Steam Link",
+              "Official client available",
+              "For existing Steam Link hardware owners; discontinued hardware still works"
+            ],
+            [
+              "Raspberry Pi",
+              "Official Raspberry Pi build available",
+              "Use Ethernet; prefer models with hardware decoding"
+            ],
+            [
+              "Pre-loaded box",
+              "Moonlight client preinstalled (exclusive USBIP / Samba)",
+              "On the same LAN as the gaming PC; USB and shared storage work out of the box"
+            ]
+          ]
+        },
+        "note": "Platform support and installation methods change between Moonlight releases. Apart from the Windows / Android packages on our download page, get other platforms from Moonlight's official channels."
+      },
+      {
+        "id": "server",
+        "title": "Which machines run the Sunshine server?",
+        "paragraphs": [
+          "Sunshine is the server program on the host side and needs access to a GPU hardware encoder (NVIDIA NVENC, AMD AMF, Intel QuickSync).",
+          "Our download page provides the Windows Sunshine installer, which suits most Windows gaming PCs: after installation a Sunshine icon appears in the system tray, and right-clicking it and choosing Config opens the configuration page."
+        ],
+        "bullets": [
+          "Windows 10 / 11 with a modern discrete GPU or a CPU with integrated graphics works; for 1080p 60fps only, a mainstream build from a few years ago is enough.",
+          "Upstream Sunshine also has Linux and macOS builds, but they are outside what our download page provides — follow Sunshine's official releases and documentation.",
+          "On the server, the quality ceiling is set by the encoder and gaming performance, not the monitor: headless or virtual-display setups can be configured too — see Sunshine's documentation for details."
+        ],
+        "note": "Our line that Windows is currently the only officially supported PC server refers to the installers this site provides, not to upstream Sunshine as a whole."
+      },
+      {
+        "id": "network",
+        "title": "Recommended connection by device",
+        "table": {
+          "head": [
+            "Device",
+            "Preferred network",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Gaming PC (server)",
+              "Wired Gigabit to the router",
+              "The server's network caps every client — put a cable here first"
+            ],
+            [
+              "Another PC",
+              "Ethernet",
+              "Most stable; 4K high frame rate is easy"
+            ],
+            [
+              "Phone / tablet",
+              "5GHz Wi-Fi",
+              "On 2.4GHz or at a distance, drop below 1080p for stability"
+            ],
+            [
+              "TV / Apple TV / box",
+              "Ethernet first, then 5GHz",
+              "Game Mode on the TV noticeably cuts display-side latency"
+            ],
+            [
+              "Out of home",
+              "VPN (Tailscale) or the temstream portal",
+              "Upload bandwidth sets quality; relayed paths hurt badly"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "checklist",
+        "title": "Three checks before you pick a device",
+        "bullets": [
+          "Can the client decode H.265 and high-bitrate video steadily? Old phones and TV boxes drop frames at 4K — try 1080p first.",
+          "Can the client use Ethernet or 5GHz? That matters more directly than the CPU / GPU model.",
+          "Where will the gamepad plug in? On the client, input travels back over the streaming link; on the host it still works, but it is awkward for couch or bedroom play."
+        ]
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "Can an iPhone or iPad be a Moonlight client?",
+        "a": "Yes. Moonlight has an official App Store client for iPhone and iPad, and an iPad with a gamepad feels close to a handheld console.\n\nUse 5GHz Wi-Fi and tune resolution and bitrate in Moonlight to suit the screen — a phone does not need 4K bitrate."
+      },
+      {
+        "q": "Can Apple TV stream Windows games?",
+        "a": "Yes. Install the Moonlight client on Apple TV and Sunshine on the gaming PC; on the same LAN, enter the gaming PC's LAN IP and access password to connect.\n\nTurn on Game Mode on the TV to bypass frame interpolation, and prefer Ethernet on Apple TV — it is steadier than Wi-Fi."
+      },
+      {
+        "q": "Can a Raspberry Pi act as a client?",
+        "a": "Yes — Moonlight provides an official Raspberry Pi build. Pick a model with hardware decoding and Gigabit Ethernet and use a cable; early models or Wi-Fi will struggle with 4K high frame rate.\n\nSee Moonlight's official documentation for installation and supported models."
+      },
+      {
+        "q": "Can a Linux PC be a client or a server?",
+        "a": "As a client, yes — Moonlight officially supports Linux. Upstream Sunshine also ships Linux builds, but our download page only provides the Windows server installer; for Linux installation and configuration, follow Sunshine's official documentation.\n\nOn Linux as a server, encoder support and desktop environments vary widely, so check your GPU and desktop environment against the official documentation first."
+      },
+      {
+        "q": "Is Steam Link hardware still usable?",
+        "a": "Steam Link hardware has been discontinued but still works, and Moonlight offers a client for it. The simpler route, though, is: if the device can run Moonlight, connect Moonlight straight to your own Sunshine host — you get better quality and more tuning options."
+      },
+      {
+        "q": "My tablet or old phone stutters — do I have to replace it?",
+        "a": "Not necessarily. Do three things first: drop bitrate and resolution one notch (1080p 60fps at 20–30 Mbps is enough for most older devices), move to 5GHz Wi-Fi or Ethernet, and confirm hardware decoding is being used.\n\nIf it still stutters, the device's decoding capability may genuinely be insufficient — a recent tablet or TV box is the upgrade that helps most."
+      }
+    ],
+    "relatedTitle": "Keep reading",
+    "related": [
+      {
+        "href": "/compare",
+        "label": "Compare the three options",
+        "desc": "How Moonlight + Sunshine, Parsec and Steam Link differ, and how to choose."
+      },
+      {
+        "href": "/performance",
+        "label": "Bandwidth, latency and hardware",
+        "desc": "Bitrate reference by resolution, WAN upload advice and hardware floor."
+      },
+      {
+        "href": "/download",
+        "label": "Download Sunshine and Moonlight",
+        "desc": "Windows server and Windows / Android client installers."
+      },
+      {
+        "href": "/faq",
+        "label": "WAN FAQ",
+        "desc": "Accounts, offline devices, tunnel not ready, black screen and stutter."
+      }
+    ]
   }
 }

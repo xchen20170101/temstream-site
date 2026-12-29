@@ -9,8 +9,9 @@ import { Logo } from './Logo';
  * across New Year).
  *
  * Exposes grouped internal links to every content page (WAN / Personal
- * LAN / more) so visitors and crawlers can reach the download, tutorial
- * and FAQ pages without going back to the navbar.
+ * LAN / guides / more) so visitors and crawlers can reach the download,
+ * tutorial, FAQ and long-tail guide pages without going back to the
+ * navbar.
  */
 export async function Footer({ locale }: { locale: string }) {
   const t = await getTranslations('footer');
@@ -34,6 +35,14 @@ export async function Footer({ locale }: { locale: string }) {
       ],
     },
     {
+      title: t('groups.guides.title'),
+      links: [
+        { href: `/${locale}/compare`, label: t('links.compare') },
+        { href: `/${locale}/performance`, label: t('links.performance') },
+        { href: `/${locale}/devices`, label: t('links.devices') },
+      ],
+    },
+    {
       title: t('groups.more.title'),
       links: [
         { href: `/${locale}/enterprise-lan`, label: t('links.enterprise') },
@@ -46,7 +55,7 @@ export async function Footer({ locale }: { locale: string }) {
   return (
     <footer className="mt-24 border-t border-white/5 bg-bg-surface/40">
       <div className="container-x py-12">
-        <div className="flex flex-col gap-10 sm:flex-row sm:justify-between">
+        <div className="flex flex-col gap-10 lg:flex-row lg:justify-between">
           <div className="space-y-3">
             <Logo />
             <p className="max-w-xs text-xs text-slate-500">{t('disclaimer')}</p>
@@ -54,7 +63,7 @@ export async function Footer({ locale }: { locale: string }) {
 
           <nav
             aria-label={t('navAria')}
-            className="grid grid-cols-2 gap-x-10 gap-y-8 sm:grid-cols-3"
+            className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4 sm:gap-x-10"
           >
             {groups.map((group) => (
               <div key={group.title}>

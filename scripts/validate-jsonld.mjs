@@ -38,6 +38,9 @@ const PAGES = [
   'lan',
   'enterprise-lan',
   'box',
+  'compare',
+  'performance',
+  'devices',
 ];
 
 const SCRIPT_RE =
@@ -131,6 +134,7 @@ function validate(locale, page, idx, payload) {
       'HowTo',
       'SoftwareApplication',
       'WebSite',
+      'Article',
     ];
     if (requiresInLanguage.includes(t)) {
       if (node.inLanguage !== locale) {
@@ -186,6 +190,31 @@ function validate(locale, page, idx, payload) {
           fail.push(`${tag} HowToStep missing text`);
         }
         prevPos = s.position;
+      }
+    } else if (t === 'Article') {
+      // Guide pages (`/compare`, `/performance`, `/devices`) emit an
+      // Article payload alongside their FAQPage. Require the fields
+      // Google uses for article rich results and keep both dates in
+      // the YYYY-MM-DD form shared with CONTENT_UPDATED.
+      for (const k of ['headline', 'description']) {
+        if (typeof node[k] !== 'string' || node[k].length === 0) {
+          fail.push(`${tag} Article missing or empty field: ${k}`);
+        }
+      }
+      for (const k of ['datePublished', 'dateModified']) {
+        if (typeof node[k] !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(node[k])) {
+          fail.push(`${tag} Article ${k} missing or not YYYY-MM-DD: ${node[k]}`);
+        }
+      }
+      for (const k of ['author', 'publisher']) {
+        if (!node[k] || typeof node[k] !== 'object') {
+          fail.push(`${tag} Article missing ${k}`);
+        } else if (typeof node[k].name !== 'string' || node[k].name.length === 0) {
+          fail.push(`${tag} Article ${k} missing name`);
+        }
+      }
+      if (!node.mainEntityOfPage) {
+        fail.push(`${tag} Article missing mainEntityOfPage`);
       }
     } else if (t === 'SoftwareApplication') {
       for (const k of ['name', 'operatingSystem', 'softwareVersion', 'downloadUrl', 'applicationCategory']) {

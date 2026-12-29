@@ -79,6 +79,21 @@ const PAGES: PageEntry[] = [
     zh: '预装盒子常见问题：购买渠道、USBIP / Samba 能力与限制',
     en: 'Pre-loaded box FAQ: where to buy, USBIP / Samba capabilities and limits',
   },
+  {
+    path: '/compare',
+    zh: '方案对比：Moonlight + Sunshine、Parsec、Steam Link 怎么选',
+    en: 'Comparison: Moonlight + Sunshine vs Parsec vs Steam Link',
+  },
+  {
+    path: '/performance',
+    zh: '带宽、延迟与硬件要求：各分辨率码率参考与广域网上行建议',
+    en: 'Bandwidth, latency and hardware requirements by resolution and network',
+  },
+  {
+    path: '/devices',
+    zh: '设备兼容：Moonlight 客户端与 Sunshine 服务端支持哪些平台',
+    en: 'Device support: which platforms Moonlight clients and the Sunshine server run on',
+  },
 ];
 
 function renderLinks(locale: 'zh' | 'en'): string {
@@ -116,6 +131,7 @@ ${renderLinks('en')}
 - 广域网：无需公网 IP 或端口映射，可用 Tailscale VPN 或 temstream 管理端。
 - 完全免费：Sunshine 与 Moonlight 为 GPL 开源软件，无广告、无订阅；站内唯一付费项是预装盒子硬件。
 - 常见问题覆盖：安装顺序、账号与登录、设备离线、隧道未就绪、黑屏 / 卡顿 / 无声音、局域网画质与延迟、USBIP 与 Samba。
+- 长尾指南：方案对比（Moonlight + Sunshine / Parsec / Steam Link）、带宽与硬件要求（1080p 60fps 约 20–50 Mbps，4K 高帧率最高约 150 Mbps）、设备兼容与连接建议。
 
 ## 索引 / Sitemap
 

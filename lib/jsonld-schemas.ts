@@ -128,6 +128,58 @@ export function buildHowToSchema(
   };
 }
 
+/* ─── Article ───────────────────────────────────────────────────────────── */
+
+export interface ArticleSchemaInput {
+  locale: Locale;
+  /** Locale-free pathname, e.g. `/compare`. */
+  path: string;
+  headline: string;
+  description: string;
+  /** Optional section label, e.g. `Guide`. */
+  articleSection?: string;
+}
+
+/**
+ * Build an `Article` JSON-LD payload for the long-tail guide pages
+ * (`/compare`, `/performance`, `/devices`). Those pages are editorial
+ * explainers rather than product pages, so `Article` (with its
+ * `datePublished` / `dateModified` pair) is the right type — and the
+ * dates come from `CONTENT_UPDATED`, the same constant that feeds the
+ * FAQPage/HowTo `dateModified`, sitemap `lastmod` and the visible
+ * "last updated" line.
+ *
+ * `author` and `publisher` reference the site-wide `Organization` by
+ * `@id` (plus `name` for consumers that don't resolve references), so
+ * the article is attributed to the same entity as the rest of the site
+ * instead of inventing a byline we cannot back up.
+ */
+export function buildArticleSchema(input: ArticleSchemaInput): Thing {
+  const { locale, path, headline, description, articleSection } = input;
+  const url = `${SITE_URL}/${locale}${path}`;
+  const org = {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}#organization`,
+    name: SITE_NAME,
+    url: SITE_URL,
+  };
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    inLanguage: locale,
+    headline,
+    description,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    datePublished: CONTENT_UPDATED,
+    dateModified: CONTENT_UPDATED,
+    author: org,
+    publisher: org,
+    isPartOf: { '@id': `${SITE_URL}/${locale}#website` },
+    ...(articleSection ? { articleSection } : {}),
+  };
+}
+
 /* ─── SoftwareApplication ───────────────────────────────────────────────── */
 
 export interface SoftwareApplicationInput {

@@ -120,6 +120,10 @@ export const SITE_PAGES = [
   '/enterprise-lan',
   '/box',
   '/box-faq',
+  // 长尾指南页（中英双语）：方案对比 / 带宽与硬件 / 设备兼容
+  '/compare',
+  '/performance',
+  '/devices',
 ] as const;
 
 export type SitePath = (typeof SITE_PAGES)[number];
