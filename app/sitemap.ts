@@ -6,7 +6,7 @@ type SitemapEntry = MetadataRoute.Sitemap[number];
 
 /**
  * sitemap.xml served from `/sitemap.xml`. Enumerates every locale-prefixed
- * page — currently 15 paths × 2 locales = 30 URLs — and attaches per-locale
+ * page — currently 16 paths × 2 locales = 32 URLs — and attaches per-locale
  * alternates for hreflang cross-linking.
  *
  * `ZH_ONLY_PAGES` is an extension point for default-locale-only paths

@@ -41,6 +41,7 @@ const PAGES = [
   'compare',
   'performance',
   'devices',
+  'troubleshooting',
 ];
 
 const SCRIPT_RE =

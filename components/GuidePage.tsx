@@ -13,11 +13,11 @@ import { FaqAnswer } from './FaqAnswer';
 
 /**
  * Structured content shapes for the long-tail guide pages
- * (`/compare`, `/performance`, `/devices`). The copy lives in the
- * `comparePage` / `performancePage` / `devicesPage` i18n namespaces and
- * is validated at runtime by `rawList` / `rawObject` before rendering,
- * so a malformed translation file fails at the offending key instead of
- * rendering a half-empty page.
+ * (`/compare`, `/performance`, `/devices`, `/troubleshooting`). The copy
+ * lives in the `comparePage` / `performancePage` / `devicesPage` /
+ * `troubleshootPage` i18n namespaces and is validated at runtime by
+ * `rawList` / `rawObject` before rendering, so a malformed translation
+ * file fails at the offending key instead of rendering a half-empty page.
  */
 export interface GuideTable {
   head: string[];

@@ -94,6 +94,11 @@ const PAGES: PageEntry[] = [
     zh: '设备兼容：Moonlight 客户端与 Sunshine 服务端支持哪些平台',
     en: 'Device support: which platforms Moonlight clients and the Sunshine server run on',
   },
+  {
+    path: '/troubleshooting',
+    zh: '故障排查：连不上、黑屏、卡顿、没声音与设备离线的逐项检查',
+    en: 'Troubleshooting: connection failures, black screen, stutter, no audio and offline devices',
+  },
 ];
 
 function renderLinks(locale: 'zh' | 'en'): string {
@@ -131,7 +136,7 @@ ${renderLinks('en')}
 - 广域网：无需公网 IP 或端口映射，可用 Tailscale VPN 或 temstream 管理端。
 - 完全免费：Sunshine 与 Moonlight 为 GPL 开源软件，无广告、无订阅；站内唯一付费项是预装盒子硬件。
 - 常见问题覆盖：安装顺序、账号与登录、设备离线、隧道未就绪、黑屏 / 卡顿 / 无声音、局域网画质与延迟、USBIP 与 Samba。
-- 长尾指南：方案对比（Moonlight + Sunshine / Parsec / Steam Link）、带宽与硬件要求（1080p 60fps 约 20–50 Mbps，4K 高帧率最高约 150 Mbps）、设备兼容与连接建议。
+- 长尾指南：方案对比（Moonlight + Sunshine / Parsec / Steam Link）、带宽与硬件要求（1080p 60fps 约 20–50 Mbps，4K 高帧率最高约 150 Mbps）、设备兼容与连接建议、故障排查（以现象查第一步，覆盖连不上 / 黑屏 / 卡顿 / 没声音）。
 
 ## 索引 / Sitemap
 

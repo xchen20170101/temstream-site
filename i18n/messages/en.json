@@ -546,7 +546,8 @@
       "boxFaq": "Box FAQ",
       "compare": "Compare options",
       "performance": "Bandwidth & hardware",
-      "devices": "Device support"
+      "devices": "Device support",
+      "troubleshooting": "Troubleshooting"
     }
   },
   "notFound": {
@@ -1289,6 +1290,217 @@
         "href": "/faq",
         "label": "WAN FAQ",
         "desc": "Accounts, offline devices, tunnel not ready, black screen and stutter."
+      }
+    ]
+  },
+  "troubleshootPage": {
+    "eyebrow": "Troubleshooting",
+    "title": "Streaming troubleshooting: black screen, lag and connection problems",
+    "subtitle": "Work from the symptom — connection failure, no picture, stutter or no audio — and follow the checks in order.",
+    "seoTitle": "Moonlight + Sunshine troubleshooting: black screen, lag, can't connect",
+    "seoDescription": "Fix Moonlight + Sunshine streaming problems: connection failures and offline devices, black screen, stutter, latency and missing audio — with a one-page symptom table and step-by-step checks.",
+    "leadTitle": "The short answer",
+    "lead": "Most streaming failures narrow down in three steps: classify the symptom (won't connect, black screen, stutter, no audio), confirm Sunshine is running and the host PC is awake on the host side, and only then tune client quality settings. Changing resolution or bitrate does nothing while the connection path is still broken.",
+    "sections": [
+      {
+        "id": "quick-table",
+        "title": "One-page symptom table",
+        "paragraphs": [
+          "Find your symptom, take the first action, then use the detailed section below. 'WAN' means a cross-network setup using the portal or a VPN; 'LAN' means client and host on the same subnet."
+        ],
+        "table": {
+          "head": [
+            "Symptom",
+            "First action",
+            "Setup"
+          ],
+          "rows": [
+            [
+              "Sign-in says wrong username or password",
+              "Check case and spaces; confirm the account was registered on the host and not disabled; use the new password if changed",
+              "WAN"
+            ],
+            [
+              "Signed in but the device list is empty",
+              "Confirm the host service is running and has reported to the portal; confirm the client can reach the portal; check firewalls",
+              "WAN"
+            ],
+            [
+              "\"Tunnel not ready\" or it never connects",
+              "Open the portal URL in a browser; confirm the account synced; with VPN both ends on the same network, or port 8443 reverse proxy and certificate valid",
+              "WAN"
+            ],
+            [
+              "Portal shows a device offline while the PC is on",
+              "Check the host process, sleep settings, host-to-portal network and the configured portal address",
+              "WAN"
+            ],
+            [
+              "LAN: IP and PIN entered but no connection",
+              "Ping the gaming PC; verify the PIN; check the Sunshine and SunshineSvc processes; allow 47984–48010 in the firewall",
+              "LAN"
+            ],
+            [
+              "Worked for a while, then stopped",
+              "The gaming PC's IP probably changed; reserve a fixed IP and enter the new one in Moonlight",
+              "LAN"
+            ],
+            [
+              "Black screen or no picture",
+              "Confirm the host display is on and unlocked; Sunshine is running; no other session holds it in the web console",
+              "Both"
+            ],
+            [
+              "Stutter, blurry picture or high latency",
+              "Drop resolution / frame rate / bitrate one notch; switch to Ethernet or 5 GHz; stop background downloads; confirm hardware encoding",
+              "Both"
+            ],
+            [
+              "No audio",
+              "Check the host's audio output device; check Moonlight volume and mute",
+              "Both"
+            ],
+            [
+              "Shared drive not visible",
+              "It exists only during a session; shared folders are off by default and must be enabled in the web console",
+              "Both"
+            ],
+            [
+              "No idea where to start",
+              "Restart host and client, sign in again, confirm the host checked in; send the exact message and a screenshot",
+              "Both"
+            ]
+          ]
+        },
+        "note": "The table gives only the first action; full steps are in the sections below. Account and portal state must be checked by your administrator."
+      },
+      {
+        "id": "first-three",
+        "title": "Before you dig in: three things that fix a surprising share of cases",
+        "paragraphs": [
+          "Whatever the symptom, do these first — they clear a good share of problems and make the rest easier to diagnose."
+        ],
+        "bullets": [
+          "Restart both ends: fully quit Sunshine on the host and reopen it; fully quit and reopen the client; wait a minute or two.",
+          "Sign in again and confirm check-in: sign out and back in on the client; on the host confirm the service has reported to the portal (the device appears under Device Management).",
+          "Look at both ends: check the host service log and ask the administrator for portal status. This validates both the client-to-portal and host-to-portal paths."
+        ],
+        "note": "When asking for help, include: account and device, the full on-screen message or a screenshot, when it started and what changed recently (network, reboot, password), and whether others were affected at the same time."
+      },
+      {
+        "id": "cannot-connect",
+        "title": "Won't connect, empty device list or offline device",
+        "paragraphs": [
+          "These three symptoms point at the same path, broken at different hops. In a WAN setup the client must reach the portal for the device list and the portal must hear from the host; in a LAN setup the client talks to the gaming PC directly."
+        ],
+        "bullets": [
+          "WAN, empty device list: confirm the host is running and appears under portal Device Management; then confirm the client can reach the portal.",
+          "WAN, tunnel not ready: open the portal URL in a browser to confirm reachability; confirm the account is registered on the host and synced; with VPN check both ends share the VPN network; with HTTPS 8443 check the reverse proxy and certificate.",
+          "WAN, device offline: check the host process, sleep state, host-to-portal connectivity and the portal address configured on the host; allow tens of seconds to a minute for the status to recover.",
+          "LAN, IP and PIN rejected: ping the gaming PC from the client; confirm the PIN matches the Sunshine config page; check the Sunshine and SunshineSvc processes; allow UDP and TCP 47984–48010 in the firewall.",
+          "LAN, worked earlier then failed: the gaming PC's IP usually changed after a DHCP lease renewal — reserve a fixed IP on the router and update the IP in Moonlight.",
+          "Guest networks and isolation: a router's guest network, AP isolation or client isolation can block two devices on the same LAN from reaching each other; move both to the main network."
+        ],
+        "note": "Ports 47984–48010 are Sunshine's pairing and streaming range. Allow them inbound on the host only; no router port forwarding is needed."
+      },
+      {
+        "id": "black-screen",
+        "title": "Black screen or no picture",
+        "paragraphs": [
+          "A black screen is usually not a network problem — the host has no capturable picture or the session is already held."
+        ],
+        "bullets": [
+          "Confirm the host display is on and unlocked; a locked or sleeping PC gives a black screen or an immediate failure.",
+          "Confirm Sunshine is still running: tray icon present and the Sunshine and SunshineSvc processes alive.",
+          "Open the Sunshine web console and check that no other session holds the host.",
+          "If a virtual display driver (Virtual Display Driver) is installed, check the security software quarantine and restore it; whitelist Sunshine and the virtual display driver.",
+          "If only one client shows black while others are fine, the problem is that client: cross-check with another device and reinstall or update its Moonlight."
+        ],
+        "note": "If all of the above is clean and the screen is still black, note when it happened and collect the Sunshine log before contacting support."
+      },
+      {
+        "id": "lag",
+        "title": "Stutter, blurry picture or high latency",
+        "paragraphs": [
+          "Picture problems come from two places: quality settings beyond what the link can carry, or a link that is fluctuating. Lower the bitrate first to see whether it is a bandwidth problem, then inspect the link."
+        ],
+        "bullets": [
+          "Lower Moonlight's resolution, frame rate or bitrate by one notch; if stutter disappears, the link or encoder is the limit — pick a level from the bandwidth & hardware guide.",
+          "Ethernet first: wire the gaming PC to the router; wire the client if possible, otherwise use 5 GHz and avoid 2.4 GHz or weak-signal rooms.",
+          "Stop background traffic: downloads, cloud sync and system updates compete for bandwidth; router QoS, parental controls and traffic shaping can deprioritise streaming.",
+          "Confirm encoding uses the GPU (NVIDIA NVENC, AMD AMF, Intel QuickSync); a power-saving plan on the gaming PC slows rendering and encoding.",
+          "Turn on the display's Game mode and disable motion interpolation, which otherwise adds tens of milliseconds of display latency.",
+          "Use Moonlight's statistics overlay to read live latency, bitrate and frame drops — it separates network jitter from decode limits."
+        ],
+        "note": "When WAN upload is the bottleneck, lowering the bitrate helps more than switching clients; see the bandwidth & hardware guide for reference levels."
+      },
+      {
+        "id": "no-audio",
+        "title": "No audio and missing shared drive",
+        "paragraphs": [
+          "Both are usually local settings issues rather than a broken link."
+        ],
+        "bullets": [
+          "No audio: first check the host's audio output device (it may have switched to a missing headset or HDMI output), then check Moonlight's volume and mute state.",
+          "Only one client is silent: if other devices have audio, the problem is that device's volume or output settings.",
+          "Shared drive not visible: it exists only during an active session and disappears when streaming stops; shared folders are off by default and must be enabled in the web console.",
+          "Shared drive won't open: the client and the host must be on the same network; sharing across networks usually fails."
+        ],
+        "note": "USBIP and Samba are exclusive to the pre-loaded box's Moonlight client and are not in the public Moonlight client; see the box FAQ for the limits."
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "Sunshine streams a black screen — what should I check?",
+        "a": "Check three things first: the host display is on and unlocked, Sunshine is running, and no other session holds the host in the Sunshine web console. If all three are clean, check whether the virtual display driver was quarantined by security software and cross-check with a second client.\n\nA black screen is not a network issue, so the log is faster than reconnecting repeatedly: read the Sunshine log for the failed session and note when it happened."
+      },
+      {
+        "q": "\"Tunnel not ready\" or it never connects — where do I start?",
+        "a": "Confirm the client can reach the portal, then that the account was registered on the host and synced to the portal, then that the client-to-host path works. If any of the three fails, the client stalls.\n\nConcretely: open the portal URL in a browser; check Device Management shows the host; with VPN confirm both ends share the VPN network; with HTTPS 8443 confirm the reverse proxy and certificate are valid; sign in again if credentials expired or were disabled."
+      },
+      {
+        "q": "LAN: IP and PIN entered but it still won't connect?",
+        "a": "Check four things in order: the gaming PC answers ping, the PIN matches the Sunshine config page, the Sunshine and SunshineSvc processes are running, and the firewall allows UDP and TCP 47984–48010.\n\nMost cases resolve in the first three. If it used to work, check whether the PC's IP changed after a DHCP renewal — reserve a fixed IP on the router. Guest networks, AP isolation and client isolation can also block two devices on the same LAN."
+      },
+      {
+        "q": "Stutter, blur or high latency — what is the fastest fix?",
+        "a": "Lower Moonlight's resolution, frame rate or bitrate by one notch; if stutter eases immediately, the link or encoder is the limit. Then move both ends to Ethernet or 5 GHz and stop background downloads.\n\nIf it still stutters after lowering quality, check that the host uses GPU hardware encoding, that the power plan is not set to power saving, and that router QoS or traffic shaping is not throttling the stream; Moonlight's statistics overlay shows live latency and frame drops."
+      },
+      {
+        "q": "Streaming has no audio — what should I check?",
+        "a": "Check whether the host's audio output device was switched away (for example to a missing headset or HDMI output), then check Moonlight's volume and mute.\n\nIf only one client is silent while others have sound, the fix is on that device's output or volume, not on the host."
+      },
+      {
+        "q": "After the gaming PC sleeps, Moonlight shows the host offline — how do I avoid it?",
+        "a": "The simplest answer is to stop the PC from sleeping: set sleep to Never in the power settings. To save power instead, use Sunshine's Idle Shutdown, but do not enable Wake-on-LAN at the same time.\n\nIf you do need remote wake, enable Wake-on-LAN in Sunshine's Configuration → General and allow wake in the BIOS and NIC properties; Moonlight's wake support is limited and usually needs a separate WOL tool."
+      },
+      {
+        "q": "How should I report a problem so it gets solved faster?",
+        "a": "Send four things: account and device, the exact on-screen message or a screenshot, when it started and what changed recently, and whether others were affected at the same time.\n\nBefore that, do three steps: restart host and client, sign in again and confirm the host reported to the portal, and check the logs on both ends. These rule out most common causes."
+      }
+    ],
+    "relatedTitle": "Related pages",
+    "related": [
+      {
+        "href": "/faq",
+        "label": "WAN FAQ",
+        "desc": "Install order, sign-in, offline devices, black screen and self-checks"
+      },
+      {
+        "href": "/lan-faq",
+        "label": "LAN FAQ",
+        "desc": "PIN, firewall, fixed IP, picture quality and multi-user"
+      },
+      {
+        "href": "/performance",
+        "label": "Bandwidth & hardware",
+        "desc": "Bitrate reference by resolution, latency sources and hardware encoding"
+      },
+      {
+        "href": "/tutorial",
+        "label": "WAN tutorial",
+        "desc": "Four steps from installing Sunshine to the first stream"
       }
     ]
   }

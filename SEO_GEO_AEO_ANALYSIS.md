@@ -1,9 +1,12 @@
 # temstream 站点 SEO / GEO / AEO 分析报告
 
 - **分析日期**：2026-12-29
+- **修订日期**：2026-12-29（按实施结果同步标注，原文与分析结论保留）
 - **分析范围**：`D:\self_project\temstream-site` 全量源码 + 线上站点 `https://www.temstream.cloud` 实测抓取
 - **验证方式**：源码通读 + 线上 HTTP 抓取（robots.txt / sitemap.xml / 各页 `<head>` / 标题层级 / JSON-LD / 状态码）
-- **性质**：仅分析，未改动任何代码
+- **性质**：分析时点为只读核查、未改动代码；后续修复与线上复测见各条引用块及文末「六、处理结果」
+
+> **标注约定**：每条标题下的引用块给出处理状态——✅ 已处理 / ◐ 部分处理 / 未处理（保留说明）；分析原文中与源码不符之处以 **⚠ 修订** 注明，不直接改写原句。
 
 ---
 
@@ -15,6 +18,8 @@
 | **SEO**（内容面） | 4 / 10 | 全站仅 24 个 URL，内容以营销卡片为主，长尾关键词几乎零覆盖 |
 | **GEO**（生成式引擎） | 2 / 10 | 基本是空白：无 llms.txt、无 AI 爬虫策略、实体信息薄、内容形态不可引用 |
 | **AEO**（答案引擎） | 5 / 10 | schema 骨架齐备，但答案文本质量与问题覆盖度撑不起来 |
+
+> ⚠ 上表为**分析时点（修复前）**评分，保留原样不改；修复后的状态见文末第六节（内容面与 GEO 两项变化最大，未重新打分）。
 
 ---
 
@@ -30,9 +35,19 @@
 - **JSON-LD 工程化**：统一走 `lib/jsonld.tsx`（`</script>` 转义防注入）、有 `pnpm validate:jsonld` 校验 84 个载荷、**刻意不写假 `aggregateRating`**（`lib/jsonld-schemas.ts:160` 的注释体现了对 Google 人工处罚的正确认知）。
 - **B 站播放器点击后才注入 iframe**（`components/BilibiliEmbed.tsx`），没有第三方脚本拖慢首屏。
 
+> ⚠ 数据时点：本节数字为分析时点快照（24 个 URL、84 个 JSON-LD 载荷、12 路径 × 2 语言）。修复后（2026-12-29 线上复测）为 **30 个 URL、114 个载荷、15 路径 × 2 语言**，其余结论不变。
+>
+> ⚠ 修订（行号）：本节「`lib/site-config.ts:30` 的注释」——`:30` 是 `SITE_URL` 定义，apex 308 的说明注释实际在 `lib/site-config.ts:9-21`；「`lib/jsonld-schemas.ts:160` 的注释」实际在 `lib/jsonld-schemas.ts:164`（同文件 `:12-14` 另有同主题注释）。
+
 ### 2.2 问题（按影响排序）
 
+> 处理状态总览（2026-12-29）：1 ◐、2 ✅、3 ✅、4 ✅、5 ✅、6 ◐、7 未处理（可选，非缺陷）、8 保留（P3 可选项）。逐条说明见下。
+
 #### 1. 内容体量是最大天花板
+
+> ◐ 部分处理（2026-12-29）：新增 3 个双语长尾指南页 `/compare`、`/performance`、`/devices`（共 6 个 URL，各含结论直答段、h2 分节、表格、5–6 条 FAQ 与内链），全站扩到 30 个 URL。**「故障排查专题」尚未做**，长尾方向仍缺「Sunshine 黑屏怎么办」这类页面。
+>
+> ⚠ 修订（原句「`/zh/wan` 只有一张卡片 + 三条要点」）：分析时点 `/zh/wan` 实际有 **3 张卡片**（`app/[locale]/wan/page.tsx:123` 的 `cards`，3 列网格），另有「你需要准备什么」要点列表；卡片仍缺 h2（见下条）。「内容偏薄」的结论不变，但卡片数描述不准确。
 
 全站 12 个页面 × 2 语言 = 24 URL。教程页 4 步、正文约 300 字；`/zh/wan` 只有一张卡片 + 三条要点。核心词根只有「Moonlight / Sunshine / 串流」，没有承接长尾搜索的落地页：
 
@@ -44,6 +59,10 @@
 技术面再完美，也只能把这一个词根排上去。
 
 #### 2. 标题层级断层
+
+> ✅ 已处理（2026-12-29）：`wan`/`lan` 卡片标题 h3 → h2、「你需要准备什么」`<p>` → `<h2>`；`tutorial`/`lan-tutorial` 步骤标题 h3 → h2；`box` 的 `FeatureCard` 与 CTA h3 → h2。线上复测 30 个 URL 每页 h1 唯一、标题为 h1 → h2，无跳级。
+>
+> ⚠ 修订（`/zh/box` 行）：分析时点 `box` **并非完全没有 h2**——`app/[locale]/box/page.tsx:191` 有一个「对比」区的 h2，只是排在两个 h3 卖点卡之后，实际层级是 `h1 → h3 → h2`（顺序错乱），不是「h1 → h3 断层」。修复时一并重排为 h1 → h2。
 
 线上实测结果：
 
@@ -57,19 +76,33 @@
 
 #### 3. FAQ 答案里残留 Markdown `**`（P0）
 
+> ✅ 已处理（2026-12-29）：`zh.json`/`en.json` 中 FAQ 答案的 `**` 全部清掉（`zh.json` 中改用「」，`en.json` 中直接去掉加粗符号、保留文字）；六条 FAQ 页统一改用 `components/FaqAnswer.tsx` 渲染（首段加粗直答、其余 `pre-line`）。线上复测 6 个 FAQ/指南页可见 `**` 为 0，`FAQPage.acceptedAnswer.text` 同步干净。
+>
+> ⚠ 修订（原文「线上抓取确认页面上出现了 16 个 `**` 字面量」）：分析时点中文站实际可见 **4 处加粗标记**——`/zh/faq` 2 处（`zh.json:312`、`:316`）+ `/zh/box-faq` 2 处（`zh.json:573`、`:577`）；英文站 3 处（`/en/faq` 2 处 + `/en/box-faq` 1 处）。且不只 `/faq` 一页，原文行号 `zh.json:312` 与 `faq/page.tsx:91` 引用准确。数量表述「16 个」偏大，问题定性（用户可见 + 进 schema）成立。
+
 `i18n/messages/zh.json:312` 的答案包含 `**管理端**`，而 `app/[locale]/faq/page.tsx:91` 使用 `whitespace-pre-line` 原样渲染 —— 线上抓取确认页面上出现了 16 个 `**` 字面量。同一段文本还进入了 `FAQPage` 的 `acceptedAnswer.text`。
 
 **这是目前唯一一处用户和答案引擎都会直接看到的硬伤。**
 
 #### 4. 面包屑只有 schema，没有可见 UI
 
+> ✅ 已处理（2026-12-29）：新增 `components/Breadcrumb.tsx`（服务端 `<nav aria-label>` + `<ol>`，末项 `aria-current="page"`），14 个非首页页面（28 个 URL）全部渲染可见面包屑；可见面包屑与 `BreadcrumbList` schema 共用 `lib/seo.ts` 的 `buildBreadcrumbItems()`。`lib/seo.ts` 中「可见 UI 尚未渲染」的注释已更新。原文 `lib/seo.ts:127` 引用准确（该注释当时位于 126–128 行）。
+
 `lib/seo.ts:127` 的注释自认「可见 UI 尚未渲染面包屑」。Google 建议 breadcrumb 结构化数据与页面可见面包屑保持一致；当前等于只给机器看、用户看不到，且结构化数据缺少对应的可见文本支撑。
 
 #### 5. 页脚零链接
 
+> ✅ 已处理（2026-12-29）：`components/Footer.tsx` 改为服务端组件，新增「广域网 / 个人局域网 / 指南 / 更多」4 组共 12 条内链（中英各 12 条），覆盖下载、教程、FAQ 与 3 个指南页；`Footer.tsx` 只在 `lg` 以上并排、4 列栅格。主导航仍为 5 个入口未改（`components/Navbar.tsx:35` 引用准确），下载 / 教程 / FAQ 通过页脚与首页卡片到达。
+
 `components/Footer.tsx` 只有 logo + 免责声明 + 版权，全站唯一的全局链接区没有任何内链。同时下载 / 教程 / FAQ 三类页面不在主导航（`components/Navbar.tsx:35` 只有 5 个入口），只能靠首页卡片与 `SectionContext` 到达，内链权重分配偏弱。
 
 #### 6. E-E-A-T 要素缺失
+
+> ◐ 部分处理（2026-12-29）：
+> - ✅ 可见内容更新时间：新增 `components/ContentUpdated.tsx`，8 个内容页（faq、lan-faq、box-faq、tutorial、lan-tutorial、compare、performance、devices，共 16 个 URL）显示「最后更新：2026-12-29」。
+> - ✅ `Organization.sameAs`：补齐 GitHub / Gitee 两个仓库（`lib/site-config.ts` 的 `SITE_SAME_AS`），线上 `sameAs` 长度为 2；`lib/jsonld-schemas.ts` 里「暂不写 sameAs」的注释已同步更新。
+> - ✅ `dateModified`：`FAQPage`（3 个 FAQ 页 + 3 个指南页）与 `HowTo`（2 个教程页）均带 `dateModified: 2026-12-29`；`datePublished` 由新增的 `Article`（3 个指南页）携带。
+> - ✗ 仍缺：「关于」「联系我们」页面未建；作者署名仍为组织（`Article.author` 指向 `temstream` Organization），未做真人署名。
 
 - 无「关于」「联系我们」页面
 - 无作者署名
@@ -81,9 +114,19 @@
 
 #### 7. 商业外链缺 `rel="sponsored"`
 
+> 未处理（可选，待定性）。**⚠ 修订**：`app/[locale]/box/page.tsx:262` 指向 `item.taobao.com` 自家店铺商品页，企业页的 `ENTERPRISE_CONTACT_URL`（`mnpcc.cn`）为合作方官网；两者都不是付费广告或联盟推广链接（无佣金、非投放），Google 的 `sponsored` 主要针对**付费或推广性质**的链接，对自有资产与自然合作外链非强制。当前保留 `rel="noopener noreferrer"` 不构成缺陷；若后续出现返佣或付费投放，再补 `rel="sponsored"`。原文行号 `box/page.tsx:262` 引用准确。
+
 `app/[locale]/box/page.tsx:262` 的淘宝购买链接（URL 带 spm 追踪参数）只有 `rel="noopener noreferrer"`，Google 对付费 / 推广链接要求 `sponsored`。企业页的 `ENTERPRISE_CONTACT_URL` 同理。
 
 #### 8. 其他细节
+
+> 处理状态：除「英文直译」外均**保留未做**（属 P3 可选项，见第六节待办）。
+> - sitemap 统一 `lastmod`：保留统一 `CONTENT_UPDATED`（现为 `2026-12-29`），未按页面区分（D3 未做）。
+> - `/zh/box` 无 `Product`/`Offer`：未做（D1）。无价格与 SKU 时 `Offer` 缺 `price` 会触发富媒体告警，建议补齐价格 / 渠道后再加。
+> - 无 `VideoObject`：未做（D2）。
+> - `og:image` 全站共用一张：保留。另：3 个新长尾页 `og:type` 仍为 `website`（页内已有 `Article` schema），可后续改为 `article`。
+> - hreflang 用 `zh`：保留 `zh`/`en`/`x-default`，未改 `zh-Hans`（D5）。
+> - 英文站直译：C6 三个新页的英文为独立成文（非逐句直译），其余页面仍为直译。
 
 - sitemap 24 个 URL 共用同一个 `lastmod`（`app/sitemap.ts:21`），未按页面实际更新时间区分
 - `/zh/box` 是电商落地页却无 `Product` / `Offer` schema（无价格、无 SKU、无库存）
@@ -98,12 +141,20 @@
 
 **现状：接近空白。**
 
+> 处理状态（2026-12-29）：1 ✅、2 ✅、3 ◐、4 ◐、5 ✅、6 ◐ —— 逐条说明见下。
+
 1. **`/llms.txt` 不存在**（线上实测 404）。没有任何面向 LLM 的站点摘要或内容索引。
+   > ✅ 已处理：新增 `app/llms.txt/route.ts`（`text/plain`），含站点摘要、15 页 × 2 语言共 30 条链接、关键事实与 sitemap/robots 指向；线上复测 200、30 条链接均唯一。
 2. **robots.txt 没有 AI 爬虫策略**。GPTBot / OAI-SearchBot / ClaudeBot / PerplexityBot / Google-Extended / Applebot-Extended 全部靠 `User-Agent: *` 隐式放行。好处是能被抓；坏处是没有意图表达，且一旦 Vercel / 平台层调整 AI 爬虫默认策略就没有缓冲余地。
+   > ✅ 已处理：`app/robots.ts` 对 8 个 AI UA（GPTBot、OAI-SearchBot、ChatGPT-User、ClaudeBot、PerplexityBot、Google-Extended、Applebot-Extended、CCBot）显式 `Allow: /`，其余走 `*`，`Disallow: /api/`；线上 robots.txt 含 8 组 AI UA 规则。
 3. **内容形态不利于被引用**。页面是 hero + 卡片 + 对比表的营销布局，缺少可摘取的「结论式」段落、缺少带口径的数据、缺少可验证的第三方引用。FAQ 的答案藏在 `<details>` 折叠里、单条 200–600 字含多级列表，LLM 抽取成本高、置信度低。
+   > ◐ 部分处理：3 个指南页均以「先给结论」段落开头，并带口径表格（码率档位、硬件要求、平台支持）；FAQ 答案改由 `FaqAnswer` 渲染，首段加粗直答后展开。第三方引用与 `quickRef` 结构化数据未做；FAQ 仍在 `<details>` 内。
 4. **实体信息太薄**。`Organization` 只有 `name` / `url` / `logo` / `description`（`lib/jsonld-schemas.ts:233`），没有 `sameAs`、没有 `contactPoint`、没有 `foundingDate`。唯一强锚点是下载源指向 GitHub / Gitee release，但这个可验证的第三方关系没有写进 schema。
+   > ◐ 部分处理：`Organization.sameAs` 已补 2 条（GitHub / Gitee）。`contactPoint`、`foundingDate` 仍未加——项目为社区项目，无公开联系邮箱与成立日期口径。`lib/jsonld-schemas.ts:233` 引用准确（当时「暂不写 sameAs」的 TODO 注释在 `:229`，已同步更新）。
 5. **品牌命名不一致**。站点名 `temstream`（小写）、企业页 `TemStream`（`i18n/messages/zh.json:596`）、淘宝店铺「宇优龙虾工坊」—— 三个名字对生成式引擎的实体合并很不利。
+   > ✅ 已处理：中英词条中 `TemStream` 全部改为小写 `temstream`（含企业页 `seoTitle` / `seoDescription` 及正文，`zh.json:596` 当时引用准确）；淘宝店铺名属外部平台，未改。
 6. **英文站是直译**，海外生成式引擎（ChatGPT / Perplexity）很难把 temstream 识别为 Moonlight + Sunshine 的权威中文信息源。
+   > ◐ 部分处理：3 个新指南页的英文为独立成文（非逐句直译）；存量页面仍为直译，未做独立的英文关键词布局。
 
 ---
 
@@ -113,7 +164,7 @@
 
 ### 4.1 做对的
 
-- 三个 FAQ 页（`/faq`、`/lan-faq`、`/box-faq`）都有 `FAQPage` schema，`mainEntity` 与可见 `<details>` 一一对应
+- 三个 FAQ 页（`/faq`、`/lan-faq`、`/box-faq`）都有 `FAQPage` schema，`mainEntity` 与可见 `<details>` 一一对应（修复后扩展至 6 页：另含 `/compare`、`/performance`、`/devices` 三个指南页，均带 `FAQPage`）
 - 两个教程页（`/tutorial`、`/lan-tutorial`）有 `HowTo` schema，4 步映射准确
 
 ### 4.2 收益预期需要修正
@@ -122,33 +173,40 @@ Google 已在 2023 年把 FAQ 富媒体结果限制为政府 / 医疗机构，Ho
 
 ### 4.3 问题
 
+> 处理状态（2026-12-29）：第 1 条 ✅、第 2 条 ◐（并更正统计口径）、第 3 条未处理。
+
 - **答案结构不是 AEO 友好型**：单条答案 200–600 字、混排多级列表，缺少「一句话直答（40–60 词）+ 展开」的黄金结构。答案引擎优先抽取前置的直接答复。
+  > ✅ 已处理：新增 `components/FaqAnswer.tsx`，把每条答案的首段（空行前）加粗作直答、其余按段展开；三个 FAQ 页（faq、lan-faq、box-faq）与三个指南页统一使用。
 - **问题覆盖只有 26 条**（9 + 9 + 6），集中在账号 / 设备 / 隧道 / 黑屏 / 离线。答案引擎高频会回答的问题站点没有对应内容可被引用：
-  - Moonlight 支持哪些设备
-  - Sunshine 硬件要求
-  - 串流延迟多少
-  - 需要多少带宽
-  - 与 Parsec / Steam Link 对比
-  - 是否真的免费
+  > ⚠ 修订（条数与算术）：分析时点为 **24 条**（faq 9 + lan-faq 9 + box-faq 6），原文「26 条」有误。现为 **30 条**（faq 14 + lan-faq 10 + box-faq 6，新增 6 条），另有 3 个指南页的 16 条 FAQ（5 + 5 + 6），全站 FAQ 合计 46 条。下文所列 6 个缺口问题均已由 3 个指南页覆盖。
+  - Moonlight 支持哪些设备 → `/devices`
+  - Sunshine 硬件要求 → `/performance`
+  - 串流延迟多少 → `/performance`
+  - 需要多少带宽 → `/performance`
+  - 与 Parsec / Steam Link 对比 → `/compare`
+  - 是否真的免费 → `/compare`、`/faq`
 - **`quickRef` 速查表是很好的 AEO 素材**（现象 → 动作的二元结构），但只是 HTML 表格，没有对应结构化数据，也没有独立可引用的 URL 锚点。
+  > 未处理（保留）：`quickRef` 仍是 HTML 表格，未加锚点或结构化数据。
 
 ---
 
 ## 五、改进优先级建议
 
-| 级别 | 事项 |
-| --- | --- |
-| **P0** | 清理 FAQ 答案里的 `**` markdown（用户可见 + 进 schema） |
-| **P0** | 补 `/llms.txt`；robots.txt 增加 AI 爬虫显式规则 |
-| **P1** | 修正 wan / lan / tutorial / box 的标题层级（h1 → h2 → h3） |
-| **P1** | FAQ 答案改为「一句话直答 + 展开」结构，补高频问题 |
-| **P2** | 补长尾内容页（对比、带宽 / 延迟要求、设备兼容、故障排查专题） |
-| **P2** | `Organization` 补 `sameAs`（GitHub / Gitee）、统一品牌名、加可见面包屑与内容更新时间、页脚内链 |
-| **P3** | `Product` / `Offer`、`VideoObject` schema；按页面区分 lastmod；淘宝链接加 `rel="sponsored"` |
+| 级别 | 事项 | 处理状态 |
+| --- | --- | --- |
+| **P0** | 清理 FAQ 答案里的 `**` markdown（用户可见 + 进 schema） | ✅ 已处理 |
+| **P0** | 补 `/llms.txt`；robots.txt 增加 AI 爬虫显式规则 | ✅ 已处理 |
+| **P1** | 修正 wan / lan / tutorial / box 的标题层级（h1 → h2 → h3） | ✅ 已处理 |
+| **P1** | FAQ 答案改为「一句话直答 + 展开」结构，补高频问题 | ✅ 已处理（FAQ 改成首段加粗直答；新增 6 条 FAQ + 3 个指南页 16 条 FAQ） |
+| **P2** | 补长尾内容页（对比、带宽 / 延迟要求、设备兼容、故障排查专题） | ◐ 3/4：对比、带宽与硬件、设备兼容已做；**故障排查专题未做** |
+| **P2** | `Organization` 补 `sameAs`（GitHub / Gitee）、统一品牌名、加可见面包屑与内容更新时间、页脚内链 | ✅ 已全部处理 |
+| **P3** | `Product` / `Offer`、`VideoObject` schema；按页面区分 lastmod；淘宝链接加 `rel="sponsored"` | 未做（保留；`sponsored` 经核定非强制，待定性） |
 
 ---
 
-## 附录：线上实测数据
+## 附录：线上实测数据（2026-12-29 分析时点快照，修复前）
+
+> 以下为**修复前**的线上抓取结果，保留作对照；修复后的线上复测数据见第六节。
 
 ### 状态码
 
@@ -189,3 +247,71 @@ Google 已在 2023 年把 FAQ 富媒体结果限制为政府 / 医疗机构，Ho
 ```
 
 所有 URL 的 `lastmod` 一致（固定常量），未按页面区分。
+
+---
+
+## 六、处理结果（2026-12-29）
+
+按本报告成立项分三批实施并推送上线（`origin/main` 至 `2e0faab`），随后对线上 30 个 URL 做了全量复测。
+
+| 批次 | 提交 | 主要内容 |
+| --- | --- | --- |
+| 第一批（P0/P1 核心） | `8e9df22` | 清理 FAQ `**` 并加 `FaqAnswer` 直答结构；新增 `/llms.txt`；`robots.ts` 显式允许 8 个 AI UA；修正 wan / lan / tutorial / box 标题层级；`Organization.sameAs`；FAQPage / HowTo `dateModified`；新增 6 条 FAQ（faq +5、lan-faq +1）；品牌统一小写 `temstream` |
+| 第二批（P2 信任与内链，批次 C） | `d531448` | 新增 `Breadcrumb`（14 页可见面包屑，与 schema 共用 `buildBreadcrumbItems`）与 `ContentUpdated`（8 个内容页显示最后更新）；`Footer` 改为服务端组件并新增 12 条内链；`sitemap` / `llms.txt` / JSON-LD 日期统一取自 `CONTENT_UPDATED` |
+| 第三批（P2 长尾，批次 C6） | `2e0faab` | 新增 `/compare`、`/performance`、`/devices` 三个双语指南页（各含结论直答、h2 分节、表格、5–6 条 FAQ、内链）；新增 `GuidePage` 与 `Article` schema；`SITE_PAGES` 扩到 15 条；页脚新增「指南」分组；`validate-jsonld` 增加 `Article` 校验 |
+
+### 线上复测结果（`https://www.temstream.cloud`，部署后）
+
+| 检查项 | 结果 |
+| --- | --- |
+| 30 个 URL 状态码 | 全部 200 |
+| canonical / hreflang | 30/30 自引用；hreflang 全站 `zh` / `en` / `x-default` |
+| 分享元数据 | `og:image`（1200×630，200 image/png）、`og:site_name`、`twitter:card` 30/30 存在 |
+| 可见面包屑 | 28 个 URL（14 个非首页页面 × 2 语言），含 `aria-current="page"` |
+| 可见「最后更新」 | 16 个 URL（8 个内容页 × 2 语言） |
+| 标题层级 | 每页 h1 唯一，h1 → h2 无跳级 |
+| FAQ 可见 `**` | 6 个 FAQ/指南页均为 0 |
+| FAQ 条数 | 全站 46 条（faq 14、lan-faq 10、box-faq 6、compare 5、performance 5、devices 6） |
+| JSON-LD | `pnpm validate:jsonld` 30 页 / 114 载荷通过；指南页含 `Article` + `FAQPage` + `BreadcrumbList`；FAQPage / HowTo / Article 的日期均为 `2026-12-29` |
+| `Organization.sameAs` | 2 条（GitHub / Gitee） |
+| `/llms.txt` | 200，`text/plain`，30 条链接（30 条均唯一） |
+| `/sitemap.xml` | 30 条 `loc`，`lastmod` 全为 `2026-12-29`，90 条 hreflang 交替链接 |
+| `/robots.txt` | 8 个 AI UA 显式 Allow；`Disallow: /api/` |
+| 重定向 | `/` → 308 `/zh`；`/?utm_source=x` → 308 `/zh?utm_source=x`；`/compare` → 308 `/zh/compare`（保留 query）；尾斜杠 308 |
+| 404 | `/zh/nope`、`/en/nope`、`/foo-bar` 均 404 |
+| 安全响应头 | HSTS、`X-Frame-Options: SAMEORIGIN`、`Permissions-Policy` 生效；`X-Nextjs-Prerender: 1` |
+
+### 文档修订说明（本报告原文不准确处）
+
+| # | 原句 | 实际 | 处理 |
+| --- | --- | --- | --- |
+| 1 | 「问题覆盖只有 26 条（9 + 9 + 6）」 | 24 条（9 + 9 + 6），现 30 条 | 见 §4.3 修订 |
+| 2 | 「页面上出现了 16 个 `**` 字面量」 | 中文 4 处（faq 2 + box-faq 2）、英文 3 处，且不止 `/faq` | 见 §2.2-3 修订 |
+| 3 | 「`/zh/wan` 只有一张卡片 + 三条要点」 | 3 张卡片 + need 列表 | 见 §2.2-1 修订 |
+| 4 | 「`/zh/box` h1 → h3，缺 h2」 | 有 h2（对比区），顺序为 h1 → h3 → h2 | 见 §2.2-2 修订 |
+| 5 | 淘宝 / 企业外链「应按付费链接加 `sponsored`」 | 自家店铺 / 合作方官网，非付费或联盟链接，`sponsored` 非强制 | 见 §2.2-7 修订 |
+| 6 | 行号引用 | 多数准确；`sitemap.ts:21`、`wan/page.tsx:195`、`box/page.tsx:63/262`、`zh.json:312/596`、`faq/page.tsx:91`、`Navbar.tsx:35`、`jsonld-schemas.ts:233` 均正确；`jsonld-schemas.ts:160` 实为 `:164`（同文件 `:12-14` 另有同主题注释），`site-config.ts:30` 指的是 `SITE_URL` 定义、apex 注释在 `:9-21` | 各条内已注明 |
+
+## 七、后续待办（本轮未做）
+
+| 优先级 | 事项 | 说明 |
+| --- | --- | --- |
+| ~~P1~~ ✅ | 故障排查专题长尾页 | 2026-12-29 已上线 `/troubleshooting`，见下方追加说明 |
+| P2 | 「关于」「联系我们」页面；作者署名 | E-E-A-T 剩余缺口 |
+| P2 | `quickRef` 速查表加独立锚点 / 结构化数据 | AEO 可引用性 |
+| P3 | `Product` / `Offer`（`/box` 需先有价格口径）、`VideoObject`（教程页）、按页 `lastmod`、`zh-Hans` hreflang、每页独立 `og:image` | 见各条 |
+| P3 | 新指南页 `og:type` 由 `website` 改 `article` | 页内已有 `Article` schema |
+| — | 运维：Vercel 配 `GITHUB_TOKEN`；CSP 以 Report-Only 起步 | 来自 `CODE_REVIEW.md` 遗留项 |
+
+### 2026-12-29 追加：故障排查专题页上线
+
+第六节复测后追加的变更（第六节中的 30 URL / 114 载荷 / 12 条页脚链接为追加前数据）：
+
+| 项 | 结果 |
+| --- | --- |
+| 新增页面 | `/zh/troubleshooting`、`/en/troubleshooting`，全站 **16 路径 × 2 = 32 URL** |
+| 内容 | 6 个 h2 分节（一页速查表 11 行「现象 → 先做什么 → 场景」、通用三步、连不上 / 列表为空 / 离线、黑屏、卡顿 / 模糊 / 延迟、没声音与共享磁盘）+ 7 条 FAQ + 4 条相关内链；每节带口径 `note` |
+| 接入 | `lib/seo.ts` 增 `troubleshooting` 面包屑分类；`SITE_PAGES` 16 条；Footer「指南」分组 4 条（页脚共 13 条）；`/llms.txt` 32 条；`validate-jsonld` 覆盖 32 页 |
+| JSON-LD | 新页中英各输出 `Article` + `FAQPage`（7 问）+ `BreadcrumbList`；`validate:jsonld` 32 页 / 124 载荷通过 |
+| 实测（本地 3000） | 两语言 200；canonical/hreflang/og:image 正常；可见面包屑「首页 / 故障排查」「Home / Troubleshooting」；标题 h1 → h2×8；FAQ 7 条；llms.txt 32 条链接；sitemap 32 条 `loc` + 96 条 hreflang；`/troubleshooting` 308 到 `/zh/troubleshooting`（保留 query）；旧页回归 200 |
+| 待做 | `Product`/`Offer`、`VideoObject`、按页 `lastmod`、`zh-Hans`、`og:type: article`、「关于」/联系页、作者署名、`quickRef` 锚点等保持不变 |

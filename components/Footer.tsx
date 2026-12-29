@@ -40,6 +40,10 @@ export async function Footer({ locale }: { locale: string }) {
         { href: `/${locale}/compare`, label: t('links.compare') },
         { href: `/${locale}/performance`, label: t('links.performance') },
         { href: `/${locale}/devices`, label: t('links.devices') },
+        {
+          href: `/${locale}/troubleshooting`,
+          label: t('links.troubleshooting'),
+        },
       ],
     },
     {

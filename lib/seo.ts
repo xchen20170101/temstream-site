@@ -130,9 +130,10 @@ export function homeCrumbLabel(locale: string): string {
 
 /**
  * Top-level sections that own a breadcrumb trail: the four product
- * sections plus the three long-tail guide pages (`/compare`,
- * `/performance`, `/devices`), which sit directly under the locale root
- * and therefore use a two-level trail (home → guide).
+ * sections plus the four long-tail guide pages (`/compare`,
+ * `/performance`, `/devices`, `/troubleshooting`), which sit directly
+ * under the locale root and therefore use a two-level trail
+ * (home → guide).
  */
 export type CrumbSection =
   | 'wan'
@@ -141,7 +142,8 @@ export type CrumbSection =
   | 'enterprise'
   | 'compare'
   | 'performance'
-  | 'devices';
+  | 'devices'
+  | 'troubleshooting';
 
 /**
  * Short breadcrumb label for a top-level section. The full `title`
@@ -171,6 +173,8 @@ export function sectionCrumbLabel(
       return zh ? '带宽与硬件' : 'Bandwidth & Hardware';
     case 'devices':
       return zh ? '设备兼容' : 'Devices';
+    case 'troubleshooting':
+      return zh ? '故障排查' : 'Troubleshooting';
     case 'lan':
     default:
       return zh ? '个人局域网' : 'Personal LAN';
@@ -218,6 +222,7 @@ const SECTION_PATH: Record<CrumbSection, string> = {
   compare: '/compare',
   performance: '/performance',
   devices: '/devices',
+  troubleshooting: '/troubleshooting',
 };
 
 /** Locale-free pathname of a leaf page under `section`. */
