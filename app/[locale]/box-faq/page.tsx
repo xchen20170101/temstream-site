@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SectionContext } from '@/components/SectionContext';
+import { FaqAnswer } from '@/components/FaqAnswer';
 import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
 import { JsonLd } from '@/lib/jsonld';
 import {
@@ -87,9 +88,7 @@ export default async function BoxFaqPage({
                   <path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 </svg>
               </summary>
-              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-300">
-                {item.a}
-              </p>
+              <FaqAnswer text={item.a} />
             </details>
           ))}
         </div>

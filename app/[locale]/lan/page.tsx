@@ -76,7 +76,7 @@ function OverviewCard({ href, title, desc, cta, icon }: OverviewCardData) {
       <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-neon-cyan/30 to-neon-cyan/10 text-neon-cyan">
         {icon}
       </div>
-      <h3 className="text-lg font-semibold text-white">{title}</h3>
+      <h2 className="text-lg font-semibold text-white">{title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-slate-300">{desc}</p>
       <div className="mt-auto pt-5">
         <Link
@@ -175,7 +175,7 @@ export default async function LanOverviewPage({
         </div>
 
         <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm leading-relaxed text-slate-300">
-          <p className="mb-2 font-medium text-white">{t('need.title')}</p>
+          <h2 className="mb-2 font-medium text-white">{t('need.title')}</h2>
           <ul className="space-y-1.5 text-slate-300">
             {rawList<string>(t.raw('need.items'), 'lanOverview.need.items').map((item) => (
               <li key={item} className="flex gap-2">

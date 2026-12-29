@@ -60,9 +60,9 @@ function FeatureCard({
         0{num}
       </span>
       {/* 标题 + 副标 */}
-      <h3 className="pr-12 text-xl font-semibold text-white sm:text-2xl">
+      <h2 className="pr-12 text-xl font-semibold text-white sm:text-2xl">
         {title}
-      </h3>
+      </h2>
       <p className="mt-1 text-sm font-medium text-neon-amber">{tagline}</p>
       <p className="mt-3 text-sm leading-relaxed text-slate-300">{desc}</p>
 
@@ -248,9 +248,9 @@ export default async function BoxOverviewPage({
               <span className="h-1.5 w-1.5 animate-pulseGlow rounded-full bg-neon-amber" />
               {t('ctaChip')}
             </span>
-            <h3 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-white">
               {t('ctaTitle')}
-            </h3>
+            </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               {t('ctaSubtitle')}
             </p>

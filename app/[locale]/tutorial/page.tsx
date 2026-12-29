@@ -94,7 +94,7 @@ export default async function TutorialPage({
               <span className="absolute -top-4 left-6 inline-flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-neon-violet to-neon-cyan text-sm font-bold text-white shadow-neon">
                 {i + 1}
               </span>
-              <h3 className="mt-3 text-base font-semibold text-white">{s.title}</h3>
+              <h2 className="mt-3 text-base font-semibold text-white">{s.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{s.desc}</p>
             </li>
           ))}
