@@ -119,13 +119,10 @@ export function makeAlternates(
 /* ─── Breadcrumb label helpers ───────────────────────────────────────────── */
 
 /**
- * Short, stable breadcrumb label for the locale root. Used in the
- * JSON-LD `BreadcrumbList` payload; the same string is reused by
- * every page so visible-vs-schema text never diverges.
- *
- * The visible UI does not currently render a breadcrumb trail; the
- * schema is published ahead of the visual component so Google can
- * start recognising the site hierarchy as soon as possible.
+ * Short, stable breadcrumb label for the locale root. Used by the
+ * JSON-LD `BreadcrumbList` payload and by the visible `<Breadcrumb>`
+ * trail; both read the same items via `buildBreadcrumbItems` so the
+ * visible and structured text never diverge.
  */
 export function homeCrumbLabel(locale: string): string {
   return locale === 'zh' ? '首页' : 'Home';
@@ -172,4 +169,61 @@ export function pageCrumbLabel(
     en: { download: 'Download', tutorial: 'Tutorial', faq: 'FAQ' },
   };
   return map[locale === 'zh' ? 'zh' : 'en'][key];
+}
+
+/* ─── Breadcrumb trail builder ───────────────────────────────────────────── */
+
+/** Top-level sections that own a breadcrumb trail. */
+export type CrumbSection = 'wan' | 'lan' | 'box' | 'enterprise';
+
+/** Leaf page types that can appear as the last crumb. */
+export type CrumbPage = 'download' | 'tutorial' | 'faq';
+
+export interface CrumbItem {
+  /** Locale-free pathname, `''` for the locale home. */
+  path: string;
+  /** Localized display name. */
+  name: string;
+}
+
+/**
+ * Locale-free pathname of each section root. Kept next to the labels so
+ * a section's crumb URL and crumb name always change together.
+ */
+const SECTION_PATH: Record<CrumbSection, string> = {
+  wan: '/wan',
+  lan: '/lan',
+  box: '/box',
+  enterprise: '/enterprise-lan',
+};
+
+/** Locale-free pathname of a leaf page under `section`. */
+function leafPath(section: CrumbSection, page: CrumbPage): string {
+  if (section === 'wan') return `/${page}`;
+  if (section === 'lan') return `/lan-${page}`;
+  // `box` only has a FAQ leaf (`/box-faq`).
+  return page === 'faq' ? '/box-faq' : `/box-${page}`;
+}
+
+/**
+ * Build the crumb list for a page. The same array feeds both
+ * `buildBreadcrumbListSchema()` (JSON-LD) and `<Breadcrumb>` (visible
+ * trail), which is what keeps the two in sync.
+ *
+ * Examples:
+ * - `buildBreadcrumbItems('zh', 'enterprise')` → 首页 / 企业局域网
+ * - `buildBreadcrumbItems('en', 'wan', 'faq')` → Home / WAN / FAQ
+ */
+export function buildBreadcrumbItems(
+  locale: string,
+  section?: CrumbSection,
+  page?: CrumbPage,
+): CrumbItem[] {
+  const items: CrumbItem[] = [{ path: '', name: homeCrumbLabel(locale) }];
+  if (!section) return items;
+  items.push({ path: SECTION_PATH[section], name: sectionCrumbLabel(locale, section) });
+  if (page) {
+    items.push({ path: leafPath(section, page), name: pageCrumbLabel(locale, page) });
+  }
+  return items;
 }

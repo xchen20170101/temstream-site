@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, buildBreadcrumbItems } from '@/lib/seo';
+import { Breadcrumb } from '@/components/Breadcrumb';
+import { ContentUpdated } from '@/components/ContentUpdated';
 import { SectionContext } from '@/components/SectionContext';
 import { JsonLd } from '@/lib/jsonld';
 import { buildHowToSchema, buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
@@ -55,19 +57,17 @@ export default async function LanTutorialPage({
           Tutorial". */}
       <JsonLd
         data={buildBreadcrumbListSchema(
-          [
-            { path: '', name: homeCrumbLabel(locale) },
-            { path: '/lan', name: sectionCrumbLabel(locale, 'lan') },
-            { path: '/lan-tutorial', name: pageCrumbLabel(locale, 'tutorial') },
-          ],
+          buildBreadcrumbItems(locale, 'lan', 'tutorial'),
           locale as Locale,
         )}
         id="lan-tutorial-breadcrumb"
       />
       <section className="container-x pt-12 pb-10 sm:pt-16">
+        <Breadcrumb locale={locale} items={buildBreadcrumbItems(locale, 'lan', 'tutorial')} />
         <div className="mx-auto mb-8 max-w-2xl text-center">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t('title')}</h1>
           <p className="mt-3 text-slate-300">{t('subtitle')}</p>
+          <ContentUpdated />
         </div>
         <SectionContext locale={locale as Locale} section="lan" />
       </section>

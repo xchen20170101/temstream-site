@@ -27,10 +27,12 @@
  *   per-component license.
  */
 import {
+  CONTENT_UPDATED,
   SITE_URL,
   SITE_NAME,
   SITE_DESCRIPTION,
   SITE_LOGO_PATH,
+  SITE_SAME_AS,
   type SiteLocale,
 } from './site-config';
 
@@ -71,6 +73,7 @@ export function buildFaqPageSchema(
     name: pageTitle,
     description: pageDescription,
     url: `${SITE_URL}/${locale}${path}`,
+    dateModified: CONTENT_UPDATED,
     mainEntity: items.map((it) => ({
       '@type': 'Question',
       name: it.q,
@@ -112,6 +115,7 @@ export function buildHowToSchema(
     name,
     description,
     url: `${SITE_URL}/${locale}${path}`,
+    dateModified: CONTENT_UPDATED,
     ...(totalSeconds && totalSeconds > 0
       ? { totalTime: `PT${totalSeconds}S` }
       : {}),
@@ -226,9 +230,10 @@ export function buildSoftwareApplicationSchema(
  *   we do not have a registered business address to publish. Adding
  *   invented values here is the kind of thing Google's manual
  *   action team flags.
- * - We do not list `sameAs` (social profile URLs) until the project
- *   actually has a GitHub org / Twitter / Bilibili account to point
- *   at. Empty arrays / placeholders are worse than no array.
+ * - `sameAs` points at the two real release repositories (GitHub and
+ *   the Gitee mirror) — the project's only public presence. We do not
+ *   list social profiles, a GitHub org or a Twitter account because
+ *   none exist; empty arrays / placeholders are worse than no array.
  */
 export function buildOrganizationSchema(): Thing {
   return {
@@ -239,6 +244,7 @@ export function buildOrganizationSchema(): Thing {
     url: SITE_URL,
     logo: `${SITE_URL}${SITE_LOGO_PATH}`,
     description: SITE_DESCRIPTION,
+    sameAs: [...SITE_SAME_AS],
   };
 }
 

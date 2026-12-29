@@ -8,7 +8,8 @@
     "menuLabel": "Main navigation",
     "menuOpen": "Open navigation menu",
     "menuClose": "Close navigation menu",
-    "homeAria": "temstream home"
+    "homeAria": "temstream home",
+    "breadcrumb": "Breadcrumb"
   },
   "sectionContext": {
     "youAreIn": "You are in",
@@ -299,7 +300,7 @@
       },
       {
         "q": "The client says my username or password is wrong. What now?",
-        "a": "Work through these possibilities from most likely to least:\n\n• Double-check the username and password. Watch the case and any extra spaces.\n• Confirm the account exists and hasn't been disabled or deleted.\n• Confirm you're connecting to the right Sunshine host (with multiple hosts on the network, it's easy to pick the wrong one).\n• If you recently changed your password, log in with the new one.\n\nIf you forgot your password, reset it from the Temstream configuration tool. If the account is disabled, check the account status on the streamed PC."
+        "a": "Work through these possibilities from most likely to least:\n\n• Double-check the username and password. Watch the case and any extra spaces.\n• Confirm the account exists and hasn't been disabled or deleted.\n• Confirm you're connecting to the right Sunshine host (with multiple hosts on the network, it's easy to pick the wrong one).\n• If you recently changed your password, log in with the new one.\n\nIf you forgot your password, reset it from the temstream configuration tool. If the account is disabled, check the account status on the streamed PC."
       },
       {
         "q": "I logged in successfully, but the device list is empty. What's wrong?",
@@ -516,8 +517,25 @@
       ]
     }
   },
+  "common": {
+    "lastUpdated": "Last updated: {date}"
+  },
   "footer": {
-    "disclaimer": "This site is not affiliated with NVIDIA, LizardByte, or the Moonlight team. All trademarks belong to their respective owners."
+    "disclaimer": "This site is not affiliated with NVIDIA, LizardByte, or the Moonlight team. All trademarks belong to their respective owners.",
+    "navAria": "Footer navigation",
+    "groups": {
+      "wan": { "title": "WAN" },
+      "lan": { "title": "Personal LAN" },
+      "more": { "title": "More" }
+    },
+    "links": {
+      "download": "Download",
+      "tutorial": "Tutorial",
+      "faq": "FAQ",
+      "enterprise": "Enterprise LAN",
+      "box": "Pre-loaded Box",
+      "boxFaq": "Box FAQ"
+    }
   },
   "notFound": {
     "code": "404",
@@ -615,10 +633,10 @@
   "enterpriseLan": {
     "eyebrow": "Enterprise LAN · Centralized management",
     "title": "Enterprise LAN Streaming Management Platform",
-    "seoTitle": "Enterprise LAN Streaming Management Platform · TemStream",
-    "seoDescription": "TemStream is a centralized streaming management system for enterprise LAN deployments: a web console to manage chassis, nodes and devices, assign users and permissions, schedule power over Redfish, and let users sign in and stream right away — all inside your own network, with no public internet or cloud dependency.",
+    "seoTitle": "Enterprise LAN Streaming Management Platform · temstream",
+    "seoDescription": "temstream is a centralized streaming management system for enterprise LAN deployments: a web console to manage chassis, nodes and devices, assign users and permissions, schedule power over Redfish, and let users sign in and stream right away — all inside your own network, with no public internet or cloud dependency.",
     "slogan": "One place to manage everything, sign in and stream — turn scattered streaming hosts into schedulable intranet resources.",
-    "description": "TemStream is a centralized streaming management system designed for enterprise LAN deployment. Admins use a single web console to manage chassis, nodes and devices, assign users and permissions, and control power remotely. End users sign in with the client, see the devices assigned to them, and start streaming in one click. Everything runs inside the company's own network — no public internet and no cloud services required.",
+    "description": "temstream is a centralized streaming management system designed for enterprise LAN deployment. Admins use a single web console to manage chassis, nodes and devices, assign users and permissions, and control power remotely. End users sign in with the client, see the devices assigned to them, and start streaming in one click. Everything runs inside the company's own network — no public internet and no cloud services required.",
     "pills": [
       "Runs inside your own network",
       "No public internet or cloud dependency",
@@ -627,7 +645,7 @@
     "ctaPrimary": "Book a demo / Get a deployment plan",
     "ctaSecondary": "Explore capabilities",
     "why": {
-      "title": "Why TemStream",
+      "title": "Why temstream",
       "subtitle": "As streaming hosts multiply, four problems scale with every person and device.",
       "items": [
         {
@@ -722,7 +740,7 @@
     },
     "closing": {
       "title": "Built on open source, completed for enterprise management",
-      "desc": "TemStream is deeply customized from the open-source projects Sunshine and Moonlight (GPL-3.0 license), adding accounts, pairing, power scheduling, security, and deployment and operations capabilities for centralized management.",
+      "desc": "temstream is deeply customized from the open-source projects Sunshine and Moonlight (GPL-3.0 license), adding accounts, pairing, power scheduling, security, and deployment and operations capabilities for centralized management.",
       "ctaHint": "For a product demo or deployment plan, contact us.",
       "ctaLabel": "Contact us"
     }

@@ -2,7 +2,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SectionContext } from '@/components/SectionContext';
-import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, buildBreadcrumbItems } from '@/lib/seo';
+import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/lib/jsonld';
 import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
 import { rawList } from '@/lib/i18n';
@@ -155,10 +156,7 @@ export default async function WanOverviewPage({
           `buildBreadcrumbListSchema` factory. */}
       <JsonLd
         data={buildBreadcrumbListSchema(
-          [
-            { path: '', name: homeCrumbLabel(locale) },
-            { path: '/wan', name: sectionCrumbLabel(locale, 'wan') },
-          ],
+          buildBreadcrumbItems(locale, 'wan'),
           locale as Locale,
         )}
         id="wan-breadcrumb"
@@ -167,6 +165,7 @@ export default async function WanOverviewPage({
         <div className="absolute inset-0 grid-bg" aria-hidden />
         <div className="absolute inset-0 bg-hero-radial" aria-hidden />
         <div className="container-x relative pt-12 sm:pt-16">
+          <Breadcrumb locale={locale} items={buildBreadcrumbItems(locale, 'wan')} />
           <div className="mx-auto mb-10 max-w-3xl text-center">
             <span className="chip mb-5">
               <span className="h-1.5 w-1.5 animate-pulseGlow rounded-full bg-neon-violet" />

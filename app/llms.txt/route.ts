@@ -66,8 +66,8 @@ const PAGES: PageEntry[] = [
   },
   {
     path: '/enterprise-lan',
-    zh: '企业局域网方案（TemStream）：Web 管理端集中纳管机箱、节点与设备',
-    en: 'Enterprise LAN (TemStream): centralised management of chassis, nodes and devices',
+    zh: '企业局域网方案（temstream）：Web 管理端集中纳管机箱、节点与设备',
+    en: 'Enterprise LAN (temstream): centralised management of chassis, nodes and devices',
   },
   {
     path: '/box',

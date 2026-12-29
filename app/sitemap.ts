@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
-import { SITE_PAGES, ZH_ONLY_PAGES, SITE_URL } from '@/lib/site-config';
+import { SITE_PAGES, ZH_ONLY_PAGES, SITE_URL, CONTENT_UPDATED } from '@/lib/site-config';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
@@ -15,10 +15,11 @@ type SitemapEntry = MetadataRoute.Sitemap[number];
  *
  * `LAST_MODIFIED` is a fixed content date rather than `new Date()`: a
  * build-timestamp lastmod changes on every deploy (even when nothing on
- * the page changed), which teaches crawlers to distrust it. Bump this
- * date when shipping notable content changes.
+ * the page changed), which teaches crawlers to distrust it. It reads the
+ * shared `CONTENT_UPDATED` constant so sitemap `lastmod`, JSON-LD
+ * `dateModified` and the visible "last updated" line always agree.
  */
-const LAST_MODIFIED = new Date('2026-12-28T00:00:00.000Z');
+const LAST_MODIFIED = new Date(`${CONTENT_UPDATED}T00:00:00.000Z`);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: SitemapEntry[] = [];

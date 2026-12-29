@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, buildBreadcrumbItems } from '@/lib/seo';
+import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/lib/jsonld';
 import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
 import { ENTERPRISE_CONTACT_URL } from '@/lib/site-config';
@@ -11,7 +12,7 @@ import { rawList } from '@/lib/i18n';
  * 企业局域网（Enterprise LAN）产品介绍页（双语）。
  *
  * 与 /lan（个人局域网：Sunshine + Moonlight 同子网直连）是两条产品线：
- * 本页介绍 TemStream 企业局域网串流集中管理平台 —— Web 管理端统一纳管
+ * 本页介绍 temstream 企业局域网串流集中管理平台 —— Web 管理端统一纳管
  * 机箱 / 节点 / 设备，按人分配权限，Redfish 调度电源，客户端登录即用。
  *
  * 文案位于 `enterpriseLan` 命名空间（zh.json / en.json）。
@@ -162,10 +163,7 @@ export default async function EnterpriseLanPage({
     <>
       <JsonLd
         data={buildBreadcrumbListSchema(
-          [
-            { path: '', name: homeCrumbLabel(rawLocale) },
-            { path: '/enterprise-lan', name: sectionCrumbLabel(rawLocale, 'enterprise') },
-          ],
+          buildBreadcrumbItems(rawLocale, 'enterprise'),
           rawLocale as Locale,
         )}
         id="enterprise-lan-breadcrumb"
@@ -179,6 +177,7 @@ export default async function EnterpriseLanPage({
           aria-hidden
         />
         <div className="container-x relative pb-10 pt-12 sm:pt-16">
+          <Breadcrumb locale={rawLocale} items={buildBreadcrumbItems(rawLocale, 'enterprise')} />
           <div className="mx-auto max-w-3xl text-center">
             <span className="chip mb-5 border-neon-green/30 bg-neon-green/10 text-neon-green">
               <span className="h-1.5 w-1.5 animate-pulseGlow rounded-full bg-neon-green" />

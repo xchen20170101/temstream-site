@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { SectionContext } from '@/components/SectionContext';
 import { FaqAnswer } from '@/components/FaqAnswer';
-import { makeAlternates, makeOpenGraph, makeTwitter, homeCrumbLabel, sectionCrumbLabel, pageCrumbLabel } from '@/lib/seo';
+import { makeAlternates, makeOpenGraph, makeTwitter, buildBreadcrumbItems } from '@/lib/seo';
+import { Breadcrumb } from '@/components/Breadcrumb';
+import { ContentUpdated } from '@/components/ContentUpdated';
 import { JsonLd } from '@/lib/jsonld';
 import {
   buildFaqPageSchema,
@@ -54,19 +56,17 @@ export default async function BoxFaqPage({
       {/* BreadcrumbList JSON-LD. */}
       <JsonLd
         data={buildBreadcrumbListSchema(
-          [
-            { path: '', name: homeCrumbLabel(rawLocale) },
-            { path: '/box', name: sectionCrumbLabel(rawLocale, 'box') },
-            { path: '/box-faq', name: pageCrumbLabel(rawLocale, 'faq') },
-          ],
+          buildBreadcrumbItems(rawLocale, 'box', 'faq'),
           rawLocale as Locale,
         )}
         id="box-faq-breadcrumb"
       />
       <section className="container-x pt-12 pb-10 sm:pt-16">
+        <Breadcrumb locale={rawLocale} items={buildBreadcrumbItems(rawLocale, 'box', 'faq')} />
         <div className="mx-auto mb-8 max-w-2xl text-center">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{t('title')}</h1>
           <p className="mt-3 text-slate-300">{t('subtitle')}</p>
+          <ContentUpdated />
         </div>
         <SectionContext locale={rawLocale} section="box" />
       </section>

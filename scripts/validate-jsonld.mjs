@@ -139,6 +139,9 @@ function validate(locale, page, idx, payload) {
     }
 
     if (t === 'FAQPage') {
+      if (typeof node.dateModified !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(node.dateModified)) {
+        fail.push(`${tag} FAQPage dateModified missing or not YYYY-MM-DD: ${node.dateModified}`);
+      }
       const main = node.mainEntity;
       if (!Array.isArray(main) || main.length === 0) {
         fail.push(`${tag} FAQPage mainEntity empty or not array`);
@@ -158,6 +161,9 @@ function validate(locale, page, idx, payload) {
         }
       }
     } else if (t === 'HowTo') {
+      if (typeof node.dateModified !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(node.dateModified)) {
+        fail.push(`${tag} HowTo dateModified missing or not YYYY-MM-DD: ${node.dateModified}`);
+      }
       const steps = node.step;
       if (!Array.isArray(steps) || steps.length === 0) {
         fail.push(`${tag} HowTo step empty or not array`);
@@ -218,6 +224,13 @@ function validate(locale, page, idx, payload) {
       }
       if (typeof node['@id'] !== 'string' || node['@id'].length === 0) {
         fail.push(`${tag} Organization missing @id`);
+      }
+      if (!Array.isArray(node.sameAs) || node.sameAs.length === 0) {
+        fail.push(`${tag} Organization sameAs missing or empty`);
+      } else {
+        for (const u of node.sameAs) {
+          if (!isHttpUrl(u)) fail.push(`${tag} Organization sameAs entry not absolute: ${u}`);
+        }
       }
     } else if (t === 'WebSite') {
       // Per-locale site identity. `inLanguage` is the discriminator

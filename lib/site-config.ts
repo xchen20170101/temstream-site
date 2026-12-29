@@ -65,6 +65,27 @@ export const SITE_DESCRIPTION =
 export const SITE_LOGO_PATH = '/icon';
 
 /**
+ * 官方发布仓库（GitHub + Gitee 镜像），也是项目目前唯一的公开身份。
+ * 供 Organization 的 `sameAs` 使用，让搜索引擎把品牌实体与仓库对应起来；
+ * 与 `lib/downloads.ts` 里的发布地址保持一致。
+ */
+export const SITE_SAME_AS = [
+  'https://github.com/xchen20170101/temstream_release',
+  'https://gitee.com/davidchen01/temstream_release',
+] as const;
+
+/**
+ * 内容最近一次实质性更新的日期（YYYY-MM-DD，固定值，不用 `new Date()`）。
+ *
+ * 三个消费方共用这一个日期，避免互相矛盾：
+ * - `app/sitemap.ts` 的 `lastModified`
+ * - JSON-LD 的 `dateModified`（FAQPage / HowTo）
+ * - 教程与 FAQ 页面上展示的「最后更新」
+ * 页面内容有实质改动时手动更新这里。
+ */
+export const CONTENT_UPDATED = '2026-12-29';
+
+/**
  * Single source of truth for the locales the site ships, plus the
  * default locale used for unprefixed paths (`/` → `/zh`, `/download` →
  * `/zh/download`).
