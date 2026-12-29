@@ -5,6 +5,7 @@
 - **分析范围**：`D:\self_project\temstream-site` 全量源码 + 线上站点 `https://www.temstream.cloud` 实测抓取
 - **验证方式**：源码通读 + 线上 HTTP 抓取（robots.txt / sitemap.xml / 各页 `<head>` / 标题层级 / JSON-LD / 状态码）
 - **性质**：分析时点为只读核查、未改动代码；后续修复与线上复测见各条引用块及文末「六、处理结果」
+- **最新复测**：2026-12-29 线上 32 URL 全量抓取 + 本地 `pnpm validate:jsonld`，当前结论与新发现见「八、当前状态复测」
 
 > **标注约定**：每条标题下的引用块给出处理状态——✅ 已处理 / ◐ 部分处理 / 未处理（保留说明）；分析原文中与源码不符之处以 **⚠ 修订** 注明，不直接改写原句。
 
@@ -315,3 +316,161 @@ Google 已在 2023 年把 FAQ 富媒体结果限制为政府 / 医疗机构，Ho
 | JSON-LD | 新页中英各输出 `Article` + `FAQPage`（7 问）+ `BreadcrumbList`；`validate:jsonld` 32 页 / 124 载荷通过 |
 | 实测（本地 3000） | 两语言 200；canonical/hreflang/og:image 正常；可见面包屑「首页 / 故障排查」「Home / Troubleshooting」；标题 h1 → h2×8；FAQ 7 条；llms.txt 32 条链接；sitemap 32 条 `loc` + 96 条 hreflang；`/troubleshooting` 308 到 `/zh/troubleshooting`（保留 query）；旧页回归 200 |
 | 待做 | `Product`/`Offer`、`VideoObject`、按页 `lastmod`、`zh-Hans`、`og:type: article`、「关于」/联系页、作者署名、`quickRef` 锚点等保持不变 |
+
+---
+
+## 八、当前状态复测（2026-12-29，线上 32 URL 全量抓取）
+
+**性质**：只读核查，未改动任何业务代码。方法：抓取线上 `https://www.temstream.cloud` 的 sitemap 全部 32 个 URL，逐页解析 `<head>`、标题层级、JSON-LD、可见文本长度、正文内链与锚点；本地跑 `pnpm validate:jsonld`。
+
+### 8.1 结论与评分（复测时点）
+
+| 维度 | 上次（修复前） | 当前 | 一句话结论 |
+| --- | --- | --- | --- |
+| **SEO 技术面** | 8.5 | **8.5** | 无回退；canonical / hreflang / sitemap / JSON-LD / 重定向 / 面包屑全部在线上验证通过 |
+| **SEO 内容面** | 4 | **6** | 长尾页补齐到 4 个，但承接主词根的 4 个核心页正文仍不足千字 |
+| **GEO** | 2 | **5** | `llms.txt`、AI 爬虫显式策略、结论式段落都已落地；缺一手来源引用与实体深度 |
+| **AEO** | 5 | **5.5** | 53 条 FAQ + 首段直答到位；问题文本不在标题大纲里，且跨页重复 |
+
+### 8.2 复测确认无回退的项
+
+| 检查项 | 结果 |
+| --- | --- |
+| 状态码 | 32/32 返回 200；`/` → 308 `/zh`；`/zh/nope` → 404 |
+| canonical | 32/32 自引用 |
+| hreflang | 全站 `zh` / `en` / `x-default` 三件套，无缺项 |
+| h1 | 每页唯一 |
+| 分享元数据 | `og:image` + `twitter:card` 32/32 存在 |
+| FAQ 可见 `**` 残留 | 0 |
+| JSON-LD | 本地 `pnpm validate:jsonld`：32 页 / 124 载荷全部通过 |
+| `/llms.txt` | 200，含 32 条页面链接 + 关键事实段 |
+| `/robots.txt` | 8 个 AI UA 显式 Allow，`Disallow: /api/`、`Host`、`Sitemap` 齐全 |
+| 可见面包屑 | 30 个 URL（15 个非首页页 × 2 语言），首页按设计不渲染 |
+| 可见「最后更新」 | 18 个 URL（9 个内容页 × 2 语言） |
+| FAQ 总量 | 53 条（faq 14、lan-faq 10、box-faq 6、compare 5、performance 5、devices 6、troubleshooting 7） |
+
+### 8.3 新发现的问题（此前报告未覆盖，按影响排序）
+
+#### 1. FAQ 问题文本不在标题大纲里，`/box-faq` 整页没有 h2（AEO / GEO）
+
+7 个 FAQ 页的 53 条问题全部渲染在 `<details><summary><span>` 中（`app/[locale]/faq/page.tsx` 的 `items.map`），页面大纲里没有任何问题文本。实测标题数：
+
+| 页面 | h1 | h2 | 说明 |
+| --- | --- | --- | --- |
+| `/zh/faq`、`/en/faq` | 1 | 1 | 唯一的 h2 是「一页速查」 |
+| `/zh/lan-faq`、`/en/lan-faq` | 1 | 1 | 同上 |
+| `/zh/box-faq`、`/en/box-faq` | 1 | **0** | 无速查表，整页只有 h1 |
+| `/zh/compare` 等 4 个指南页 | 1 | 7–8 | FAQ 区块有 h2，但单条问题仍不是标题 |
+
+第六节「每页 h1 唯一，h1 → h2 无跳级」对 `/box-faq` 不成立——它是 h1 之后直接没有 h2。答案引擎与 LLM 抽取文档大纲时，问题与答案都不在结构里，只能靠正文顺序猜。
+
+#### 2. 4 个指南页的 `Article` 缺 `image`（`publisher` 未内联 `logo`）
+
+`/compare`、`/performance`、`/devices`、`/troubleshooting` 的 `Article` 载荷有 `headline` / `description` / `url` / `mainEntityOfPage` / `datePublished` / `dateModified` / `author` / `publisher` / `isPartOf`，但：
+
+- `image` 缺失（站点已有 1200×630 的 `/opengraph-image` 可直接复用）
+- 内联 `publisher` 未带 `logo`（根 `Organization` 载荷 `:294` 起是有 `logo` 的；内联对象带 `@id: ...#organization`，按 JSON-LD 语义会合并解析，因此不算硬缺失，但显式内联更稳妥）
+
+其中 `image` 是确定缺口；Google 的 Article 富媒体结果要求 `image`，publisher 的 logo 通过 `@id` 可解析，属可选的加固项。
+
+#### 3. 4 个指南页零外链，无一手来源
+
+`/compare`、`/performance`、`/devices`、`/troubleshooting` 的外链数均为 0。文中出现「Parsec 免费版有上限」「Steam Link 硬件已停产多年」「Moonlight 客户端支持 iOS / Apple TV / Steam Link / 树莓派」这类可核验事实，却不引用任何一手来源（Sunshine / Moonlight 官方仓库、Parsec 定价页、Steam 商店页）。GEO 场景下，被生成式引擎采信的前提是内容可核验；缺出处会直接压低引用置信度。
+
+#### 4. 跨页 FAQ 主题重复（关键词内耗）
+
+53 条 FAQ 中存在明显重叠，同一问题在不同 URL 上以不同措辞给出近似答案：
+
+| 主题 | 出现位置 |
+| --- | --- |
+| 黑屏 | `/zh/faq`、`/zh/troubleshooting` |
+| 隧道未就绪 | `/zh/faq`、`/zh/troubleshooting` |
+| 填了 IP / 密码连不上 | `/zh/faq`、`/zh/lan-faq`、`/zh/troubleshooting` |
+| 主机离线 | `/zh/faq`、`/zh/lan-faq`、`/zh/troubleshooting` |
+| 延迟 | `/zh/faq`、`/zh/lan-faq`、`/zh/box-faq`、`/zh/compare`、`/zh/troubleshooting`（5 处） |
+| 带宽 | `/zh/faq`、`/zh/performance` |
+| Parsec / Steam Link 对比 | `/zh/faq`、`/zh/compare` |
+| 共享盘 | `/zh/faq`、`/zh/box-faq` |
+
+后果是 `FAQPage` 信号被分散，生成式引擎在「选哪个页面当答案来源」上摇摆。取舍建议：`/troubleshooting` 独占排错类、`/compare` 独占竞品对比、`/faq` 只留账号 / 安装 / 机制类，并把被移走的问题改成指向权威页的一句话 + 内链。
+
+#### 5. 承接主词根的 4 个核心页正文仍偏薄
+
+可见文本长度（去标签后字符数）：
+
+| 页面 | 字符数 | 对比 |
+| --- | --- | --- |
+| `/zh/wan` | 663 | 指南页的约 1/5 |
+| `/zh/tutorial` | 712 | 指南页的约 1/5 |
+| `/zh/lan` | 792 | 指南页的约 1/5 |
+| `/zh/lan-tutorial` | 883 | 指南页的约 1/4 |
+| `/zh/compare` / `performance` / `devices` | 3487–3643 | — |
+| `/zh/troubleshooting` | 4787 | — |
+
+「Moonlight / Sunshine / 串流」这三个主词根目前只有这四页在承接，篇幅只有长尾页的 1/4–1/5。技术面分数再高，权重仍然压在最薄的几页上。
+
+#### 6. 核心页 CTA 锚文本浪费
+
+`/zh/wan` 与 `/zh/lan` 的三张卡片 CTA 锚文本全部是「进入」（分别指向下载 / 教程 / 常见问题）；`/zh/faq`、`/zh/tutorial` 的正文内除面包屑与场景切换外没有任何指向其他页的链接。相比之下指南页的正文内链带完整描述性锚文本（如「带宽、延迟与硬件要求 · 不同分辨率与帧率需要多少码率…」）。建议把「进入」换成「下载 Sunshine 与 Moonlight」「4 步广域网教程」「广域网常见问题」。
+
+#### 7. 两张下载页内容高度重叠
+
+`/zh/download`（1221 字符）与 `/zh/lan-download`（1180 字符）二元词重合度约 0.54（按全页文本含导航页脚算 Dice 约 0.66，口径不同数值略有出入），各有 9 处外链（去重 7 个 href：gitee releases 首页重复 3 次），同指 gitee / github 的三个安装包名。两页外链并非完全相同——`/download` 用 release tag `v1.0`，`/lan-download` 用 `lan_v1.0`（`lib/downloads.ts` 的 `WAN_TAG` / `LAN_TAG`），正文与结构基本一致，仅排序与引导语不同，本质是同一批下载资产的两次包装。搜索引擎大概率只保留其一，或判为重复内容。
+
+#### 8. 速查表锚点不一致
+
+`/zh/troubleshooting` 的速查表有 `id="quick-table"`，6 个分节各有 id（`first-three`、`cannot-connect`、`black-screen`、`lag`、`no-audio` 等），可被深链引用；`/zh/faq` 与 `/zh/lan-faq` 的「一页速查」表格没有任何 id。此前报告把 quickRef 锚点整体记为「未做」，实际是部分页面已做、部分没做。
+
+### 8.4 仍然成立的老问题（未做）
+
+- 无「关于」「联系我们」页面；`Article.author` 仍是组织，无真人署名（E-E-A-T）
+- `/box` 无 `Product` / `Offer`；教程页 B 站视频无 `VideoObject`（且 iframe 点击后才注入）
+- sitemap 32 条 `lastmod` 全为 `2026-12-29`，未按页面区分
+- hreflang 使用 `zh` 而非 `zh-Hans`
+- `og:image` 全站共用一张；4 个指南页 `og:type` 仍是 `website`（页内已有 `Article`）
+- 英文站除 4 个指南页外仍为直译，未做独立英文关键词布局
+- 淘宝 / 企业外链 `rel`（已核定非强制，保持不变）
+
+### 8.5 建议优先级
+
+| 级别 | 事项 | 依据 |
+| --- | --- | --- |
+| **P1** | 7 个 FAQ 页的 53 条问题改为标题（h2 或 h3），`/box-faq` 补 h2 | 8.3-1 |
+| **P1** | 4 个指南页 `Article` 补 `image`（可顺带内联 `publisher.logo`） | 8.3-2 |
+| **P2** | 消解跨页 FAQ 重复，指定各主题的权威页 | 8.3-4 |
+| **P2** | 4 个指南页补一手来源外链（官方仓库 / 定价页 / 商店页） | 8.3-3 |
+| **P2** | 核心四页正文加厚；CTA 锚文本由「进入」改为描述性文本 | 8.3-5、8.3-6 |
+| **P2** | 两张下载页差异化或合并 | 8.3-7 |
+| **P3** | `og:type: article`；`/faq`、`/lan-faq` 速查表补锚点；`Product`/`Offer`、`VideoObject`、按页 `lastmod`、`zh-Hans`、「关于」/联系页、真人署名 | 8.3-8、8.4 |
+
+### 8.6 附录：复测原始数据
+
+**页面矩阵（线上实测）**
+
+| URL | 字符 | h1/h2/h3 | 表格 | FAQ | 外链 | JSON-LD |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/zh` | 2202 | 1/3/13 | 1 | 0 | 0 | Organization、WebSite |
+| `/zh/wan` | 663 | 1/4/0 | 0 | 0 | 0 | +BreadcrumbList |
+| `/zh/download` | 1221 | 1/2/4 | 0 | 0 | 9 | +BreadcrumbList |
+| `/zh/tutorial` | 712 | 1/4/0 | 0 | 0 | 1 | +HowTo、BreadcrumbList |
+| `/zh/faq` | 5413 | 1/1/0 | 1 | 14 | 0 | +FAQPage、BreadcrumbList |
+| `/zh/lan` | 792 | 1/4/0 | 0 | 0 | 0 | +BreadcrumbList |
+| `/zh/lan-download` | 1180 | 1/2/3 | 0 | 0 | 9 | +BreadcrumbList |
+| `/zh/lan-tutorial` | 883 | 1/4/0 | 0 | 0 | 0 | +HowTo、BreadcrumbList |
+| `/zh/lan-faq` | 4370 | 1/1/0 | 1 | 10 | 0 | +FAQPage、BreadcrumbList |
+| `/zh/enterprise-lan` | 2027 | 1/5/13 | 1 | 0 | 2 | +BreadcrumbList |
+| `/zh/box` | 2131 | 1/4/0 | 1 | 0 | 1 | +BreadcrumbList |
+| `/zh/box-faq` | 2452 | 1/**0**/0 | 0 | 6 | 0 | +FAQPage、BreadcrumbList |
+| `/zh/compare` | 3643 | 1/8/0 | 1 | 5 | 0 | +Article、FAQPage、BreadcrumbList |
+| `/zh/performance` | 3526 | 1/7/0 | 2 | 5 | 0 | +Article、FAQPage、BreadcrumbList |
+| `/zh/devices` | 3487 | 1/7/0 | 2 | 6 | 0 | +Article、FAQPage、BreadcrumbList |
+| `/zh/troubleshooting` | 4787 | 1/8/0 | 1 | 7 | 0 | +Article、FAQPage、BreadcrumbList |
+
+英文页结构与中文页一一对应，`/en/box-faq` 同样 h2 = 0。
+
+**内部链接结构**：全站每个页面都通过主导航（5 条）+ 页脚（13 条）覆盖全部 16 条同语言路径，因此任意两页之间都可达；差别在正文内链——指南页有 4 条带描述性锚文本的相关内链，核心页基本没有。
+
+**标题与描述长度**：中文标题 19–59 字符、描述 54–130 字符；英文标题 44–75 字符、描述 136–317 字符。`/zh/lan-faq` 描述 54 字符偏短，`/en/enterprise-lan` 描述 317 字符会被截断。
+
+**页面体积**：HTML 43–88 KB，全静态预渲染，除教程页一张封面图外无图片资源，Core Web Vitals 风险低。
+
