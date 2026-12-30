@@ -713,6 +713,66 @@
         }
       ]
     },
+    "product": {
+      "eyebrow": "Companion hardware",
+      "title": "Easy management EM24 · 24-port easy management unit",
+      "subtitle": "A 1U rack-mount power management unit that powers on, reboots and monitors up to 24 PC farm nodes from a web console — the hardware companion to the temstream Enterprise LAN platform.",
+      "imageAlt": "Easy management EM24 24-port easy management unit rack-mount device",
+      "highlights": [
+        {
+          "title": "24 management ports",
+          "desc": "Connects to the power-button pins of up to 24 PC host nodes — no more walking up to each machine to press the power button."
+        },
+        {
+          "title": "Remote power / reset / status",
+          "desc": "Open the web console over the upstream LAN port to power on, reboot (including node power cycling) and check node status in one place."
+        },
+        {
+          "title": "Remote GPIO & local debug",
+          "desc": "Supports remote GPIO management, a local management port and serial debugging (USB TTY), so on-site troubleshooting doesn't require opening the chassis."
+        },
+        {
+          "title": "Standard 1U rack-mount",
+          "desc": "Ships with rack-mount screw holes and an SGC 1.0 reinforced case, ready to mount alongside your other equipment."
+        }
+      ],
+      "specsTitle": "Specifications",
+      "specs": [
+        {
+          "label": "Model",
+          "value": "Easy management EM24 (24-port easy management unit)"
+        },
+        {
+          "label": "Management ports",
+          "value": "24 management ports (to PC host nodes' power-button pins)"
+        },
+        {
+          "label": "Other ports",
+          "value": "1× upstream LAN, 1× USB, 1× HDMI debug port, USB TTY, status LED, power LED"
+        },
+        {
+          "label": "Management",
+          "value": "Built-in CPU; web remote console + local management port / serial debug"
+        },
+        {
+          "label": "Power",
+          "value": "3-pin AC inlet (100–240 V, 50–60 Hz)"
+        },
+        {
+          "label": "Chassis",
+          "value": "1U rack-mount (with rack-mount screw holes), SGC 1.0 reinforced case"
+        },
+        {
+          "label": "Dimensions / weight",
+          "value": "102 × 440 × 44 mm / 1.48 kg"
+        },
+        {
+          "label": "Operating environment",
+          "value": "Temperature 5°C to 35°C, humidity 8% to 90%"
+        }
+      ],
+      "note": "Hardware specifications are taken from the product datasheet. For a deployment plan paired with the temstream console, contact us via the link at the bottom of this page."
+    },
     "deploy": {
       "title": "Deployment and system components",
       "subtitle": "The management server, streaming server and client work together entirely inside the enterprise LAN.",

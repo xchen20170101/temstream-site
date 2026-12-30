@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -6,7 +7,7 @@ import { Breadcrumb } from '@/components/Breadcrumb';
 import { JsonLd } from '@/lib/jsonld';
 import { buildBreadcrumbListSchema, type Locale } from '@/lib/jsonld-schemas';
 import { ENTERPRISE_CONTACT_URL } from '@/lib/site-config';
-import { rawList } from '@/lib/i18n';
+import { rawList, rawObject } from '@/lib/i18n';
 
 /**
  * 企业局域网（Enterprise LAN）产品介绍页（双语）。
@@ -140,6 +141,19 @@ export default async function EnterpriseLanPage({
   const whyItems = rawList<Item>(t.raw('why.items'), 'enterpriseLan.why.items');
   const capabilityItems = rawList<Item>(t.raw('capabilities.items'), 'enterpriseLan.capabilities.items');
   const scenarioItems = rawList<Item>(t.raw('scenarios.items'), 'enterpriseLan.scenarios.items');
+
+  const product = rawObject<{
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    imageAlt: string;
+    highlights: Item[];
+    specsTitle: string;
+    specs: { label: string; value: string }[];
+    note: string;
+  }>(t.raw('product'), 'enterpriseLan.product');
+  const productHighlights = rawList<Item>(product.highlights, 'enterpriseLan.product.highlights');
+  const productSpecs = rawList<{ label: string; value: string }>(product.specs, 'enterpriseLan.product.specs');
 
   const deployRows = [
     {
@@ -279,6 +293,60 @@ export default async function EnterpriseLanPage({
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{item.desc}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      {/* ── 产品展示：EM24 24 口简易管理单元 ─────────────────────────────── */}
+      <section id="hardware" className="container-x py-14 sm:py-16">
+        <SectionHeading title={product.title} subtitle={product.subtitle} />
+        <div className="grid items-center gap-6 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-2xl border border-neon-green/20 bg-white/[0.02]">
+            <Image
+              src="/images/em24-product.webp"
+              alt={product.imageAlt}
+              width={1672}
+              height={941}
+              className="h-auto w-full"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+            />
+          </div>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-neon-green">
+              {product.eyebrow}
+            </p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {productHighlights.map((item) => (
+                <li
+                  key={item.title}
+                  className="rounded-xl border border-white/10 bg-white/[0.03] p-4"
+                >
+                  <h3 className="text-sm font-semibold text-white">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{item.desc}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-8">
+          <h3 className="text-lg font-semibold text-white">{product.specsTitle}</h3>
+          <div className="glass-card mt-4 overflow-hidden p-0">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <tbody className="divide-y divide-white/5 text-slate-300">
+                  {productSpecs.map((row) => (
+                    <tr key={row.label} className="align-top">
+                      <th scope="row" className="w-44 px-4 py-3 font-medium text-white">
+                        {row.label}
+                      </th>
+                      <td className="px-4 py-3">{row.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-slate-400">{product.note}</p>
         </div>
       </section>
 
