@@ -346,11 +346,11 @@
       },
       {
         "q": "Moonlight + Sunshine 和 Parsec、Steam Link 有什么区别？",
-        "a": "三者的定位不一样：\n\n1. Steam Link：绑定 Steam 生态，把 Steam 库串到其他设备上，配置最简单，但可调空间有限；\n2. Parsec：闭源商业方案，注册即用、易上手，免费版在画质 / 功能上有上限，流量经过它自己的服务；\n3. Moonlight + Sunshine：开源自托管，画质与码率上限更高（局域网可到 4K HDR / 120fps / 150 Mbps，延迟 < 30ms），串流只在你自己设备之间走，不依赖第三方服务器。代价是首次需要自己装服务端并做一次配置，广域网场景还要配 VPN 或 temstream 管理端。\n\n如果你看重零配置，Parsec / Steam Link 更省事；如果你想要高画质、低延迟并把数据握在自己手里，Moonlight + Sunshine 更合适。"
+        "a": "三者的定位不一样：\n\n1. Steam Link：绑定 Steam 生态，把 Steam 库串到其他设备上，配置最简单，但可调空间有限；\n2. Parsec：闭源商业方案，注册即用、易上手，免费版仅限个人非商业用途且不含多屏 / 4:4:4 色彩等增强功能（串流数据本身是设备间 P2P 直连）；\n3. Moonlight + Sunshine：开源自托管，画质与码率可调项更多（局域网可到 4K HDR / 120fps，码率滑块默认上限 150 Mbps、可解锁到 500 Mbps，延迟 < 30ms），串流只在你自己设备之间走，不依赖第三方账号或服务器。代价是首次需要自己装服务端并做一次配置，广域网场景还要配 VPN 或 temstream 管理端。\n\n如果你看重零配置，Parsec / Steam Link 更省事；如果你想要高画质、低延迟并把数据握在自己手里，Moonlight + Sunshine 更合适。"
       },
       {
         "q": "广域网（公网）串流需要多少带宽和延迟？",
-        "a": "没有统一数字，瓶颈通常在被串流电脑那一边的「上传带宽」：\n\n1. 码率参考：1080p 60fps 一般设 20–50 Mbps；4K 高帧率最高档可到 150 Mbps 左右；\n2. 因此家庭宽带的上行建议 50 Mbps 起步，想在广域网跑高画质建议 100 Mbps 以上；\n3. 延迟取决于两端物理距离和线路质量：同城 / 同省通常体验比较舒服，跨省、跨境或跨运营商时延迟会明显上升；\n4. 使用 Tailscale 或 temstream 管理端时，如果走了中继（DERP），延迟和带宽都会打折扣，能直连时体验最好。\n\n具体部署方式见「广域网」页面上的两种方案。"
+        "a": "没有统一数字，瓶颈通常在被串流电脑那一边的「上传带宽」：\n\n1. 码率参考：1080p 60fps 一般设 20–50 Mbps；4K 120fps 约 150–200 Mbps；\n2. 因此家庭宽带的上行建议比选定码率再高一些（至少留 1 Mbps 余量）：1080p 60fps 一般 30–50 Mbps 起步，想在广域网跑 4K 高画质建议 100 Mbps 以上；\n3. 延迟取决于两端物理距离和线路质量：同城 / 同省通常体验比较舒服，跨省、跨境或跨运营商时延迟会明显上升；\n4. 使用 Tailscale 或 temstream 管理端时，如果走了中继（DERP），延迟和带宽都会打折扣，能直连时体验最好。\n\n具体部署方式见「广域网」页面上的两种方案。"
       }
     ],
     "quickRef": {
@@ -831,7 +831,7 @@
     "seoTitle": "Moonlight + Sunshine vs Parsec vs Steam Link 对比 · temstream",
     "seoDescription": "对比 Moonlight + Sunshine、Parsec 与 Steam Link 三种串流方案：开源与自托管、画质码率上限、延迟、数据路径、跨平台支持与适用人群，帮你判断该选哪一个。",
     "leadTitle": "先给结论",
-    "lead": "要最高画质、最低延迟，并且希望串流只在自己设备之间走，选 Moonlight + Sunshine；想零配置、注册即用，选 Parsec；只在 Steam 上玩游戏、图省事，选 Steam Link。三者并不互斥，很多人是「Steam Link 入门，最后留在 Moonlight + Sunshine」。",
+    "lead": "要最高画质、最低延迟，并且不想依赖第三方账号与服务，选 Moonlight + Sunshine；想零配置、注册即用，选 Parsec；只在 Steam 上玩游戏、图省事，选 Steam Link。三者并不互斥，很多人是「Steam Link 入门，最后留在 Moonlight + Sunshine」。",
     "sections": [
       {
         "id": "overview",
@@ -847,19 +847,19 @@
             [
               "开源 / 许可",
               "开源（GPL），服务端与客户端都可自行部署",
-              "闭源商业服务，免费版在功能与画质上有上限",
+              "闭源商业服务；免费版仅限个人非商业用途，且不含多屏、4:4:4 色彩等增强功能",
               "闭源，绑定 Steam 账号与 Steam 库"
             ],
             [
               "数据怎么走",
               "局域网直连；广域网靠 VPN（如 Tailscale）或 temstream 管理端打通，不经过第三方串流服务器",
-              "通过 Parsec 的服务完成连接与流量协调，并非纯设备间直连",
+              "连接建立与 NAT 穿透由 Parsec 服务器协调，串流数据走两端设备间 P2P 直连（企业版可加自建中继）",
               "通过 Steam 的网络建立连接"
             ],
             [
               "画质 / 码率上限",
-              "可手动调到很高：局域网 4K HDR @ 120fps / 150 Mbps（千兆有线）",
-              "免费版有上限；更高画质和功能需要付费订阅",
+              "可手动调到很高：局域网 4K HDR @ 120fps；码率滑块默认上限 150 Mbps，可解锁到 500 Mbps（视客户端与设备解码能力）",
+              "免费版仅单显示器、无 4:4:4 色彩、无隐私模式等；多屏与增强色彩需订阅 Warp",
               "以 Steam 的预设档位为主，可调项较少"
             ],
             [
@@ -889,7 +889,7 @@
         "title": "Moonlight + Sunshine：画质与自主性最好",
         "paragraphs": [
           "Sunshine 装在游戏 PC 上做服务端，负责采集屏幕与音频，并调用硬件编码器（NVIDIA NVENC、AMD AMF、Intel QuickSync）实时压缩；Moonlight 装在你要玩游戏的设备上做客户端，负责解码显示，并把键鼠、手柄输入传回服务端。两端直接通信，没有第三方串流服务器中转。",
-          "画质、码率、分辨率、帧率、编码格式都可以自己调。局域网千兆有线可以拉到 4K HDR @ 120fps / 150 Mbps，端到端延迟典型在 30ms 以内。",
+          "画质、码率、分辨率、帧率、编码格式都可以自己调。局域网千兆有线可以拉到 4K HDR @ 120fps；码率滑块默认上限 150 Mbps，开启「解锁码率上限」后可提到 500 Mbps（以客户端版本与设备解码能力为准），端到端延迟典型在 30ms 以内。",
           "代价是首次配置：装 Sunshine、设置访问密码（局域网），或在服务端注册账号并连到管理端（广域网）。广域网还需要 Tailscale 之类的 VPN 或 temstream 管理端把两端打通，但全程不需要在路由器上做端口映射，也不暴露 Sunshine 端口。"
         ],
         "bullets": [
@@ -900,11 +900,11 @@
       },
       {
         "id": "parsec",
-        "title": "Parsec：零配置，但免费版有上限",
+        "title": "Parsec：零配置，但免费版有功能与授权限制",
         "paragraphs": [
           "Parsec 是闭源商业方案，最大的优势是省事：两台设备装好客户端、注册账号就能连，不需要自己维护服务端，也不需要懂网络配置。",
-          "它更适合远程办公、远程控制另一台电脑、双人协作这类场景。游戏方面，免费版在画质、码率和功能上有上限，想要更高规格需要订阅付费。",
-          "另外要清楚一点：Parsec 通过自己的服务完成连接与流量协调，串流并非完全在你自己设备之间闭环；对数据路径敏感的场景要先评估。"
+          "它更适合远程办公、远程控制另一台电脑、双人协作这类场景。游戏方面，免费版限制主要在功能与授权：只支持单显示器、没有 4:4:4 色彩、隐私模式和 Wacom 手写笔支持，且仅限个人非商业用途；多屏、4:4:4 色彩等需要订阅 Warp，商用需要 Teams / Enterprise。",
+          "另外要清楚一点：Parsec 的服务器只参与账号认证、连接建立与 NAT 穿透协调（信令 / STUN），音视频与输入数据在两端设备之间 P2P 直连，不经过 Parsec 的基础设施；只有企业版可选配自建的高性能中继服务器。"
         ],
         "note": "Parsec 的免费版限制与付费档位会调整，请以其官网当前说明为准。"
       },
@@ -932,7 +932,7 @@
         "id": "switch",
         "title": "从别的方案换过来麻烦吗？",
         "paragraphs": [
-          "不麻烦。服务端 Sunshine 是一次性安装，客户端 Moonlight 填好 IP 与密码、或登录账号后就能看到主机。已有的 Steam 游戏、手柄和显示器都能继续用，改变的只是连接方式——从经过第三方服务，变成你自己的设备之间直连。按本站的 4 步教程，十分钟左右能跑通。"
+          "不麻烦。服务端 Sunshine 是一次性安装，客户端 Moonlight 填好 IP 与访问密码（本站客户端的局域网直连方式；上游原版 Moonlight 为 PIN 配对）、或登录账号后就能看到主机。已有的 Steam 游戏、手柄和显示器都能继续用，改变的只是连接方式——从依赖第三方账号与服务，变成你自己的设备之间直连。按本站的 4 步教程，十分钟左右能跑通。"
         ]
       }
     ],
@@ -948,11 +948,11 @@
       },
       {
         "q": "Parsec 免费版够用吗？",
-        "a": "轻度使用（远程办公、偶尔串流）通常够用；但免费版在画质、码率、功能上有上限，具体限制会调整，以 Parsec 官网为准。\n\n如果你追求局域网 4K HDR / 120fps、希望码率自己拉满，或者不想让流量经过第三方服务，Moonlight + Sunshine 更合适。"
+        "a": "轻度使用（远程办公、偶尔串流）通常够用；但免费版只支持单显示器、没有 4:4:4 色彩 / 隐私模式 / Wacom 支持，且仅限个人非商业用途，具体限制会调整，以 Parsec 官网为准。\n\n如果你追求局域网 4K HDR / 120fps、希望码率自己拉满，或者不想依赖第三方账号与服务，Moonlight + Sunshine 更合适。"
       },
       {
         "q": "三者都能跨平台吗？",
-        "a": "覆盖面都不窄，但侧重点不同：Moonlight 客户端覆盖 Windows、macOS、Linux、Android、iOS、tvOS、ChromeOS、Steam Link、树莓派等；Sunshine 服务端以 Windows 为主，本站下载页提供的也是 Windows 安装包，其余平台以 Sunshine 官方发布为准。Parsec 与 Steam Link 的支持平台以各自官方文档为准，详见「设备兼容」页。"
+        "a": "覆盖面都不窄，但侧重点不同：Moonlight 客户端覆盖 Windows、macOS、Linux、Android、iOS、tvOS、ChromeOS、Steam Link、树莓派等；Sunshine 服务端支持 Windows、Linux、FreeBSD 与 macOS，其中 Windows 支持最完善、Linux / FreeBSD 完整可用、macOS 仍为实验性支持（手柄支持有限）；本站下载页提供的是 Windows 安装包，其余平台以 Sunshine 官方发布为准。Parsec 与 Steam Link 的支持平台以各自官方文档为准，详见「设备兼容」页。"
       },
       {
         "q": "选错了还能换吗？",
@@ -1011,9 +1011,9 @@
     "title": "串流需要多少带宽？延迟和硬件要求一次讲清",
     "subtitle": "按分辨率和帧率给出码率参考档位，说明广域网需要多少上行带宽，以及主机、路由器和显示端的硬件门槛。",
     "seoTitle": "游戏串流需要多少带宽？延迟与硬件要求指南 · temstream",
-    "seoDescription": "Moonlight + Sunshine 串流码率参考：1080p 60fps 20–50 Mbps，4K 高帧率最高约 150 Mbps；广域网上行 50 Mbps 起步、100 Mbps 以上更稳。含延迟来源、主机硬件编码与网络建议。",
+    "seoDescription": "Moonlight + Sunshine 串流码率参考：1080p 60fps 20–50 Mbps，4K 120fps 约 150–200 Mbps；广域网上行 30–50 Mbps 起步、100 Mbps 以上更稳。含延迟来源、主机硬件编码与网络建议。",
     "leadTitle": "先给结论",
-    "lead": "局域网 1080p 60fps 一般需要 20–50 Mbps，4K 高帧率可以到 150 Mbps 左右；广域网的瓶颈在游戏 PC 那一边的上行带宽，建议 50 Mbps 起步，想跑高画质准备 100 Mbps 以上。延迟由「编码 + 传输 + 解码 + 显示」共同决定，千兆有线局域网下典型在 30ms 以内。",
+    "lead": "局域网 1080p 60fps 一般需要 20–50 Mbps，4K 120fps 约 150–200 Mbps；广域网的瓶颈在游戏 PC 那一边的上行带宽，建议上行比选定码率高一些，1080p 60fps 30–50 Mbps 起步，想跑高画质准备 100 Mbps 以上。延迟由「编码 + 传输 + 解码 + 显示」共同决定，千兆有线局域网下 1080p 60fps 典型在十几毫秒量级、30ms 以内，4K 高帧率档位更接近 30ms。",
     "sections": [
       {
         "id": "bitrate",
@@ -1062,7 +1062,7 @@
         "title": "广域网（外网）需要多少带宽？",
         "paragraphs": [
           "广域网串流时，数据从游戏 PC 上传到客户端设备，真正决定上限的是游戏 PC 那一边的上行带宽——而多数家庭宽带只标称下行，上行往往小得多。",
-          "参考建议：1080p 60fps 至少准备 50 Mbps 上行；想跑 1440p 或 4K 高画质，建议 100 Mbps 以上。"
+          "参考建议：上行至少要比你选的码率高一些（留 1 Mbps 以上余量，Moonlight 官方也是这么建议的）。按 1080p 60fps 20–50 Mbps 的码率，上行 30–50 Mbps 起步即可；想跑 1440p 或 4K 高画质，建议 100 Mbps 以上。"
         ],
         "bullets": [
           "先测游戏 PC 所在网络的真实上行，测速软件的数字通常比标称值低一截。",
@@ -1076,7 +1076,7 @@
         "id": "latency",
         "title": "延迟由什么决定？",
         "paragraphs": [
-          "端到端延迟 = 主机采集与编码 + 网络传输 + 客户端解码与显示。千兆有线局域网下，Moonlight + Sunshine 的端到端延迟典型在 30ms 以内。把延迟拖高的常见因素有："
+          "端到端延迟 = 主机采集与编码 + 网络传输 + 客户端解码与显示。千兆有线局域网下，Moonlight + Sunshine 的 1080p 60fps 档位通常在十几毫秒量级、总体在 30ms 以内；4K 高帧率（如 4K 120fps HDR）档位更接近 30ms 甚至略高，取决于主机编码能力、客户端解码与显示端。把延迟拖高的常见因素有："
         ],
         "bullets": [
           "游戏 PC 走 Wi-Fi 或百兆网口，而不是千兆有线。",
@@ -1092,7 +1092,7 @@
         "id": "hardware",
         "title": "主机、路由器和显示端：硬件要求",
         "paragraphs": [
-          "串流本身不吃显卡算力，Sunshine 会优先调用硬件编码器（NVIDIA NVENC、AMD AMF、Intel QuickSync），近几年的独显或带核显的 CPU 都能以很低的开销完成 1080p / 4K 编码。真正吃配置的是你要串流的游戏本身。"
+          "串流本身不吃显卡算力，Sunshine 会优先调用硬件编码器（Windows 下为 NVIDIA NVENC、AMD AMF、Intel QuickSync；Linux / FreeBSD 下为 NVENC 与 VAAPI；macOS 走 Video Toolbox），也可以用 libx264 软件编码兜底，近几年的独显或带核显的 CPU 都能以很低的开销完成 1080p / 4K 编码。真正吃配置的是你要串流的游戏本身。"
         ],
         "table": {
           "head": [
@@ -1148,7 +1148,7 @@
       },
       {
         "q": "4K 120fps 需要什么显卡？",
-        "a": "需要显卡支持硬件编码，并且主机有足够性能把游戏跑到目标帧率。Sunshine 依赖 NVIDIA NVENC、AMD AMF 或 Intel QuickSync 做编码，近几年的中高端独显都可以；真正决定能不能跑 4K 120fps 的，是 GPU 的游戏性能与显示设备是否支持 120Hz。\n\n如果游戏本身只能跑到 60fps，把串流设成 4K 120fps 收益不大，反而浪费码率。具体支持的显卡列表以 Sunshine 官方文档为准。"
+        "a": "需要显卡支持硬件编码，并且主机有足够性能把游戏跑到目标帧率。Sunshine 在 Windows 下用 NVIDIA NVENC、AMD AMF 或 Intel QuickSync 做编码，Linux 下用 NVENC 或 VAAPI，macOS 用 Video Toolbox；近几年的中高端独显都可以；真正决定能不能跑 4K 120fps 的，是 GPU 的游戏性能与显示设备是否支持 120Hz。\n\n如果游戏本身只能跑到 60fps，把串流设成 4K 120fps 收益不大，反而浪费码率。具体支持的显卡列表以 Sunshine 官方文档为准。"
       },
       {
         "q": "带宽不够时，调低分辨率还是调低码率？",
@@ -1203,7 +1203,7 @@
     "seoTitle": "Moonlight 支持哪些设备？跨平台兼容与连接建议 · temstream",
     "seoDescription": "Moonlight 客户端支持 Windows、macOS、Linux、Android、iOS、iPadOS、Apple TV、ChromeOS、Steam Link、树莓派等；Sunshine 服务端跑在游戏 PC 上。按设备看支持情况、推荐网络与注意事项。",
     "leadTitle": "先给结论",
-    "lead": "要玩游戏的设备装 Moonlight（客户端），跑游戏的 PC 装 Sunshine（服务端）。Moonlight 客户端覆盖 Windows、macOS、Linux、Android、iOS / iPadOS、Apple TV、ChromeOS、Steam Link 与树莓派等；Sunshine 服务端的主流平台是 Windows，本站下载页提供的也是 Windows 服务端与 Windows / Android 客户端。",
+    "lead": "要玩游戏的设备装 Moonlight（客户端），跑游戏的 PC 装 Sunshine（服务端）。Moonlight 客户端覆盖 Windows、macOS、Linux、Android、iOS / iPadOS、Apple TV、ChromeOS、Steam Link 与树莓派等；Sunshine 服务端支持 Windows、Linux、FreeBSD 与 macOS（实验性），本站下载页提供的是 Windows 服务端与 Windows / Android 客户端。",
     "sections": [
       {
         "id": "roles",
