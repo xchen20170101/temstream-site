@@ -83,7 +83,7 @@ export const SITE_SAME_AS = [
  * - 教程与 FAQ 页面上展示的「最后更新」
  * 页面内容有实质改动时手动更新这里。
  */
-export const CONTENT_UPDATED = '2026-12-29';
+export const CONTENT_UPDATED = '2026-12-31';
 
 /**
  * Single source of truth for the locales the site ships, plus the
@@ -125,6 +125,8 @@ export const SITE_PAGES = [
   '/performance',
   '/devices',
   '/troubleshooting',
+  // 关于页（E-E-A-T 信任页）：站点定位、维护原则、发布仓库与联系方式
+  '/about',
 ] as const;
 
 export type SitePath = (typeof SITE_PAGES)[number];

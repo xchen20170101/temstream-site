@@ -145,7 +145,8 @@ export type CrumbSection =
   | 'compare'
   | 'performance'
   | 'devices'
-  | 'troubleshooting';
+  | 'troubleshooting'
+  | 'about';
 
 /**
  * Short breadcrumb label for a top-level section. The full `title`
@@ -177,6 +178,8 @@ export function sectionCrumbLabel(
       return zh ? '设备兼容' : 'Devices';
     case 'troubleshooting':
       return zh ? '故障排查' : 'Troubleshooting';
+    case 'about':
+      return zh ? '关于本站' : 'About';
     case 'lan':
     default:
       return zh ? '个人局域网' : 'Personal LAN';
@@ -225,6 +228,7 @@ const SECTION_PATH: Record<CrumbSection, string> = {
   performance: '/performance',
   devices: '/devices',
   troubleshooting: '/troubleshooting',
+  about: '/about',
 };
 
 /** Locale-free pathname of a leaf page under `section`. */

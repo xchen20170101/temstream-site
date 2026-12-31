@@ -265,6 +265,42 @@ export function buildSoftwareApplicationSchema(
   };
 }
 
+/* ─── AboutPage ─────────────────────────────────────────────────────────── */
+
+export interface AboutPageSchemaInput {
+  locale: Locale;
+  /** Locale-free pathname, expected to be `/about`. */
+  path: string;
+  name: string;
+  description: string;
+}
+
+/**
+ * Build an `AboutPage` JSON-LD payload for `/about`.
+ *
+ * `mainEntity` references the site-wide `Organization` by `@id` (instead
+ * of duplicating it) and `isPartOf` references the per-locale `WebSite`,
+ * so the About page is clearly a page *about* the same entity the rest of
+ * the site already describes. `dateModified` shares `CONTENT_UPDATED`
+ * with the visible "last updated" line and the sitemap `lastmod`.
+ */
+export function buildAboutPageSchema(input: AboutPageSchemaInput): Thing {
+  const { locale, path, name, description } = input;
+  const url = `${SITE_URL}/${locale}${path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${url}#about`,
+    inLanguage: locale,
+    name,
+    description,
+    url,
+    dateModified: CONTENT_UPDATED,
+    isPartOf: { '@id': `${SITE_URL}/${locale}#website` },
+    mainEntity: { '@id': `${SITE_URL}#organization` },
+  };
+}
+
 /* ─── Organization ───────────────────────────────────────────────────────── */
 
 /**

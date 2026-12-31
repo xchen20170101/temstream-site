@@ -99,6 +99,11 @@ const PAGES: PageEntry[] = [
     zh: '故障排查：连不上、黑屏、卡顿、没声音与设备离线的逐项检查',
     en: 'Troubleshooting: connection failures, black screen, stutter, no audio and offline devices',
   },
+  {
+    path: '/about',
+    zh: '关于本站：站点定位、内容维护原则、发布仓库与联系方式',
+    en: 'About: what this site is, how content is verified, release repositories and contact channels',
+  },
 ];
 
 function renderLinks(locale: 'zh' | 'en'): string {

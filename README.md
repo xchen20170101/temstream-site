@@ -41,6 +41,7 @@ temstream-site/
 │  │  ├─ performance/page.tsx    # 长尾指南：带宽、延迟与硬件要求
 │  │  ├─ devices/page.tsx        # 长尾指南：设备兼容与连接建议
 │  │  ├─ troubleshooting/page.tsx # 长尾指南：故障排查（连不上 / 黑屏 / 卡顿 / 没声音）
+│  │  ├─ about/page.tsx          # 关于本站（E-E-A-T 信任页：定位、维护原则、发布仓库与联系方式）
 │  │  ├─ layout.tsx              # 语言布局（<html>/<body>、Navbar/Footer、全局 JSON-LD）
 │  │  ├─ not-found.tsx           # 语言内 404（由 [...rest] 捕获未知路径后触发）
 │  │  └─ error.tsx               # 语言内错误边界
@@ -82,7 +83,7 @@ pnpm dev        # http://localhost:3000 → 308 到 /zh
 pnpm build              # 生产构建（需可访问上游 release 以解析下载体积；失败时省略体积）
 pnpm start              # 本地跑生产服务
 pnpm lint               # ESLint 9（flat config，next/core-web-vitals + next/typescript）
-pnpm validate:jsonld    # 校验 .next 构建产物中 16 页 × 2 语言的 JSON-LD
+pnpm validate:jsonld    # 校验 .next 构建产物中 17 页 × 2 语言的 JSON-LD
 ```
 
 ## ☁️ 部署到 Vercel

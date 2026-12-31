@@ -553,7 +553,8 @@
       "compare": "方案对比",
       "performance": "带宽与硬件",
       "devices": "设备兼容",
-      "troubleshooting": "故障排查"
+      "troubleshooting": "故障排查",
+      "about": "关于本站"
     }
   },
   "notFound": {
@@ -1631,5 +1632,201 @@
         "note": "核实 Moonlight 连接失败与黑屏问题的官方说明。"
       }
     ]
+  },
+  "aboutPage": {
+    "seoTitle": "关于 temstream · Moonlight + Sunshine 中文指南",
+    "seoDescription": "temstream 是非官方的 Moonlight + Sunshine 中文指南站：介绍站点定位、内容维护原则、发布仓库与联系方式。",
+    "eyebrow": "关于本站",
+    "title": "关于 temstream",
+    "subtitle": "一个非官方的 Moonlight + Sunshine 中文指南站：把开源、低延迟、自托管的游戏串流方案讲清楚，并把可核验的下载、教程与排错资料放在一起。",
+    "chips": [
+      "非官方社区项目",
+      "简体中文 / English",
+      "开源软件下载免费"
+    ],
+    "leadTitle": "先给结论",
+    "lead": "temstream 是一个由独立开发者维护的非官方中文站点，围绕 Moonlight（客户端）与 Sunshine（服务端）两套开源软件，提供广域网与个人局域网串流的中文教程、下载入口、常见问题与排错指南，并提供面向企业的集中管理平台与预装盒子硬件。本站与 NVIDIA、LizardByte、Moonlight 官方团队没有隶属关系；指南与开源软件下载免费，站内唯一付费项是预装盒子硬件。",
+    "boundaries": {
+      "title": "我们做什么，不做什么",
+      "subtitle": "先把边界说清楚，比堆一堆形容词更有用。",
+      "doTitle": "我们做什么",
+      "doItems": [
+        "写能照着做的中文教程：Windows 服务端与 Windows / Android 客户端的安装、配对和首次串流。",
+        "把下载入口放在一个可核验的地方：客户端与服务端安装包基于开源软件编译而来，发布在本站 GitHub 仓库并提供 Gitee 镜像，体积按 release 元数据解析，查不到就不显示。",
+        "用长尾指南回答真问题：方案对比、带宽与硬件、设备兼容、故障排查，先给结论，再列一手来源。",
+        "在开源方案之外，补上集中管理与企业部署：企业局域网平台与预装 Moonlight 盒子（含 USBIP / Samba）。"
+      ],
+      "dontTitle": "我们不做什么",
+      "dontItems": [
+        "不做官方：本站不是 Moonlight / Sunshine 官方站，也不代表 NVIDIA、LizardByte 或 Moonlight 团队。",
+        "不改开源协议：Moonlight 与 Sunshine 遵循各自的 GPLv3 协议，文中提及的商标归各自所有者。",
+        "不卖指南：没有会员、订阅或隐藏收费；站内唯一付费项是预装盒子硬件。",
+        "不承诺万能：兼容性以设备页列出的平台与上游官方文档为准，不保证所有设备与网络组合开箱即用。"
+      ]
+    },
+    "principles": {
+      "title": "内容怎么维护",
+      "subtitle": "四个可以逐条核对的维护原则。",
+      "items": [
+        {
+          "title": "一手来源优先",
+          "desc": "关键结论对照上游 Release、官方文档与官方定价页；指南页末尾列出可点击的来源链接。"
+        },
+        {
+          "title": "日期只有一处",
+          "desc": "页面「最后更新」、sitemap lastmod 与 JSON-LD dateModified 共用同一个日期常量，不会互相打架。"
+        },
+        {
+          "title": "不写无法核验的数字",
+          "desc": "下载体积来自 release 元数据；不编造评分、用户量或测试数据。"
+        },
+        {
+          "title": "欢迎纠错",
+          "desc": "发现错误请到 Gitee 仓库提 Issue，附上页面链接与截图，核实后修正并更新日期。"
+        }
+      ]
+    },
+    "map": {
+      "title": "从这里开始",
+      "subtitle": "按你手上的场景挑一个入口。",
+      "groups": [
+        {
+          "tone": "wan",
+          "title": "广域网串流",
+          "desc": "人在外面，想连回家里的电脑：用 Tailscale VPN 或 temstream 管理端，不需要公网 IP。",
+          "links": [
+            {
+              "href": "/wan",
+              "label": "概览"
+            },
+            {
+              "href": "/download",
+              "label": "下载"
+            },
+            {
+              "href": "/tutorial",
+              "label": "教程"
+            },
+            {
+              "href": "/faq",
+              "label": "常见问题"
+            }
+          ]
+        },
+        {
+          "tone": "lan",
+          "title": "个人局域网",
+          "desc": "同一路由器下直连：Sunshine + Moonlight，免管理端、免公网暴露。",
+          "links": [
+            {
+              "href": "/lan",
+              "label": "概览"
+            },
+            {
+              "href": "/lan-download",
+              "label": "下载"
+            },
+            {
+              "href": "/lan-tutorial",
+              "label": "教程"
+            },
+            {
+              "href": "/lan-faq",
+              "label": "常见问题"
+            }
+          ]
+        },
+        {
+          "tone": "guides",
+          "title": "指南",
+          "desc": "把选择讲清楚：方案对比、带宽与硬件、设备兼容与故障排查。",
+          "links": [
+            {
+              "href": "/compare",
+              "label": "方案对比"
+            },
+            {
+              "href": "/performance",
+              "label": "带宽与硬件"
+            },
+            {
+              "href": "/devices",
+              "label": "设备兼容"
+            },
+            {
+              "href": "/troubleshooting",
+              "label": "故障排查"
+            }
+          ]
+        },
+        {
+          "tone": "enterprise",
+          "title": "企业方案与硬件",
+          "desc": "需要统一纳管或开箱即用的终端：企业局域网平台与预装盒子。",
+          "links": [
+            {
+              "href": "/enterprise-lan",
+              "label": "企业局域网"
+            },
+            {
+              "href": "/box",
+              "label": "预装盒子"
+            },
+            {
+              "href": "/box-faq",
+              "label": "盒子常见问题"
+            }
+          ]
+        }
+      ]
+    },
+    "facts": {
+      "title": "站点信息",
+      "subtitle": "一表看清本站是谁、在哪发布、怎么联系。",
+      "labels": {
+        "name": "站点名称",
+        "type": "站点性质",
+        "maintainer": "维护者",
+        "languages": "语言",
+        "releases": "代码与发布",
+        "feedback": "问题反馈",
+        "updated": "内容更新",
+        "license": "许可"
+      },
+      "values": {
+        "type": "非官方中文指南站（社区项目）",
+        "maintainer": "独立开发者",
+        "languages": "简体中文 · English",
+        "githubRepo": "GitHub 仓库",
+        "giteeRepo": "Gitee 镜像",
+        "license": "本站代码 MIT；Moonlight 与 Sunshine 遵循各自 GPLv3 协议。"
+      }
+    },
+    "faq": {
+      "title": "常见疑问",
+      "subtitle": "决定要不要信一个指南站之前，先回答这三件事。",
+      "items": [
+        {
+          "q": "temstream 是 Moonlight 或 Sunshine 的官方项目吗？",
+          "a": "不是。本站是独立的非官方中文指南站，与 NVIDIA、LizardByte、Moonlight 官方团队没有隶属关系；Moonlight 与 Sunshine 是各自社区维护的开源项目。"
+        },
+        {
+          "q": "站内的下载包和教程内容从哪里来？",
+          "a": "客户端与服务端安装包基于 Moonlight 与 Sunshine 开源软件编译而来，发布在本站的 GitHub / Gitee Release 仓库，文件体积按 release 元数据解析。教程、指南与排错步骤依据官方文档与公开资料整理，页面末尾列出一手来源。"
+        },
+        {
+          "q": "发现内容错误或有合作需求，怎么联系？",
+          "a": "内容纠错请到 Gitee 仓库提交 Issue，附上页面链接与截图；企业演示或部署方案请通过官网咨询；预装盒子购买入口在预装盒子页面。"
+        }
+      ]
+    },
+    "cta": {
+      "title": "有问题、发现错误，或者需要企业方案？",
+      "desc": "内容纠错走仓库 Issue，企业演示与部署方案走官网咨询。",
+      "primary": "企业方案咨询",
+      "ghost": "在 Gitee 提 Issue",
+      "hint": "采购预装盒子？前往",
+      "hintLink": "预装盒子页面"
+    }
   }
 }

@@ -52,6 +52,7 @@ export async function Footer({ locale }: { locale: string }) {
         { href: `/${locale}/enterprise-lan`, label: t('links.enterprise') },
         { href: `/${locale}/box`, label: t('links.box') },
         { href: `/${locale}/box-faq`, label: t('links.boxFaq') },
+        { href: `/${locale}/about`, label: t('links.about') },
       ],
     },
   ];

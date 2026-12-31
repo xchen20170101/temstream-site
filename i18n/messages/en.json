@@ -551,7 +551,8 @@
       "compare": "Compare options",
       "performance": "Bandwidth & hardware",
       "devices": "Device support",
-      "troubleshooting": "Troubleshooting"
+      "troubleshooting": "Troubleshooting",
+      "about": "About this site"
     }
   },
   "notFound": {
@@ -1629,5 +1630,201 @@
         "note": "Verifies official guidance on Moonlight connection failures and black screens."
       }
     ]
+  },
+  "aboutPage": {
+    "seoTitle": "About temstream · Moonlight + Sunshine Guide",
+    "seoDescription": "temstream is an unofficial Chinese guide to Moonlight and Sunshine: who runs it, how content is verified, where to report issues and how to get in touch.",
+    "eyebrow": "About this site",
+    "title": "About temstream",
+    "subtitle": "An unofficial Chinese-language guide to Moonlight + Sunshine — explaining open-source, low-latency, self-hosted game streaming, with verifiable downloads, tutorials and troubleshooting in one place.",
+    "chips": [
+      "Unofficial community project",
+      "Chinese / English",
+      "Free open-source downloads"
+    ],
+    "leadTitle": "In short",
+    "lead": "temstream is an unofficial Chinese-language site maintained by an independent developer. It covers two open-source projects — Moonlight (client) and Sunshine (server) — with WAN and personal-LAN tutorials, downloads, FAQs and troubleshooting, plus an enterprise management platform and a pre-loaded box. It is not affiliated with NVIDIA, LizardByte or the Moonlight team. Guides and open-source downloads are free; the only paid item on the site is the pre-loaded box hardware.",
+    "boundaries": {
+      "title": "What we do — and what we don't",
+      "subtitle": "Clear boundaries are more useful than a wall of adjectives.",
+      "doTitle": "What we do",
+      "doItems": [
+        "Write Chinese tutorials you can actually follow: install, pair and start your first stream on a Windows server and Windows / Android clients.",
+        "Keep downloads in one verifiable place: client and server installers are compiled from the open-source code and published in this site's GitHub release repository, with a Gitee mirror; sizes are parsed from release metadata — omitted when unavailable.",
+        "Answer real questions with long-tail guides — comparisons, bandwidth and hardware, device support, troubleshooting — conclusion first, primary sources at the end.",
+        "Go beyond the open-source setup with an enterprise LAN platform and a pre-loaded Moonlight box (USBIP and Samba built in)."
+      ],
+      "dontTitle": "What we don't do",
+      "dontItems": [
+        "We are not official: this is not Moonlight's or Sunshine's official site, and we do not represent NVIDIA, LizardByte or the Moonlight team.",
+        "We don't change licenses: Moonlight and Sunshine stay under their respective GPLv3 licenses, and trademarks belong to their owners.",
+        "We don't sell guides: no memberships, subscriptions or hidden fees. The pre-loaded box hardware is the only paid item on the site.",
+        "We don't promise magic: compatibility follows the devices page and upstream documentation — not every device and network combination works out of the box."
+      ]
+    },
+    "principles": {
+      "title": "How this site is maintained",
+      "subtitle": "Four rules you can check one by one.",
+      "items": [
+        {
+          "title": "Primary sources first",
+          "desc": "Key claims are checked against upstream releases, official documentation and official pricing pages; guides list clickable sources at the end."
+        },
+        {
+          "title": "One date, everywhere",
+          "desc": "The visible last-updated line, sitemap lastmod and JSON-LD dateModified all read the same date constant, so they never disagree."
+        },
+        {
+          "title": "No unverifiable numbers",
+          "desc": "Download sizes come from release metadata; we never invent ratings, user counts or benchmark figures."
+        },
+        {
+          "title": "Corrections welcome",
+          "desc": "Found a mistake? Open an issue on GitHub with the page link and a screenshot. We fix it and bump the date once verified."
+        }
+      ]
+    },
+    "map": {
+      "title": "Start here",
+      "subtitle": "Pick the entry point that matches your setup.",
+      "groups": [
+        {
+          "tone": "wan",
+          "title": "WAN streaming",
+          "desc": "Play from outside your home: Tailscale VPN or the temstream portal, no public IP or port forwarding needed.",
+          "links": [
+            {
+              "href": "/wan",
+              "label": "Overview"
+            },
+            {
+              "href": "/download",
+              "label": "Download"
+            },
+            {
+              "href": "/tutorial",
+              "label": "Tutorial"
+            },
+            {
+              "href": "/faq",
+              "label": "FAQ"
+            }
+          ]
+        },
+        {
+          "tone": "lan",
+          "title": "Personal LAN",
+          "desc": "Direct connection on the same network: Sunshine + Moonlight, no portal, no public exposure.",
+          "links": [
+            {
+              "href": "/lan",
+              "label": "Overview"
+            },
+            {
+              "href": "/lan-download",
+              "label": "Download"
+            },
+            {
+              "href": "/lan-tutorial",
+              "label": "Tutorial"
+            },
+            {
+              "href": "/lan-faq",
+              "label": "FAQ"
+            }
+          ]
+        },
+        {
+          "tone": "guides",
+          "title": "Guides",
+          "desc": "Understand the trade-offs: comparisons, bandwidth and hardware, device support and troubleshooting.",
+          "links": [
+            {
+              "href": "/compare",
+              "label": "Comparison"
+            },
+            {
+              "href": "/performance",
+              "label": "Bandwidth & hardware"
+            },
+            {
+              "href": "/devices",
+              "label": "Devices"
+            },
+            {
+              "href": "/troubleshooting",
+              "label": "Troubleshooting"
+            }
+          ]
+        },
+        {
+          "tone": "enterprise",
+          "title": "Enterprise & hardware",
+          "desc": "For centralised management or a ready-to-use client: the enterprise LAN platform and the pre-loaded box.",
+          "links": [
+            {
+              "href": "/enterprise-lan",
+              "label": "Enterprise LAN"
+            },
+            {
+              "href": "/box",
+              "label": "Pre-loaded box"
+            },
+            {
+              "href": "/box-faq",
+              "label": "Box FAQ"
+            }
+          ]
+        }
+      ]
+    },
+    "facts": {
+      "title": "Site facts",
+      "subtitle": "The short version, in one table.",
+      "labels": {
+        "name": "Site name",
+        "type": "Site type",
+        "maintainer": "Maintainer",
+        "languages": "Languages",
+        "releases": "Code & releases",
+        "feedback": "Feedback",
+        "updated": "Content updated",
+        "license": "Licenses"
+      },
+      "values": {
+        "type": "Unofficial Chinese-language guide (community project)",
+        "maintainer": "Independent developer",
+        "languages": "Simplified Chinese · English",
+        "githubRepo": "GitHub repository",
+        "giteeRepo": "Gitee mirror",
+        "license": "Site code MIT; Moonlight and Sunshine under their respective GPLv3 licenses."
+      }
+    },
+    "faq": {
+      "title": "Common questions",
+      "subtitle": "Three things people ask before trusting a guide site.",
+      "items": [
+        {
+          "q": "Is temstream an official Moonlight or Sunshine project?",
+          "a": "No. This is an independent, unofficial Chinese-language guide site with no affiliation to NVIDIA, LizardByte or the Moonlight team. Moonlight and Sunshine are open-source projects maintained by their own communities."
+        },
+        {
+          "q": "Where do the downloads and tutorials come from?",
+          "a": "Client and server installers are compiled from the open-source Moonlight and Sunshine code and published in this site's GitHub and Gitee release repositories; file sizes are parsed from release metadata. Tutorials, guides and troubleshooting steps are compiled from official documentation and public sources, with primary sources listed at the end."
+        },
+        {
+          "q": "How do I report an error or get in touch?",
+          "a": "For content corrections, open an issue on GitHub with the page link and a screenshot. For enterprise demos or deployment plans, use the official website. The pre-loaded box can be purchased from its page."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Questions, corrections, or an enterprise rollout?",
+      "desc": "Use repository issues for content corrections, and the official website for enterprise demos and deployment.",
+      "primary": "Enterprise enquiries",
+      "ghost": "Open a GitHub issue",
+      "hint": "Looking for the pre-loaded box?",
+      "hintLink": "Visit the box page"
+    }
   }
 }

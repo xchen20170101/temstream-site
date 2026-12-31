@@ -42,6 +42,7 @@ const PAGES = [
   'performance',
   'devices',
   'troubleshooting',
+  'about',
 ];
 
 const SCRIPT_RE =
@@ -136,6 +137,7 @@ function validate(locale, page, idx, payload) {
       'SoftwareApplication',
       'WebSite',
       'Article',
+      'AboutPage',
     ];
     if (requiresInLanguage.includes(t)) {
       if (node.inLanguage !== locale) {
@@ -235,6 +237,24 @@ function validate(locale, page, idx, payload) {
       }
       if (node.aggregateRating) {
         warn.push(`${tag} SoftwareApplication has aggregateRating — review whether it's a real user rating source before keeping it`);
+      }
+    } else if (t === 'AboutPage') {
+      // `/about` is the E-E-A-T trust page: it references the global
+      // Organization rather than repeating it, and carries a real
+      // dateModified (CONTENT_UPDATED) plus name/description.
+      for (const k of ['name', 'description']) {
+        if (typeof node[k] !== 'string' || node[k].length === 0) {
+          fail.push(`${tag} AboutPage missing or empty field: ${k}`);
+        }
+      }
+      if (typeof node.dateModified !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(node.dateModified)) {
+        fail.push(`${tag} AboutPage dateModified missing or not YYYY-MM-DD: ${node.dateModified}`);
+      }
+      if (!node.mainEntity || typeof node.mainEntity['@id'] !== 'string') {
+        fail.push(`${tag} AboutPage mainEntity must reference an @id`);
+      }
+      if (!node.isPartOf || typeof node.isPartOf['@id'] !== 'string') {
+        fail.push(`${tag} AboutPage isPartOf must reference an @id`);
       }
     } else if (t === 'Organization') {
       // Site identity. `@id` is how the knowledge graph dedupes, so
