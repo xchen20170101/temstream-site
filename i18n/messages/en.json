@@ -1248,8 +1248,8 @@
             ],
             [
               "iPhone / iPad",
-              "Officially supported (App Store)",
-              "5GHz Wi-Fi; use a gamepad and note that screen mirroring can add latency"
+              "Not supported by this site's client yet; official App Store app exists",
+              "Use a Windows / Android device for now; see the download page for updates"
             ],
             [
               "Apple TV",
@@ -1268,8 +1268,8 @@
             ],
             [
               "Raspberry Pi",
-              "Official Raspberry Pi build available",
-              "Use Ethernet; prefer models with hardware decoding"
+              "Not supported by this site's client yet — support planned; official Raspberry Pi build exists",
+              "Use a Windows / Android device for now; see the download page for updates"
             ],
             [
               "Pre-loaded box",
@@ -1346,7 +1346,7 @@
     "faq": [
       {
         "q": "Can an iPhone or iPad be a Moonlight client?",
-        "a": "Yes. Moonlight has an official App Store client for iPhone and iPad, and an iPad with a gamepad feels close to a handheld console.\n\nUse 5GHz Wi-Fi and tune resolution and bitrate in Moonlight to suit the screen — a phone does not need 4K bitrate."
+        "a": "Not yet — the client provided by this site does not currently support iPhone or iPad. Moonlight has an official App Store app, but it is outside the scope of this site's client; our download page currently offers only the Windows client and a universal Android APK.\n\nIf your client device is an iPhone or iPad, use a Windows PC or an Android device with this site's client for now; we'll update the download page if iOS support opens up."
       },
       {
         "q": "Can Apple TV stream Windows games?",
@@ -1354,7 +1354,7 @@
       },
       {
         "q": "Can a Raspberry Pi act as a client?",
-        "a": "Yes — Moonlight provides an official Raspberry Pi build. Pick a model with hardware decoding and Gigabit Ethernet and use a cable; early models or Wi-Fi will struggle with 4K high frame rate.\n\nSee Moonlight's official documentation for installation and supported models."
+        "a": "Not yet — support is planned for a future release. This site's client currently covers Windows and Android only; the Raspberry Pi build is still on the roadmap — watch the download page for updates. In the meantime, use a Windows or Android device as the client."
       },
       {
         "q": "Can a Linux PC be a client or a server?",
